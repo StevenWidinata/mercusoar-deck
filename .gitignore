@@ -1,0 +1,11 @@
+node_modules/
+out/
+assets/renders/src/
+assets/qr/_*.png
+.env*
+!.env.example
+*.key
+*.pem
+# Reference material from other teams and raw handbook files stay local
+reference/
+*.docx

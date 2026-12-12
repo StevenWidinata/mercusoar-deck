@@ -1,0 +1,65 @@
+/* Mercusoar deck tokens. Palette and type come from the app and website (mercusoar-web/src/styles.css).
+   Amber means one thing: someone needs help (a Flare, the beam, the number that matters). */
+@font-face {
+  font-family: 'Bricolage';
+  src: url('../assets/fonts/bricolage.woff2') format('woff2-variations');
+  font-weight: 200 800;
+  font-stretch: 75% 100%;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Instrument';
+  src: url('../assets/fonts/instrument.woff2') format('woff2-variations');
+  font-weight: 400 700;
+  font-stretch: 75% 100%;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Instrument';
+  src: url('../assets/fonts/instrument-italic.woff2') format('woff2-variations');
+  font-weight: 400 700;
+  font-stretch: 75% 100%;
+  font-style: italic;
+  font-display: block;
+}
+
+:root {
+  /* Night sea */
+  --deep: #041322;
+  --night: #071a33;
+  --navy: #0b2545;
+  --tide: #123a62;
+  --swell: #1b4b78;
+  /* Signals */
+  --amber: #ffc857;
+  --amber-deep: #f2b737;
+  --amber-ink: #3a2a05;
+  --teal: #13a89e;
+  --teal-soft: #4fd1c5;
+  --coral: #ff7a6b;
+  /* Paper and ink */
+  --foam: #f7f9fb;
+  --paper: #eef3f8;
+  --ink: #071a33;
+  --ink-2: #3d5472;
+  --ink-3: #6b809b;
+  --text: #eef3f8;
+  --text-2: #b4c4d8;
+  --text-3: #8399b3;
+  --line: rgb(238 243 248 / 0.12);
+  --line-ink: rgb(7 26 51 / 0.12);
+
+  --display: 'Bricolage', 'Segoe UI', system-ui, sans-serif;
+  --body: 'Instrument', 'Segoe UI', system-ui, sans-serif;
+
+  /* Slide grid: 1920 x 1080, 96px margins, 12 columns, 32px gutter */
+  --W: 1920px;
+  --H: 1080px;
+  --mx: 96px;
+  --gut: 32px;
+  --col: calc((var(--W) - 2 * var(--mx) - 11 * var(--gut)) / 12);
+
+  --r-lg: 28px;
+  --r-md: 18px;
+  --r-sm: 10px;
+}
