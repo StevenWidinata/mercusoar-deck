@@ -20,7 +20,7 @@ window.DATA = {
     { name: 'Steven Widinata', role: 'Team lead, hub and security', photo: 'assets/team/steven.png' },
     { name: 'Jonathan Jeheskiel', role: 'App and interface', photo: 'assets/team/jonathan.png' },
     { name: 'Elxinvy Caitlyn Gunawan', role: 'User research and design', photo: 'assets/team/elxinvy.png' },
-    { name: 'Moses Joshua Lesmana', role: 'Validation and testing', photo: 'assets/team/moses.png' },
+    { name: 'Moses Joshua Lesmana', role: 'Validation and testing', photo: 'assets/team/moses-crop.png' },
   ],
 
   // Classroom observation. Source: Team jonathanfurry (2026d); proposal claims log.
@@ -96,6 +96,48 @@ window.DATA = {
     { tag: 'v0.1.0', date: '11 Dec', what: 'First Windows installer' },
     { tag: 'v0.2.0', date: '11 Dec', what: 'Encryption and Logbook' },
     { tag: 'v0.3.0', date: '11 Dec', what: 'Beam (view only)' },
+  ],
+
+  // Persona pain points, each tied to its evidence.
+  personas: {
+    nadia: [
+      { text: 'Gets stuck on errors she cannot solve alone', q: 'Q1' },
+      { text: 'Sometimes stays silent instead of asking', q: 'Q2' },
+      { text: 'Does not know when it will be her turn', q: 'Q8' },
+    ],
+    bima: [
+      // Proposal: "both assistants we interviewed are called many times per session, often for a
+      // question they have just answered at another PC". The other two are from the interviews, no count.
+      { text: 'Called many times, often for a question just answered at another PC', interviews: 2 },
+      { text: 'Cannot tell who raised a hand first', interviews: null },
+      { text: 'Must walk over before knowing the problem', interviews: null },
+    ],
+  },
+
+  // Comparison. y = documented, n = not possible or not done, q = not described in the docs we reviewed.
+  // Sources: CDW (n.d.), Lenovo (n.d.), NetSupport (n.d.), Veyon (n.d.), Smith et al. (2017); proposal claims log.
+  compare: {
+    cols: ['Raise a hand', 'Veyon', 'NetSupport School', 'LanSchool', 'My Digital Hand', 'Mercusoar'],
+    rows: [
+      { label: 'Request hidden from classmates', v: ['n', 'q', 'y', 'y', 'y', 'y'] },
+      { label: 'Student sees their place in line', v: ['n', 'q', 'q', 'q', 'q', 'y'] },
+      { label: 'Two assistants split requests', v: ['n', 'q', 'q', 'q', 'q', 'y'] },
+      { label: 'Screen opens only with consent', v: ['na', 'n', 'n', 'n', 'na', 'y'] },
+      { label: 'Made for', v: ['Any class', 'Supervision', 'Supervision', 'Supervision', 'Office hours', 'Lab sessions'] },
+      { label: 'Cost to a lab', v: ['Free', 'Free core', 'Licence', 'Licence', 'Free', 'Free'] },
+    ],
+  },
+
+  // Live demo, in order. lane: s = student laptop, a = assistant laptop.
+  // mock: true marks design mockups from the semifinal; the built v0.3 is shown live.
+  demo: [
+    { lane: 's', title: 'Sends a Flare', sub: 'Task tag and an optional question', img: 'assets/screens/student-form-crop.png', amber: true },
+    { lane: 'a', title: 'It lights up', sub: 'On the Lab Chart and in the queue', img: 'assets/screens/console-crop.png', amber: true },
+    { lane: 'a', title: '"I\'ll take it"', sub: 'The other assistant sees it is taken', img: 'assets/screens/assistant-queue-crop.png' },
+    { lane: 's', title: 'Help is on the way', sub: 'She knows who is coming', img: 'assets/screens/student-helped-crop.png' },
+    { lane: 's', title: 'Allows a Beam', sub: 'Nothing shows until she says yes', img: 'assets/screens/mock-consent.png', mock: true },
+    { lane: 'a', title: 'Sees the screen', sub: 'And sends a private hint', img: 'assets/screens/mock-beam-crop.png', mock: true },
+    { lane: 'a', title: 'Resolved', sub: 'A repeated question goes on the projector', img: 'assets/screens/projector-crop.png' },
   ],
 
   // Mini-lab trial, 12-15 Dec. null until the team sends the results.

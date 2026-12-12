@@ -67,6 +67,93 @@
       .join('');
   });
 
+  // ---------- Icons: <i class="ic" data-ic="eye-off"> (inline lucide SVG, drawn in currentColor) ----------
+  const ICONS = window.ICONS || {};
+  document.querySelectorAll('[data-ic]').forEach((n) => {
+    n.innerHTML = ICONS[n.dataset.ic] || '';
+  });
+  const icon = (name, cls = '') => `<i class="ic ${cls}">${ICONS[name] || ''}</i>`;
+
+  // ---------- Team ----------
+  document.querySelectorAll('[data-team]').forEach((host) => {
+    host.innerHTML = D.team
+      .map((m) => `<div class="member"><div class="ph"><img src="${m.photo}" alt="${m.name}"></div><h3>${m.name}</h3><div class="role">${m.role}</div></div>`)
+      .join('');
+  });
+
+  // ---------- The room: 40 seats, assistants at 1 and 40 ----------
+  document.querySelectorAll('[data-room]').forEach((host) => {
+    host.innerHTML = Array.from({ length: D.lab.seats }, (_, i) => {
+      const pc = i + 1;
+      return `<i class="${pc === D.lab.frontPc || pc === D.lab.backPc ? 'as' : ''}">${pc}</i>`;
+    }).join('');
+  });
+
+  // ---------- Persona pain points with their evidence ----------
+  document.querySelectorAll('[data-pains]').forEach((host) => {
+    host.innerHTML = D.personas[host.dataset.pains]
+      .map((p) => {
+        if (p.q) {
+          const it = D.survey.items.find((x) => x.id === p.q);
+          return `<div class="pain"><div><b>${p.text}</b><small>Survey ${p.q}, n = ${D.survey.n}</small></div>
+            <div class="meter"><span class="bar"><i style="width:${it.all}%"></i></span><span class="pct">${it.all}%</span></div></div>`;
+        }
+        if (!p.interviews) return `<div class="pain"><div><b>${p.text}</b><small>Assistant interviews</small></div><div class="meter"></div></div>`;
+        const dots = Array.from({ length: D.interviews.n }, () => '<i></i>').join('');
+        return `<div class="pain"><div><b>${p.text}</b><small>Both assistants we interviewed</small></div>
+          <div class="meter"><span class="dots">${dots}</span><span class="pct">${p.interviews}/${D.interviews.n}</span></div></div>`;
+      })
+      .join('');
+  });
+
+  // ---------- Comparison table ----------
+  document.querySelectorAll('[data-compare]').forEach((host) => {
+    const C = D.compare;
+    const last = C.cols.length - 1;
+    const cell = (v) =>
+      v === 'y' ? icon('check', 'mk y') : v === 'n' ? icon('x', 'mk n') : v === 'q' ? icon('minus', 'mk q') : v === 'na' ? '<span style="color:#8a9bb0">n/a</span>' : v;
+    host.innerHTML =
+      `<thead><tr><th></th>${C.cols.map((c, i) => `<th class="${i === last ? 'us' : ''}">${c}</th>`).join('')}</tr></thead><tbody>` +
+      C.rows.map((r) => `<tr><td>${r.label}</td>${r.v.map((v, i) => `<td class="${i === last ? 'us' : ''}">${cell(v)}</td>`).join('')}</tr>`).join('') +
+      '</tbody>';
+  });
+
+  // ---------- Demo swimlane ----------
+  // Cards sit in their own column, in their lane. Connectors run in the band between the lanes:
+  // a lane change is an elbow (down or up through the band), same-lane steps get a short arrow in the gap.
+  document.querySelectorAll('.s-demo').forEach((slide) => {
+    const lanes = { s: slide.querySelector('[data-lane="s"]'), a: slide.querySelector('[data-lane="a"]') };
+    const step = 214, w = 196, imgH = 140, laneH = 262, band = 64;
+    D.demo.forEach((d, i) => {
+      const n = document.createElement('div');
+      n.className = `shot${d.amber ? ' amber' : ''}`;
+      n.style.left = `${i * step}px`;
+      n.style.width = `${w}px`;
+      n.innerHTML = `<div class="img"><img src="${d.img}" alt=""><span class="n">${i + 1}</span>${d.mock ? '<span class="mock">Design mockup</span>' : ''}</div><div class="txt"><b>${d.title}</b><span>${d.sub}</span></div>`;
+      lanes[d.lane].append(n);
+    });
+    // geometry in the svg's own space (it starts where the tracks start)
+    const off = 296 - 96 - 200; // svg left minus lanes left minus the "who" column
+    const sBottom = laneH, aTop = laneH + band, mid = laneH + band / 2;
+    const cx = (i) => i * step + w / 2 - off;
+    const parts = [];
+    for (let i = 0; i < D.demo.length - 1; i++) {
+      const a = D.demo[i], b = D.demo[i + 1];
+      if (a.lane === b.lane) {
+        const y = a.lane === 's' ? sBottom - imgH / 2 : aTop + imgH / 2;
+        const x0 = i * step + w - off + 3, x1 = (i + 1) * step - off - 3;
+        parts.push(`<path d="M${x0} ${y}H${x1}" class="dw"/><path d="M${x1 - 6} ${y - 5}L${x1} ${y}L${x1 - 6} ${y + 5}" class="dh"/>`);
+      } else {
+        const down = a.lane === 's';
+        const y0 = down ? sBottom : aTop, y1 = down ? aTop : sBottom;
+        const r = 14, xa = cx(i), xb = cx(i + 1);
+        parts.push(`<path class="dw" d="M${xa} ${y0}V${mid + (down ? -r : r)}Q${xa} ${mid} ${xa + r} ${mid}H${xb - r}Q${xb} ${mid} ${xb} ${mid + (down ? r : -r)}V${y1 + (down ? -2 : 2)}"/>` +
+          `<path class="dh" d="M${xb - 5} ${y1 + (down ? -8 : 8)}L${xb} ${y1 + (down ? -2 : 2)}L${xb + 5} ${y1 + (down ? -8 : 8)}"/>`);
+      }
+    }
+    slide.querySelector('[data-wire]').innerHTML = `<style>.dw{fill:none;stroke:#ffc857;stroke-width:2.5;stroke-linecap:round}.dh{fill:none;stroke:#ffc857;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}</style>${parts.join('')}`;
+  });
+
   // ---------- Four stuck students: one raised a hand, three stayed silent ----------
   const person = (raised) => `
     <svg viewBox="0 0 112 104" aria-hidden="true">

@@ -31,6 +31,54 @@
   </div>
 </section>
 
+<!-- ============================== 1: Team & Selected Case ============================== -->
+<section class="slide s-team" data-section="Team &amp; Selected Case" data-step="1" data-track="Team" data-pg="1">
+  <h2 class="headline">Four BINUS students, one problem<br>from our own lab sessions</h2>
+  <div class="team-row" data-team></div>
+  <div class="case paper">
+    <p class="kicker">Selected case</p>
+    <h3>Case 1: Smarter Campus and Learning</h3>
+    <blockquote>A smarter campus is not only better facilities. It is a stuck student getting help at the moment they need it.</blockquote>
+    <div class="room" data-room></div>
+    <div class="room-cap"><span>Front of the room</span><span>Version 1: one lab of 40 PCs, 2 assistants</span></div>
+    <ul>
+      <li><i class="ic" data-ic="monitor"></i>Windows 10 and 11 desktop app</li>
+      <li><i class="ic" data-ic="network"></i>Lab network only, no internet or server</li>
+      <li><i class="ic" data-ic="user-round-x"></i>No accounts, names or student IDs</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================== 2: Problem ============================== -->
+<section class="slide s-problem" data-section="Problem &amp; Evidence" data-step="2" data-track="Problem" data-pg="2">
+  <h2 class="headline">One raised hand. <em>Two people stuck.</em></h2>
+  <div class="pb-keys">
+    <span class="key"><i style="background:var(--amber)"></i>Raised a hand</span>
+    <span class="key"><i style="background:#c89128"></i>Stuck, stayed silent</span>
+    <span class="key"><i style="background:#2f7fd6"></i>Lab assistant</span>
+  </div>
+  <div class="pb-fig"><img src="assets/figures/lab-before.svg" alt="A model of a BINUS computer lab with 40 PCs: one stuck student raises a hand, three other stuck students stay silent, and the front lab assistant walks over from PC 1."></div>
+  <div class="pb-side">
+    <div class="lane">
+      <div class="lane-h"><h3>The student</h3><span>Survey and observation</span></div>
+      <ol class="steps">
+        <li>Gets stuck on a lab task</li>
+        <li>The only way to ask: a raised hand, in front of the class</li>
+        <li>Often stays silent and falls behind</li>
+      </ol>
+    </div>
+    <div class="lane">
+      <div class="lane-h"><h3>The lab assistant</h3><span>Interviews with 2 assistants</span></div>
+      <ol class="steps">
+        <li>Two assistants for about 40 PCs</li>
+        <li>Walks PC to PC before seeing the problem</li>
+        <li>Can't tell who asked first, and repeats answers</li>
+      </ol>
+    </div>
+    <p class="pb-real">The real problem: <em>no private way to ask, and no fair way to answer.</em></p>
+  </div>
+</section>
+
 <!-- ============================== 3: Problem & Evidence ============================== -->
 <section class="slide s-evidence" data-section="Problem &amp; Evidence" data-step="2" data-track="Problem" data-pg="3">
   <h2 class="headline">Getting stuck is common.<br><em>Asking out loud is not.</em></h2>
@@ -57,6 +105,98 @@
   </div>
 </section>
 
+<!-- ============================== 4: Target Users ============================== -->
+<section class="slide s-users" data-section="Target Users" data-step="3" data-track="Users" data-pg="4">
+  <h2 class="headline">Who gets stuck, who helps, <em>who decides</em></h2>
+  <div class="persona p1 paper">
+    <div class="art">
+      <div class="id"><h3>Nadia, 19</h3><p>Third-semester Computer Science student, practicum in lab LA08</p><p class="goal">Wants to finish each task without looking slow in front of friends</p></div>
+      <img src="assets/persona-nadia.svg" alt="">
+    </div>
+    <div class="body">
+      <div class="pains" data-pains="nadia"></div>
+      <p class="gives">Mercusoar gives her <span>a private Flare and her place in line</span></p>
+    </div>
+  </div>
+  <div class="persona p2 paper">
+    <div class="art">
+      <div class="id"><h3>Bima, 21</h3><p>Lab assistant (Blue Jacket) at the front admin PC, sharing the room with one other assistant</p><p class="goal">Wants to help every stuck student fairly and keep the class on schedule</p></div>
+      <img src="assets/persona-bima.svg" alt="">
+    </div>
+    <div class="body">
+      <div class="pains" data-pains="bima"></div>
+      <p class="gives">Mercusoar gives him <span>the Lab Chart, one fair queue and the projector view</span></p>
+    </div>
+  </div>
+  <div class="decider">
+    <i class="ic" data-ic="building-2"></i>
+    <h3>Lab management decides</h3>
+    <p>They choose whether a lab adopts Mercusoar. What they need to say yes:</p>
+    <ul>
+      <li><i class="ic" data-ic="check"></i>Runs on the lab PCs they already have</li>
+      <li><i class="ic" data-ic="check"></i>No server and no licence fee</li>
+      <li><i class="ic" data-ic="check"></i>One config file per PC</li>
+      <li><i class="ic" data-ic="check"></i>No names or student IDs stored</li>
+    </ul>
+  </div>
+  <p class="source us-note">Composite personas built only from our survey (n = 250), 2 assistant interviews and classroom observation. Names are invented. Illustrations: Open Peeps (CC0), adapted.</p>
+</section>
+
+<!-- ============================== 5: Proposed Solution ============================== -->
+<section class="slide s-solution" data-section="Proposed Solution" data-step="4" data-track="Solution" data-pg="5">
+  <h2 class="headline">The raised hand becomes a <em>private Flare</em></h2>
+  <div class="devices">
+    <div class="laptop student"><div class="lid"><img src="assets/screens/student-form.png" alt="Student screen: Stuck? Send a Flare, with an optional question and the Send a Flare button"></div><div class="base"></div></div>
+    <div class="dev-cap" style="left:0; top:484px">Nadia's own PC<span>Classmates see nothing</span></div>
+    <div class="laptop console"><div class="lid"><img src="assets/screens/assistant-queue.png" alt="Assistant console: the Lab Chart of 40 seats and the queue of Flares with wait timers"></div><div class="base"></div></div>
+    <div class="dev-cap" style="right:0; top:516px; text-align:right">Bima's console at the front<span>Lab Chart, fair queue, wait timers</span></div>
+    <svg class="flare-arc" viewBox="0 0 300 160" aria-hidden="true">
+      <path d="M8 120 C 90 10, 200 10, 292 70" fill="none" stroke="#ffc857" stroke-width="4" stroke-dasharray="1 12" stroke-linecap="round"/>
+      <circle cx="8" cy="120" r="9" fill="#ffc857"/><path d="M280 58 L296 72 L276 80 Z" fill="#ffc857"/>
+    </svg>
+  </div>
+  <ol class="flow4">
+    <li class="amber"><b>Send a Flare</b><p>One click, with an optional question. 76% say asking this way would help (Q7).</p></li>
+    <li><b>Wait with a number</b><p>See their place in line, and cancel any time.</p></li>
+    <li><b>"I'll take it"</b><p>Oldest first. Two assistants never walk to the same student.</p></li>
+    <li><b>Help, three ways</b><p>At the PC, explained at the front, or by Beam with the student's consent <span class="tag-new">New since semifinal</span></p></li>
+  </ol>
+</section>
+
+<!-- ============================== 6: Four rules + comparison ============================== -->
+<section class="slide s-rules" data-section="Proposed Solution" data-step="4" data-track="Solution" data-pg="6">
+  <h2 class="headline">The button isn't new. <em>The four rules are.</em></h2>
+  <div class="rules">
+    <div class="rule"><i class="ic" data-ic="eye-off"></i><h3>Private by default</h3><p>Students get only their own Flare. Only assistants see PC numbers.</p></div>
+    <div class="rule"><i class="ic" data-ic="scale"></i><h3>Fair by default</h3><p>Oldest Flare first. Only the assistant who took it can resolve it.</p></div>
+    <div class="rule"><i class="ic" data-ic="shield-check"></i><h3>Consent first</h3><p>No screen is shown until the student presses Allow, and Stop is always on screen.</p></div>
+    <div class="rule"><i class="ic" data-ic="wifi-off"></i><h3>Local only</h3><p>Everything stays on the lab network. No server, no internet.</p></div>
+  </div>
+  <div class="compare paper">
+    <table data-compare></table>
+    <p class="source"><b>"–"</b> = not described in the documentation we reviewed: CDW (n.d.), Lenovo (n.d.), NetSupport (n.d.), Veyon (n.d.), Smith et al. (2017). The hub's code enforces all four rules; they are not settings. Full table: Appendix A3.</p>
+  </div>
+</section>
+
+<!-- ============================== 7: Demonstration Flow ============================== -->
+<section class="slide s-demo" data-section="Demonstration Flow" data-step="5" data-track="Demo" data-pg="7">
+  <h2 class="headline">Live demo: one Flare, <em>from stuck to solved</em></h2>
+  <svg class="demo-wire" data-wire aria-hidden="true"></svg>
+  <div class="lanes">
+    <div class="lane-row s"><div class="who"><b>Student laptop</b><span>Nadia's view</span></div><div class="track7" data-lane="s"></div></div>
+    <div class="lane-row a"><div class="who"><b>Assistant laptop</b><span>On the projector</span></div><div class="track7" data-lane="a"></div></div>
+  </div>
+  <div class="watch">
+    <h3>What to watch</h3>
+    <ul>
+      <li>Classmates see nothing: no names, no PC numbers</li>
+      <li>First come, first served, with a timer on every Flare</li>
+      <li>No screen opens until the student says yes, and Stop ends it</li>
+    </ul>
+  </div>
+  <div class="try"><p>Try the student side<span>Demo data: other Flares come from simulated students</span></p><img data-qr="prototype" alt=""></div>
+</section>
+
 <!-- ============================== 15: Closing ============================== -->
 <section class="slide s-close" data-section="Closing" data-track="Progress" data-pg="15">
   <div class="bg" aria-hidden="true"></div>
@@ -73,6 +213,7 @@
 </section>
 
 <script src="js/data.js"></script>
+<script src="js/icons.js"></script>
 <script src="js/deck.js"></script>
 </body>
 </html>
