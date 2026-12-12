@@ -17,10 +17,11 @@ window.DATA = {
   },
 
   team: [
-    { name: 'Steven Widinata', role: 'Team lead, hub and security', photo: 'assets/team/steven.png' },
-    { name: 'Jonathan Jeheskiel', role: 'App and interface', photo: 'assets/team/jonathan.png' },
-    { name: 'Elxinvy Caitlyn Gunawan', role: 'User research and design', photo: 'assets/team/elxinvy.png' },
-    { name: 'Moses Joshua Lesmana', role: 'Validation and testing', photo: 'assets/team/moses-crop.png' },
+    // did: contributions to the semifinal, from the proposal's Table 4.
+    { name: 'Steven Widinata', role: 'Team lead, hub and security', photo: 'assets/team/steven.png', did: 'Hub hardening: passcode lockout, connection limits, role locks; hub tests' },
+    { name: 'Jonathan Jeheskiel', role: 'App and interface', photo: 'assets/team/jonathan.png', did: 'Student screen, Lab Chart, queue and projector view; finding the hub' },
+    { name: 'Elxinvy Caitlyn Gunawan', role: 'User research and design', photo: 'assets/team/elxinvy.png', did: 'Survey, assistant interviews, observation; personas and wireframes' },
+    { name: 'Moses Joshua Lesmana', role: 'Validation and testing', photo: 'assets/team/moses-crop.png', did: 'Test scenarios with simulated students; trial plan and measures' },
   ],
 
   // Classroom observation. Source: Team jonathanfurry (2026d); proposal claims log.
@@ -62,7 +63,8 @@ window.DATA = {
 
   // Automated tests on GitHub main (v0.3.0, 11 Dec 2026): count of #[test] / #[tokio::test] per file.
   tests: {
-    semifinal: { count: 22, date: '27 Nov', source: 'cargo test, proposal claims log' },
+    // The submitted semifinal proposal says "All 31 automated tests pass"; main at 28 Nov has hub 20 + discovery 9 + config 2.
+    semifinal: { count: 31, date: '28 Nov', source: 'semifinal proposal, section 4; main at commit d8a42c6' },
     final: { count: 72, date: '11 Dec', source: 'npm test on main, README' },
     byModule: [
       { id: 'hub', label: 'Hub: queue, roles, passcode, limits', count: 40 },
@@ -179,9 +181,8 @@ window.DATA = {
     { what: 'Real students in a lab session', how: 'Mini-lab trial, 12 to 15 Dec', done: false },
   ],
 
-  // Test counts per module at the semifinal run (27 Nov: 20 hub + 2 config) and now.
-  // discovery.rs (9 tests) landed on 28 Nov, after that run.
-  testsThen: { hub: 20, lib: 2 },
+  // Test counts per module at the semifinal proposal (main at 28 Nov, commit d8a42c6).
+  testsThen: { hub: 20, discovery: 9, lib: 2 },
 
   milestones: [
     { date: '2026-11-28', label: 'Semifinal proposal' },
@@ -208,6 +209,97 @@ window.DATA = {
     { what: 'That more stuck students ask', why: 'Survey answers are what students say they would do. The trial is the first behaviour test.' },
     { what: 'That it works in a full lab', why: 'Tested on team laptops with simulated students, not 40 PCs on lab Wi-Fi.' },
     { what: 'That it fits every BINUS lab', why: 'Observed in two classes (LA08, LB08) of one programme.' },
+  ],
+
+  // ================= Appendix =================
+  // Every automated test on main (v0.3.0), read from the #[test] attributes in each file.
+  testInventory: {"hub": ["passcode_looks_like_abc_def", "guessing_passcodes_locks_the_pc_out", "a_login_that_is_never_confirmed_counts_as_a_wrong_guess", "a_confirmation_without_a_login_is_ignored", "lockout_lasts_from_the_last_wrong_guess", "wrong_passcode_is_rejected_and_closes", "right_passcode_works_even_lowercase", "only_the_app_window_and_non_browsers_may_connect", "a_window_that_stops_reading_is_disconnected", "connection_limits_per_computer_and_total", "end_to_end_over_the_network", "a_beam_frame_reaches_the_assistant_over_the_network", "nothing_readable_on_the_network", "a_fake_hub_in_the_middle_cannot_log_in_or_fool_the_assistant", "a_pinned_pc_only_talks_to_its_own_hub", "only_the_claiming_assistant_can_release_or_resolve", "claims_are_released_when_the_assistant_leaves", "every_change_to_a_flare_is_written_to_the_logbook", "claims_released_by_a_leaving_assistant_are_logged", "a_flare_without_a_task_from_an_older_app_is_accepted", "the_hub_works_without_a_logbook", "passcode_without_dash_works", "unknown_seat_name_is_rejected", "admin_and_out_of_range_pc_numbers_are_rejected", "another_computer_cannot_pose_as_an_online_pc", "one_computer_cannot_be_two_pcs_at_once", "hub_pc_itself_can_simulate_many_students", "student_cannot_become_assistant_later", "students_cannot_claim_or_resolve", "only_assistants_see_the_queue_and_pc_numbers", "two_assistants_cannot_claim_the_same_flare", "only_the_assistant_who_took_the_flare_can_beam_it", "no_frames_are_passed_on_before_the_student_says_yes", "frames_from_anyone_else_are_dropped", "frames_beyond_the_rate_limit_are_dropped", "a_student_who_says_no_is_not_shown", "every_way_a_beam_ends_tells_both_sides", "hints_go_only_to_the_student_being_viewed", "one_beam_per_pc_and_per_assistant", "an_offline_pc_cannot_be_beamed"], "discovery": ["hub_ids_are_six_hex_characters_and_differ", "answer_is_not_bigger_than_question", "same_hub_twice_counts_once_and_prefers_loopback", "different_hubs_are_all_reported_and_junk_is_ignored", "targets_include_the_wifi_network", "finds_a_running_hub", "finds_nothing_when_no_hub_runs", "reports_two_hubs_when_two_answer", "ignores_anything_but_the_question"], "logbook": ["a_resolved_flare_has_every_time_filled_in", "release_and_cancel_are_recorded", "editing_a_question_keeps_the_time_it_was_sent", "each_hub_session_keeps_its_own_flares", "the_csv_has_the_header_and_one_line_per_flare", "a_logbook_from_v0_2_0_is_exported_and_updated", "exporting_without_a_logbook_says_where_it_lives", "csv_fields_are_escaped"], "secure": ["fingerprints_read_back_however_they_are_written", "the_certificate_carries_the_key_fingerprint", "the_hub_key_is_kept_and_a_damaged_one_is_not_replaced", "right_passcode_logs_in_however_it_is_typed", "wrong_passcode_fails_on_both_sides", "a_login_passed_on_through_another_session_fails", "nothing_sent_contains_the_passcode_and_junk_is_refused"], "client": ["hub_address_accepts_ipv4_and_localhost_only", "a_reloaded_window_closes_only_its_own_connections", "reports_closed_when_no_hub_runs"], "beam": ["a_wide_screen_is_scaled_to_1920_and_fits_in_a_frame", "a_normal_screen_keeps_its_size", "a_very_busy_screen_still_fits_by_getting_smaller"], "lib": ["accepts_student_and_both_assistant_seats", "rejects_bad_configs"]},
+
+  // Proposal Table 2: each study and the design decision it changed.
+  research: [
+    { who: 'Ryan, Pintrich & Midgley (2001)', found: 'Why students avoid help they need: how they judge their own competence, their goals and the classroom', took: 'Asking must not expose the student: Flares are invisible to classmates' },
+    { who: 'Kitsantas & Chow (2007)', found: 'College students preferred electronic ways of seeking help and found them more effective', took: 'The request starts on the student\'s own PC' },
+    { who: 'Price et al. (2017)', found: 'Interviews with 15 novice programmers on seeking or avoiding help from human and computer tutors', took: 'The computer carries the request; the help stays human' },
+    { who: 'Gao, Heckman & Lynch (2022)', found: 'Students with low confidence in computing were more active in virtual than in-person office hours', took: 'A lower barrier reaches the students who stay silent' },
+    { who: 'Doebling & Kazerouni (2021)', found: 'Students try easy-to-reach but less useful help first (peers, the web) before office hours (n = 138)', took: 'Make the assistant in the room one step away' },
+    { who: 'Smith et al. (2017)', found: 'My Digital Hand logged one-to-one help at three universities and exposed the logistics of help at scale', took: 'Log every Flare: now the Logbook' },
+    { who: 'Ren, Krishnamurthi & Fisler (2019)', found: 'A light survey of what students ask in TA hours summarised their questions over a semester', took: 'Task tags show which tasks cause trouble' },
+    { who: 'Williams (2021), CDT', found: 'Real-time monitoring software risks student privacy without adequate safeguards', took: 'No screen access without approval and an indicator' },
+  ],
+
+  // Full comparison (old deck Appendix A3, same sources as slide 6).
+  compareFull: [
+    { label: 'Student asks from their own PC', v: ['n', 'q', 'y', 'y', 'y', 'y'] },
+    { label: 'Request hidden from classmates', v: ['n', 'q', 'y', 'y', 'y', 'y'] },
+    { label: 'Student sees their place in line', v: ['n', 'q', 'q', 'q', 'q', 'y'] },
+    { label: 'Two assistants split requests', v: ['n', 'q', 'q', 'q', 'q', 'y'] },
+    { label: 'Screen opens only with consent', v: ['na', 'n', 'n', 'n', 'na', 'y'] },
+    { label: 'Question shown without its PC', v: ['n', 'q', 'q', 'q', 'n', 'y'] },
+    { label: 'Help logged by task', v: ['n', 'q', 'q', 'q', 'y', 'y'] },
+    { label: 'Made for', v: ['Any class', 'Supervision', 'Supervision', 'Supervision', 'Office hours', 'Lab sessions'] },
+    { label: 'Cost to a lab', v: ['Free', 'Free core', 'Licence', 'Licence', 'Free', 'Free'] },
+  ],
+
+  // Proposal Table 5, with where each risk stands on main today.
+  risks: [
+    { risk: 'Lab firewall blocks the hub', then: 'Test in our own mini lab first; students can type the hub address', now: 'Only PC 1 listens, so student PCs need no firewall change; the address can still be typed', state: 'open' },
+    { risk: 'A classmate runs a fake hub', then: 'Never join when two hubs answer; the lab config fixes the hub', now: 'Built: TLS, SPAKE2 for assistants, hub fingerprint in the config (v0.2.0)', state: 'done' },
+    { risk: 'Screen view feels like surveillance', then: 'Approval first, indicator and Stop; control needs a second approval', now: 'Built: Beam view-only with Allow and a Stop bar (v0.3.0). Control is FD1', state: 'done' },
+    { risk: 'Students spam or prank Flares', then: 'One open Flare per PC, PC numbers fixed by the config, rate limits', now: 'Built: one computer is one PC, message and connection limits, all tested', state: 'done' },
+    { risk: 'Beam takes longer than planned', then: 'View-only first; the core flow never depends on hints or control', now: 'View-only and hints shipped 11 Dec; control moved to FD1', state: 'done' },
+    { risk: 'Logbook export shared too widely', then: 'Not in the proposal', now: 'Only the hub PC can export; the README says to drop the question column before sharing outside the teaching team', state: 'open' },
+  ],
+
+  // Logbook CSV columns, in order (logbook.rs CSV_HEADER), with what each holds.
+  logbookFields: [
+    ['session start', 'When this hub session began'], ['flare id', 'Restarts at 1 every session'], ['pc', 'PC number, 2 to 39'],
+    ['task', 'Task number, 1 to 30, optional'], ['question', 'Up to 200 characters, optional'], ['sent', 'Local time'],
+    ['claimed', 'When an assistant said "I\'ll take it"'], ['claimed by', 'Front or Back'], ['times released', 'Handed back to the queue'],
+    ['closed', 'Resolved or cancelled'], ['outcome', 'open, resolved or cancelled'], ['seconds to claim', 'sent to claimed'],
+    ['seconds to resolve', 'sent to closed, if resolved'], ['times shown at the front', 'Projector view'], ['times screen viewed', 'Beam'],
+  ],
+  // Simulated rows in the export's exact format. Not trial data.
+  logbookSample: [
+    ['2026-12-12 13:00:05', '1', '14', '3', 'my CSS file is not loading', '2026-12-12 13:04:11', '2026-12-12 13:04:40', 'Front', '0', '2026-12-12 13:06:02', 'resolved', '29', '111', '0', '1'],
+    ['2026-12-12 13:00:05', '2', '17', '3', 'my CSS file is not loading', '2026-12-12 13:05:30', '2026-12-12 13:06:10', 'Back', '0', '2026-12-12 13:07:15', 'resolved', '40', '105', '1', '0'],
+    ['2026-12-12 13:00:05', '3', '35', '5', 'Why does my flexbox not center the div?', '2026-12-12 13:06:48', '', '', '0', '2026-12-12 13:07:30', 'cancelled', '', '', '0', '0'],
+  ],
+
+  // Wireframes: status at the semifinal and on main now.
+  wireframes: [
+    ['W1', 'Setup', 'Built', 'Built'], ['W2', 'Send a Flare', 'Built', 'Built'], ['W3', 'Waiting in line', 'Built', 'Built'],
+    ['W4', 'Help is coming, private hint', 'Built, hint planned', 'Built, hint in v0.3.0'], ['W5', 'Consent to screen view', 'Planned', 'Built in v0.3.0'],
+    ['W6', 'Assistant console', 'Built', 'Built'], ['W7', 'Projector view', 'Built', 'Built'], ['W8', 'Session summary', 'Planned', 'Next: FD2'],
+  ],
+
+  // App palette from the proposal's design system; contrast is computed on the page.
+  appPalette: [
+    { name: 'Deep sea', hex: '#071A33', use: 'Window background' },
+    { name: 'Night card', hex: '#0F2D52', use: 'Cards, Lab Chart seats' },
+    { name: 'Lighthouse amber', hex: '#FFC857', use: 'Flares, the main action' },
+    { name: 'Sea teal', hex: '#13A89E', use: 'Being helped, success' },
+    { name: 'Mist', hex: '#A9BAD0', use: 'Hints, labels, timers' },
+    { name: 'Foam', hex: '#F7F9FB', use: 'Body text' },
+  ],
+  contrastPairs: [['Foam', 'Deep sea'], ['Foam', 'Night card'], ['Mist', 'Deep sea'], ['Mist', 'Night card'], ['Lighthouse amber', 'Night card'], ['Deep sea', 'Lighthouse amber'], ['Deep sea', 'Sea teal']],
+
+  references: [
+    'CDW. (n.d.). LanSchool subscription license, 1 year [Product listing]. Retrieved November 27, 2026, from https://www.cdw.com/product/lanschool-subscription-license-1-year-technical-support-1-device/6096966',
+    'Doebling, A., & Kazerouni, A. (2021). Patterns of academic help-seeking in undergraduate computing students. In Proceedings of the 21st Koli Calling International Conference on Computing Education Research (pp. 1–10). ACM. https://doi.org/10.1145/3488042.3488052',
+    'Gao, Z., Heckman, S., & Lynch, C. (2022). Who uses office hours? A comparison of in-person and virtual office hours utilization. In Proceedings of the 53rd ACM Technical Symposium on Computer Science Education (pp. 300–306). ACM. https://doi.org/10.1145/3478431.3499334',
+    'Kitsantas, A., & Chow, A. (2007). College students’ perceived threat and preference for seeking help in traditional, distributed, and distance learning environments. Computers & Education, 48(3), 383–395. https://doi.org/10.1016/j.compedu.2005.01.008',
+    'Lenovo. (n.d.). Viewing student screens. LanSchool Help Center. Retrieved November 27, 2026, from https://helpdesk.lanschool.com/portal/en/kb/articles/viewing-student-screens-19-1-2023',
+    'NetSupport. (n.d.). Raising a help request. NetSupport School for Windows help. Retrieved November 27, 2026, from https://help.netsupportschool.com/en-windows/Content/Windows/Using-tutor/raising_a_help_request_.html',
+    'Price, T. W., Liu, Z., Catet, V., & Barnes, T. (2017). Factors influencing students’ help-seeking behavior while programming with human and computer tutors. In Proceedings of the 2017 ACM Conference on International Computing Education Research (pp. 127–135). ACM. https://doi.org/10.1145/3105726.3106179',
+    'Ren, Y., Krishnamurthi, S., & Fisler, K. (2019). What help do students seek in TA office hours? In Proceedings of the 2019 ACM Conference on International Computing Education Research (pp. 41–49). ACM. https://doi.org/10.1145/3291279.3339418',
+    'Ryan, A. M., Pintrich, P. R., & Midgley, C. (2001). Avoiding seeking help in the classroom: Who and why? Educational Psychology Review, 13(2), 93–114. https://doi.org/10.1023/A:1009013420053',
+    'Smith, A. J., Boyer, K. E., Forbes, J., Heckman, S., & Mayer-Patel, K. (2017). My Digital Hand: A tool for scaling up one-to-one peer teaching in support of computer science learning. In Proceedings of the 2017 ACM SIGCSE Technical Symposium on Computer Science Education (pp. 549–554). ACM. https://doi.org/10.1145/3017680.3017800',
+    'Team jonathanfurry. (2026a). [Interviews with two BINUS University lab assistants, November 9, 2026] [Unpublished recordings and transcripts]. BINUS University.',
+    'Team jonathanfurry. (2026b). Kuesioner pengalaman mahasiswa selama sesi praktikum di laboratorium komputer [Questionnaire on student experience during computer lab practicum sessions] [Unpublished raw data]. BINUS University.',
+    'Team jonathanfurry. (2026c). Mercusoar [Computer software]. GitHub. https://github.com/Jonathanjeheskiel/Mercusoar',
+    'Team jonathanfurry. (2026d). [Observation of practicum classes LA08 and LB08, September 27 to November 9, 2026] [Unpublished raw data]. BINUS University.',
+    'Veyon. (n.d.). Veyon: Open classroom management. Retrieved November 27, 2026, from https://veyon.io/',
+    'Williams, L. H. (2021, October 6). Student activity monitoring software and the risks to privacy. Center for Democracy & Technology. https://cdt.org/insights/student-activity-monitoring-software-and-the-risks-to-privacy/',
   ],
 
   // Mini-lab trial, 12-15 Dec. null until the team sends the results.

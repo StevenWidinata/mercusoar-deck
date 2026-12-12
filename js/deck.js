@@ -77,7 +77,7 @@
   // ---------- Team ----------
   document.querySelectorAll('[data-team]').forEach((host) => {
     host.innerHTML = D.team
-      .map((m) => `<div class="member"><div class="ph"><img src="${m.photo}" alt="${m.name}"></div><h3>${m.name}</h3><div class="role">${m.role}</div></div>`)
+      .map((m) => `<div class="member"><div class="ph"><img src="${m.photo}" alt="${m.name}"></div><h3>${m.name}</h3><div class="role">${m.role}</div><p>${m.did || ''}</p></div>`)
       .join('');
   });
 
@@ -108,7 +108,7 @@
 
   // ---------- Comparison table ----------
   document.querySelectorAll('[data-compare]').forEach((host) => {
-    const C = D.compare;
+    const C = host.dataset.compare === 'full' ? { cols: D.compare.cols, rows: D.compareFull } : D.compare;
     const last = C.cols.length - 1;
     const cell = (v) =>
       v === 'y' ? icon('check', 'mk y') : v === 'n' ? icon('x', 'mk n') : v === 'q' ? icon('minus', 'mk q') : v === 'na' ? '<span style="color:#8a9bb0">n/a</span>' : v;
@@ -298,6 +298,55 @@
   document.querySelectorAll('[data-notproven]').forEach((h) => {
     h.innerHTML = D.notProven.map((r) => `<div><b>${r.what}</b><span>${r.why}</span></div>`).join('');
   });
+
+  // ================= Appendix =================
+  document.querySelectorAll('[data-dumbbells]').forEach((h) => {
+    h.innerHTML = D.survey.items.map((it) => {
+      const lo = Math.min(it.r1, it.r2), hi = Math.max(it.r1, it.r2);
+      return `<div class="db${it.id === 'Q2' ? ' key-row' : ''}"><span class="id">${it.id}</span><span class="t">${it.text}</span>
+        <div class="axis"><i class="seg" style="left:${lo}%;width:${hi - lo}%"></i><i class="p1" style="left:${it.r1}%"></i><i class="p2" style="left:${it.r2}%"></i></div>
+        <span class="all">${it.all}%</span></div>`;
+    }).join('');
+  });
+  document.querySelectorAll('[data-research]').forEach((t) => {
+    t.innerHTML = '<thead><tr><th>Study</th><th>What it found</th><th>What we took from it</th></tr></thead><tbody>' +
+      D.research.map((r) => `<tr><td style="width:300px">${r.who}</td><td>${r.found}</td><td style="width:520px;color:var(--ink);font-weight:600">${r.took}</td></tr>`).join('') + '</tbody>';
+  });
+  document.querySelectorAll('[data-risks]').forEach((t) => {
+    t.innerHTML = '<thead><tr><th>Risk</th><th>Then: how we planned to reduce it</th><th>Now, v0.3.0</th><th></th></tr></thead><tbody>' +
+      D.risks.map((r) => `<tr><td>${r.risk}</td><td>${r.then}</td><td>${r.now}</td><td><span class="chip ${r.state}">${r.state === 'done' ? 'Handled' : 'Watch'}</span></td></tr>`).join('') + '</tbody>';
+  });
+  document.querySelectorAll('[data-lbfields]').forEach((h) => {
+    h.innerHTML = D.logbookFields.map(([k, v]) => `<div><b>${k}</b><span>${v}</span></div>`).join('');
+  });
+  document.querySelectorAll('[data-lbsample]').forEach((t) => {
+    const cols = ['session start', 'flare id', 'pc', 'task', 'question', 'sent', 'claimed', 'claimed by', 'released', 'closed', 'outcome', 's to claim', 's to resolve', 'at front', 'viewed'];
+    t.innerHTML = `<tr>${cols.map((c) => `<th>${c}</th>`).join('')}</tr>` + D.logbookSample.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('');
+  });
+  document.querySelectorAll('[data-inventory]').forEach((h) => {
+    h.innerHTML = Object.entries(D.testInventory).map(([f, names]) =>
+      `<section class="${f}"><h3>${f}.rs <span>${names.length}</span></h3><ul>${names.map((n) => `<li>${n}</li>`).join('')}</ul></section>`).join('');
+  });
+  document.querySelectorAll('[data-wireframes]').forEach((t) => {
+    t.innerHTML = '<tr><th></th><th>Screen</th><th>Semifinal</th><th>Now</th></tr>' +
+      D.wireframes.map(([id, name, then, now]) => `<tr><td>${id}</td><td>${name}</td><td>${then}</td><td style="color:${now.startsWith('Next') ? '#ffc857' : '#4fd1c5'};font-weight:600">${now}</td></tr>`).join('');
+  });
+  const lum = (h) => { const c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((x) => (x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+  const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+  const pal = Object.fromEntries((D.appPalette || []).map((p) => [p.name, p.hex]));
+  document.querySelectorAll('[data-swatches]').forEach((h) => {
+    h.innerHTML = D.appPalette.map((p) => {
+      const ink = lum(p.hex) > 0.4 ? '#071A33' : '#F7F9FB';
+      return `<div class="sw"><div class="c" style="background:${p.hex};color:${ink}">${p.name}</div><div class="m"><b>${p.hex}</b><span>${p.use}</span></div></div>`;
+    }).join('');
+  });
+  document.querySelectorAll('[data-contrast]').forEach((t) => {
+    t.innerHTML = '<tr><th>Text</th><th>On</th><th style="text-align:right">Ratio</th><th></th></tr>' + D.contrastPairs.map(([fg, bg]) => {
+      const r = ratio(pal[fg], pal[bg]);
+      return `<tr><td>${fg}</td><td>${bg}</td><td class="ratio">${r.toFixed(1)}:1</td><td class="pass">${r >= 7 ? 'AAA' : r >= 4.5 ? 'AA' : 'Fail'}</td></tr>`;
+    }).join('');
+  });
+  document.querySelectorAll('[data-refs]').forEach((o) => { o.innerHTML = D.references.map((r) => `<li>${r}</li>`).join(''); });
 
   // ---------- Four stuck students: one raised a hand, three stayed silent ----------
   const person = (raised) => `
