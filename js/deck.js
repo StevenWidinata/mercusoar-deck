@@ -154,6 +154,151 @@
     slide.querySelector('[data-wire]').innerHTML = `<style>.dw{fill:none;stroke:#ffc857;stroke-width:2.5;stroke-linecap:round}.dh{fill:none;stroke:#ffc857;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}</style>${parts.join('')}`;
   });
 
+  // ---------- 8: stack table and the console's mini Lab Chart ----------
+  document.querySelectorAll('[data-stack]').forEach((t) => {
+    t.innerHTML = D.stack.map((r) => `<tr><td>${r.name}</td><td>${r.why}</td></tr>`).join('');
+  });
+  document.querySelectorAll('[data-minichart]').forEach((g) => {
+    const lit = { 2: 'a', 17: 'a', 19: 'a', 14: 't', 22: 'a', 32: 'a', 35: 'a' };
+    let out = '';
+    for (let i = 0; i < 40; i++) {
+      const pc = i + 1, x = (i % 8) * 29, y = Math.floor(i / 8) * 14;
+      const k = pc === 1 || pc === 40 ? 'as' : lit[pc] || '';
+      const fill = k === 'a' ? '#ffc857' : k === 't' ? '#13a89e' : k === 'as' ? '#4f6d90' : 'rgb(238 243 248 / .14)';
+      out += `<rect x="${x}" y="${y}" width="25" height="10" rx="2.5" fill="${fill}"/>`;
+    }
+    g.innerHTML = out;
+  });
+
+  // ---------- 9: security ----------
+  document.querySelectorAll('[data-security]').forEach((t) => {
+    t.innerHTML = '<thead><tr><th>Threat</th><th>Defence in the hub</th><th>Automated test that passes</th></tr></thead><tbody>' +
+      D.security.map((r) => `<tr><td class="t">${r.threat}</td><td class="d">${r.defence}</td><td class="x"><span class="ok">${ICONS.check || ''}</span>${r.test.replace(/_/g, '_<wbr>')}</td></tr>`).join('') + '</tbody>';
+  });
+  const fillList = (sel, arr) => document.querySelectorAll(sel).forEach((u) => { u.innerHTML = arr.map((x) => `<li>${x}</li>`).join(''); });
+  fillList('[data-holds]', D.flareHolds);
+  fillList('[data-never]', D.flareNever);
+  fillList('[data-limits]', D.securityLimits);
+
+  // ---------- 10: tests by module, now vs the semifinal run ----------
+  document.querySelectorAll('[data-tbars]').forEach((host) => {
+    const max = Math.max(...D.tests.byModule.map((m) => m.count));
+    host.innerHTML = D.tests.byModule.map((m) => {
+      const then = D.testsThen[m.id] || 0;
+      return `<div class="tbar"><div class="l">${m.label}<small>${m.id}.rs</small></div>
+        <div class="tb-track"><i class="now" style="width:${(m.count / max) * 100}%"></i>${then ? `<i class="then" style="width:${(then / max) * 100}%"></i>` : ''}</div>
+        <span class="n">${m.count}</span></div>`;
+    }).join('');
+  });
+  document.querySelectorAll('[data-manual]').forEach((u) => {
+    u.innerHTML = D.manualRuns.map((r) => `<li class="${r.done ? 'y' : 'n'}"><i class="ic">${ICONS[r.done ? 'badge-check' : 'hourglass'] || ''}</i><div><b>${r.what}</b><span>${r.done ? '' : 'Next: '}${r.how}</span></div></li>`).join('');
+  });
+
+  // ---------- 11: trial (empty state until the team sends results) ----------
+  document.querySelectorAll('[data-trial]').forEach((host) => {
+    const T = D.trial;
+    const metrics = [
+      { k: 'askedShare', h: 'Stuck students who asked', q: 'Share of stuck moments that became a request', fmt: (v) => `${v}%`, max: 100, better: 'Higher is better' },
+      { k: 'medianWaitMin', h: 'Time to help', q: 'Median minutes from asking to an assistant arriving', fmt: (v) => `${v} min`, max: null, better: 'Lower is better' },
+      { k: 'repeats', h: 'Repeated explanations', q: 'Same question answered again at another PC', fmt: (v) => `${v}`, max: null, better: 'Lower is better' },
+    ];
+    host.innerHTML = metrics.map((m) => {
+      const a = T.raisedHand[m.k], b = T.mercusoar[m.k];
+      const has = a != null && b != null;
+      const max = m.max || Math.max(a || 0, b || 0, 1);
+      const bar = (v) => has ? `<div class="bar"><i style="width:${Math.max(4, (v / max) * 100)}%"></i><b>${m.fmt(v)}</b></div>` : `<div class="bar pending"><b>Result after 15 Dec</b></div>`;
+      return `<div class="metric paper"><h3>${m.h}</h3><p class="q">${m.q}</p>
+        <div class="pair"><div class="row"><span>Raise a hand</span>${bar(a)}</div><div class="row us"><span>Mercusoar</span>${bar(b)}</div></div>
+        <p class="better">${m.better}</p></div>`;
+    }).join('');
+    const note = document.querySelector('[data-trial-note]');
+    const done = T.volunteers != null;
+    if (note) note.textContent = done
+      ? `Mini-lab trial, ${T.volunteers} volunteers, 12 to 15 Dec. Small sample: these show direction, not statistical proof.`
+      : 'The trial runs 12 to 15 December. These panels stay empty until its results are in; nothing here is estimated.';
+    const v = document.querySelector('[data-volunteers]');
+    if (v && done) v.textContent = `${T.volunteers} volunteers`;
+  });
+
+  // ---------- 12: survey numbers on the impact slide ----------
+  document.querySelectorAll('[data-q]').forEach((n) => {
+    const it = D.survey.items.find((x) => x.id === n.dataset.q);
+    n.textContent = `${it.all}%`;
+  });
+
+  // ---------- 13: commits per day, on a real date axis ----------
+  document.querySelectorAll('[data-commits]').forEach((svg) => {
+    const W = 1060, H = 380, top = 40, base = 300, left = 0;
+    const day = (d) => Date.parse(d + 'T00:00:00Z') / 864e5;
+    const d0 = day('2026-11-14'), d1 = day('2026-12-13');
+    const x = (d) => left + ((day(d) - d0) / (d1 - d0)) * (W - left);
+    const max = Math.max(...D.commits.map((c) => c.n));
+    const bw = 26;
+    let out = `<line x1="0" x2="${W}" y1="${base}" y2="${base}" stroke="rgb(238 243 248 / .25)" stroke-width="1.5"/>`;
+    // weekly ticks
+    for (let t = d0; t <= d1; t += 7) {
+      const dt = new Date(t * 864e5);
+      const lab = `${dt.getUTCDate()} ${dt.toLocaleString('en', { month: 'short', timeZone: 'UTC' })}`;
+      const xx = ((t - d0) / (d1 - d0)) * W;
+      out += `<line x1="${xx}" x2="${xx}" y1="${base}" y2="${base + 8}" stroke="rgb(238 243 248 / .3)"/><text x="${xx}" y="${base + 30}" class="c-axis" text-anchor="middle">${lab}</text>`;
+    }
+    // milestones behind bars
+    D.milestones.forEach((m, i) => {
+      const xx = x(m.date) + (m.label.startsWith('Semi') ? bw + 10 : 0);
+      out += `<line x1="${xx}" x2="${xx}" y1="${top - 10}" y2="${base}" stroke="${m.label.startsWith('Semi') ? '#ffc857' : 'rgb(238 243 248 / .35)'}" stroke-width="1.5" stroke-dasharray="4 5"/>` +
+        `<text x="${xx + 8}" y="${top + 4}" class="c-ms"${m.label.startsWith('Semi') ? ' style="fill:#ffc857"' : ''}>${m.label}</text>`;
+    });
+    D.commits.forEach((c) => {
+      const h = (c.n / max) * (base - top - 50);
+      const xx = x(c.date) + 2;
+      const after = c.date > D.semifinalDate;
+      out += `<rect x="${xx}" y="${base - h}" width="${bw}" height="${h}" rx="3" fill="${after ? '#ffc857' : '#4f6d90'}"/>` +
+        `<text x="${xx + bw / 2}" y="${base - h - 10}" class="c-val" style="font-size:${c.n >= 10 ? 26 : 20}px">${c.n}</text>`;
+    });
+    out += `<text x="0" y="${H}" class="c-axis">Bars after the semifinal proposal in amber. Source: GitHub API, commits on main (UTC).</text>`;
+    svg.innerHTML = out;
+  });
+  document.querySelectorAll('[data-prs]').forEach((u) => {
+    const max = Math.max(...D.pullRequests.map((p) => p.add));
+    u.innerHTML = D.pullRequests.filter((p) => p.n <= 5).map((p) => `<li><span class="no">#${p.n}</span><span class="tt">${p.title}</span><span class="sz"><i style="width:${Math.max(3, (p.add / max) * 90)}px"></i>+${p.add.toLocaleString('en')}</span></li>`).join('');
+  });
+  document.querySelectorAll('[data-releases]').forEach((h) => {
+    h.innerHTML = D.releases.map((r) => `<div class="relc"><b>${r.tag}</b><span>${r.what}</span><small>${r.date}, Windows installer</small></div>`).join('');
+  });
+
+  // ---------- 14: roadmap and what is not proven ----------
+  document.querySelectorAll('[data-road]').forEach((u) => {
+    const k = u.dataset.road, R = D.roadmap[k];
+    u.innerHTML = k === 'finalDay'
+      ? R.map((r) => `<li><span class="id">${r.id}</span><div><b>${r.what}</b><span>${r.detail}</span></div></li>`).join('')
+      : R.map((x) => `<li>${x}</li>`).join('');
+  });
+  document.querySelectorAll('[data-rail]').forEach((svg) => {
+    const R = D.rail, W = 1728, y = 40;
+    const day = (d) => Date.parse(d + 'T00:00:00Z') / 864e5;
+    const x = (d) => ((day(d) - day(R.from)) / (day(R.to) - day(R.from))) * W;
+    let out = `<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="rgb(238 243 248 / .22)" stroke-width="2"/>`;
+    for (let t = day(R.from); t <= day(R.to); t++) {
+      const xx = ((t - day(R.from)) / (day(R.to) - day(R.from))) * W;
+      out += `<line x1="${xx}" x2="${xx}" y1="${y - 5}" y2="${y + 5}" stroke="rgb(238 243 248 / .28)"/><text x="${xx}" y="${y + 50}" text-anchor="middle" class="r-d">${new Date(t * 864e5).getUTCDate()}</text>`;
+    }
+    out += `<text x="0" y="${y + 50}" class="r-d" text-anchor="start" dx="-2"></text>`;
+    R.events.forEach((e) => {
+      if (e.kind === 'band') {
+        const x0 = x(e.from), x1 = x(e.to);
+        out += `<rect x="${x0}" y="${y - 7}" width="${x1 - x0}" height="14" rx="7" fill="#ffc857"/><text x="${(x0 + x1) / 2}" y="${y - 20}" text-anchor="middle" class="r-l amber">${e.label}</text>`;
+      } else {
+        const xx = x(e.date);
+        out += `<circle cx="${xx}" cy="${y}" r="9" fill="${e.kind === 'done' ? '#13a89e' : '#071a33'}" stroke="${e.kind === 'done' ? '#13a89e' : '#eef3f8'}" stroke-width="3"/><text x="${xx}" y="${y - 20}" text-anchor="middle" class="r-l">${e.label}</text>`;
+      }
+    });
+    out += `<text x="${W}" y="${y + 50}" text-anchor="end" class="r-d" dx="0"></text>`;
+    svg.innerHTML = out;
+  });
+  document.querySelectorAll('[data-notproven]').forEach((h) => {
+    h.innerHTML = D.notProven.map((r) => `<div><b>${r.what}</b><span>${r.why}</span></div>`).join('');
+  });
+
   // ---------- Four stuck students: one raised a hand, three stayed silent ----------
   const person = (raised) => `
     <svg viewBox="0 0 112 104" aria-hidden="true">

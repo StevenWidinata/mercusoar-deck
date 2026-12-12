@@ -197,6 +197,228 @@
   <div class="try"><p>Try the student side<span>Demo data: other Flares come from simulated students</span></p><img data-qr="prototype" alt=""></div>
 </section>
 
+<!-- ============================== 8: Technical, architecture ============================== -->
+<section class="slide s-arch" data-section="Technical Approach" data-step="6" data-track="Technical" data-pg="8">
+  <h2 class="headline">No server, no internet. <em>PC 1 is the hub.</em></h2>
+  <div class="arch">
+    <svg viewBox="0 0 1120 660" role="img" aria-labelledby="arch-title arch-desc">
+      <title id="arch-title">How Mercusoar runs inside one lab</title>
+      <desc id="arch-desc">Student PCs send Flares over the lab network to a hub that runs inside the front assistant's app on PC 1. The hub writes every change to a Logbook, logs the back assistant in with SPAKE2, and the front console sends questions to the projector without PC numbers.</desc>
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#9fb3c8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+        <marker id="ah-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#ffc857" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+      </defs>
+      <!-- zone: the lab network -->
+      <rect x="16" y="24" width="1088" height="560" rx="10" class="a-zone"/>
+      <rect x="36" y="14" width="452" height="22" class="a-mask"/>
+      <text x="44" y="30" class="a-zone-t">Lab network only. Nothing goes to the internet.</text>
+      <!-- PC 1 container -->
+      <rect x="420" y="72" width="380" height="464" rx="10" class="a-box-pc"/>
+      <text x="444" y="102" class="a-pc-t">PC 1: Front assistant app</text>
+
+      <!-- arrows first -->
+      <path d="M286 160H462" class="a-ln amber" marker-end="url(#ah-a)"/>
+      <path d="M464 208H288" class="a-ln dash" marker-end="url(#ah)"/>
+      <path d="M286 256H462" class="a-ln amber dash" marker-end="url(#ah-a)"/>
+      <path d="M171 392V306" class="a-ln dash" marker-end="url(#ah)"/>
+      <path d="M746 168H918" class="a-ln" marker-start="url(#ah)" marker-end="url(#ah)"/>
+      <path d="M746 268H918" class="a-ln" marker-end="url(#ah)"/>
+      <path d="M605 304V334" class="a-ln" marker-end="url(#ah)"/>
+      <path d="M746 420H918" class="a-ln" marker-end="url(#ah)"/>
+
+      <!-- arrow labels on masks -->
+      <rect x="306" y="128" width="96" height="22" class="a-mask"/><text x="354" y="144" class="a-lbl amber">Flare</text>
+      <rect x="298" y="176" width="112" height="22" class="a-mask"/><text x="354" y="192" class="a-lbl">own Flare only</text>
+      <rect x="298" y="224" width="112" height="22" class="a-mask"/><text x="354" y="240" class="a-lbl amber">Beam, on Allow</text>
+      <rect x="182" y="338" width="88" height="22" class="a-mask"/><text x="226" y="354" class="a-lbl">pins the hub</text>
+      <rect x="806" y="136" width="108" height="22" class="a-mask"/><text x="860" y="152" class="a-lbl">SPAKE2 login</text>
+      <rect x="806" y="236" width="108" height="22" class="a-mask"/><text x="860" y="252" class="a-lbl">every change</text>
+      <rect x="806" y="388" width="108" height="22" class="a-mask"/><text x="860" y="404" class="a-lbl">question only</text>
+
+      <!-- student PCs: a stack -->
+      <rect x="72" y="96" width="214" height="192" rx="8" class="a-node back2"/>
+      <rect x="64" y="104" width="214" height="192" rx="8" class="a-node back1"/>
+      <rect x="56" y="112" width="230" height="192" rx="8" class="a-node"/>
+      <text x="80" y="152" class="a-name">Student PCs</text>
+      <text x="80" y="178" class="a-sub">PC 2 to 39</text>
+      <text x="80" y="230" class="a-sub2">Send a Flare</text>
+      <text x="80" y="254" class="a-sub2">See their place in line</text>
+      <text x="80" y="278" class="a-sub2">Allow or stop a Beam</text>
+
+      <!-- lab config -->
+      <rect x="56" y="392" width="230" height="112" rx="8" class="a-node file"/>
+      <text x="80" y="430" class="a-name sm">Lab config file</text>
+      <text x="80" y="456" class="a-sub2">Role and PC number fixed</text>
+      <text x="80" y="480" class="a-sub2">Hub fingerprint</text>
+
+      <!-- hub (focal) -->
+      <rect x="464" y="112" width="282" height="192" rx="8" class="a-node hub"/>
+      <text x="488" y="150" class="a-name hub">Hub</text>
+      <text x="548" y="150" class="a-sub">Rust, port 47800</text>
+      <text x="488" y="196" class="a-sub2 on">Fair queue and roles</text>
+      <text x="488" y="222" class="a-sub2 on">TLS 1.3 on every link</text>
+      <text x="488" y="248" class="a-sub2 on">Beam relay, 6 frames/s max</text>
+      <text x="488" y="274" class="a-sub2 on">Answers students looking for it</text>
+
+      <!-- console -->
+      <rect x="464" y="336" width="282" height="168" rx="8" class="a-node"/>
+      <text x="488" y="372" class="a-name sm">Console</text>
+      <text x="488" y="396" class="a-sub2">Lab Chart and queue</text>
+      <g data-minichart transform="translate(488 416)"></g>
+
+      <!-- right column -->
+      <rect x="920" y="120" width="168" height="96" rx="8" class="a-node"/>
+      <text x="940" y="158" class="a-name sm">Back assistant</text>
+      <text x="940" y="184" class="a-sub">PC 40, passcode</text>
+      <rect x="920" y="236" width="168" height="64" rx="8" class="a-node store"/>
+      <text x="940" y="264" class="a-name sm">Logbook</text>
+      <text x="940" y="286" class="a-sub">SQLite on PC 1</text>
+      <rect x="920" y="372" width="168" height="96" rx="8" class="a-node"/>
+      <text x="940" y="410" class="a-name sm">Projector</text>
+      <text x="940" y="436" class="a-sub">No PC number</text>
+
+      <!-- legend strip -->
+      <g transform="translate(16 618)" class="a-legend">
+        <path d="M0 0H40" class="a-ln amber"/><text x="52" y="5">Flare path</text>
+        <path d="M170 0H210" class="a-ln dash"/><text x="222" y="5">Only when allowed or needed</text>
+        <rect x="470" y="-9" width="18" height="18" rx="4" class="a-node hub"/><text x="500" y="5">Where the four rules are enforced</text>
+      </g>
+    </svg>
+  </div>
+  <div class="builtwith">
+    <h3>Built with</h3>
+    <table data-stack></table>
+    <p class="source">Every link runs over the lab Wi-Fi or LAN. Students need no firewall change; only PC 1 listens.</p>
+  </div>
+</section>
+
+<!-- ============================== 9: Technical, security ============================== -->
+<section class="slide s-sec" data-section="Technical Approach" data-step="6" data-track="Technical" data-pg="9">
+  <h2 class="headline">Private by construction, <em>and tested that way</em></h2>
+  <div class="sec-table paper">
+    <table data-security></table>
+  </div>
+  <div class="flare-card">
+    <h3>What one Flare holds</h3>
+    <ul class="holds" data-holds></ul>
+    <h3 class="never-h">Never stored</h3>
+    <ul class="never" data-never></ul>
+  </div>
+  <div class="limits">
+    <h3>Known limits</h3>
+    <ul data-limits></ul>
+  </div>
+</section>
+
+<!-- ============================== 10: Validation, tests ============================== -->
+<section class="slide s-tests" data-section="Validation &amp; Impact" data-step="7" data-track="Validation" data-pg="10">
+  <h2 class="headline">72 automated tests. <em>All pass.</em></h2>
+  <div class="tests-chart">
+    <div class="chart-h"><h3>Tests by module</h3><span class="key"><i style="background:var(--amber)"></i>11 Dec, v0.3.0</span><span class="key"><i class="ghost"></i>Semifinal run, 27 Nov</span></div>
+    <div class="tbars" data-tbars></div>
+    <p class="source">Count of tests in each Rust file on main. The proposal's run on 27 Nov had 22 (20 hub, 2 config). Finding the hub (9) was added on 28 Nov. Run with <code>npm test</code>; CI runs them before every release.</p>
+  </div>
+  <div class="manual">
+    <h3>Run by hand</h3>
+    <ul data-manual></ul>
+  </div>
+  <div class="proof">
+    <span class="big">3</span>
+    <p>tests attack the network. One records all traffic and finds no passcode or question in it. Two put a fake hub in the middle, and it is refused.</p>
+  </div>
+</section>
+
+<!-- ============================== 11: Validation, trial ============================== -->
+<section class="slide s-trial" data-section="Validation &amp; Impact" data-step="7" data-track="Validation" data-pg="11">
+  <h2 class="headline">Mini-lab trial: <em>raised hand vs Mercusoar</em></h2>
+  <ol class="protocol">
+    <li><b data-volunteers>6 to 10 volunteers</b><span>Classmates, 12 to 15 Dec</span></li>
+    <li><b>One task set, twice</b><span>Once raising hands, once with Mercusoar</span></li>
+    <li><b>Order swapped</b><span>Half start with each, so practice doesn't decide</span></li>
+    <li><b>Three measures</b><span>Who asks, how long they wait, repeated explanations</span></li>
+  </ol>
+  <div class="trial-grid" data-trial></div>
+  <p class="source trial-note" data-trial-note></p>
+</section>
+
+<!-- ============================== 12: Impact ============================== -->
+<section class="slide s-impact" data-section="Validation &amp; Impact" data-step="7" data-track="Validation" data-pg="12">
+  <h2 class="headline">Who gains, <em>and what a lab pays</em></h2>
+  <div class="gains">
+    <div class="gain g1">
+      <i class="ic" data-ic="hand"></i>
+      <h3>Students</h3>
+      <p>Ask without the spotlight, and see their place in line.</p>
+      <div class="ev"><b data-q="Q7"></b><span>say asking from their PC would help</span></div>
+      <div class="ev"><b data-q="Q10"></b><span>are interested in using it</span></div>
+    </div>
+    <div class="gain g2">
+      <i class="ic" data-ic="headset"></i>
+      <h3>Lab assistants</h3>
+      <p>See every request, its question and its wait before walking over. Explain a repeated question once, at the front.</p>
+      <div class="ev"><b>2 of 2</b><span>interviewed are called for questions they just answered</span></div>
+    </div>
+    <div class="gain g3">
+      <i class="ic" data-ic="graduation-cap"></i>
+      <h3>Course coordinators</h3>
+      <p>The Logbook shows which tasks students got stuck on, per session, as a CSV. The summary view comes next (FD2).</p>
+    </div>
+  </div>
+  <ol class="adopt">
+    <li><b>One lab</b><span>Install on its 40 PCs, one config file each</span></li>
+    <li><b>One pilot session</b><span>A real practicum, read from the Logbook export</span></li>
+    <li><b>Every BINUS lab</b><span>With its own room layout</span></li>
+  </ol>
+  <div class="needs paper">
+    <h3>What one lab needs to start</h3>
+    <table class="needs-t">
+      <tr><td>Hardware</td><td>The 40 PCs it already has</td></tr>
+      <tr><td>Server or cloud</td><td>None. The hub runs on PC 1</td></tr>
+      <tr><td>Internet</td><td>None</td></tr>
+      <tr><td>Accounts</td><td>None, no student IDs</td></tr>
+      <tr><td>Install</td><td>Per-user installer, no admin rights</td></tr>
+      <tr><td>Setup</td><td>One config file per PC</td></tr>
+      <tr><td>Licence</td><td><b>Free</b>. NetSupport School and LanSchool need a paid licence</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ============================== 13: Progress ============================== -->
+<section class="slide s-progress" data-section="Development Progress &amp; Next Steps" data-step="8" data-track="Progress" data-pg="13">
+  <h2 class="headline">Since the semifinal: <em>four features shipped</em></h2>
+  <div class="commits">
+    <div class="chart-h"><h3>Commits on main, per day</h3><span class="key">60 commits, 16 Nov to 11 Dec</span></div>
+    <svg data-commits viewBox="0 0 1060 380" role="img" aria-label="Commits per day on main: 2 on 16 Nov, 2 on 17 Nov, 17 on 26 Nov, 4 on 27 Nov, 5 on 28 Nov, 30 on 11 Dec"></svg>
+  </div>
+  <div class="growth">
+    <div class="tnum"><span class="from">22</span><span class="arrow" aria-hidden="true"></span><span class="to">72</span></div>
+    <p>automated tests, semifinal run to v0.3.0</p>
+  </div>
+  <div class="prs">
+    <h3>Merged pull requests, 11 Dec</h3>
+    <ul data-prs></ul>
+  </div>
+  <div class="rel">
+    <div class="rel-row" data-releases></div>
+    <div class="gh"><img data-qr="github" alt=""><p>Every commit, PR and release<span>github.com/Jonathanjeheskiel/Mercusoar</span></p></div>
+  </div>
+</section>
+
+<!-- ============================== 14: Next steps ============================== -->
+<section class="slide s-next" data-section="Development Progress &amp; Next Steps" data-step="8" data-track="Progress" data-pg="14">
+  <h2 class="headline">What's next, <em>and what we haven't proven</em></h2>
+  <div class="road">
+    <div class="col built"><h3>Built, v0.3.0</h3><ul data-road="built"></ul></div>
+    <div class="col fd"><h3>By Final Day</h3><ul data-road="finalDay"></ul></div>
+    <div class="col after"><h3>After the competition</h3><ul data-road="after"></ul></div>
+  </div>
+  <svg class="rail" data-rail viewBox="0 0 1728 96" role="img" aria-label="Dates to Final Day: v0.3.0 on 11 December, mini-lab trial 12 to 15 December, final submission 18 December, Final Day 19 December"></svg>
+  <div class="unproven">
+    <h3>Not proven yet</h3>
+    <div class="np" data-notproven></div>
+  </div>
+</section>
+
 <!-- ============================== 15: Closing ============================== -->
 <section class="slide s-close" data-section="Closing" data-track="Progress" data-pg="15">
   <div class="bg" aria-hidden="true"></div>

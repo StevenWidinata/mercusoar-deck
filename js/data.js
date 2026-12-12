@@ -91,6 +91,7 @@ window.DATA = {
     { n: 3, title: 'Encrypt hub connections and refuse fake hubs', add: 1871, del: 151 },
     { n: 4, title: 'Logbook v0', add: 935, del: 94 },
     { n: 5, title: 'Beam (view only) with consent', add: 2137, del: 66 },
+    { n: 6, title: 'Bump version to 0.3.0', add: 6, del: 6 },
   ],
   releases: [
     { tag: 'v0.1.0', date: '11 Dec', what: 'First Windows installer' },
@@ -138,6 +139,75 @@ window.DATA = {
     { lane: 's', title: 'Allows a Beam', sub: 'Nothing shows until she says yes', img: 'assets/screens/mock-consent.png', mock: true },
     { lane: 'a', title: 'Sees the screen', sub: 'And sends a private hint', img: 'assets/screens/mock-beam-crop.png', mock: true },
     { lane: 'a', title: 'Resolved', sub: 'A repeated question goes on the projector', img: 'assets/screens/projector-crop.png' },
+  ],
+
+  // Tech stack, from the README on main. why = the reason, in one line.
+  stack: [
+    { name: 'Tauri 2 (Rust)', why: 'One small native Windows app on every PC' },
+    { name: 'React 19 + TypeScript', why: 'Student, assistant and projector screens' },
+    { name: 'tokio + tungstenite', why: 'The hub: a WebSocket server inside PC 1' },
+    { name: 'rustls + ring', why: 'TLS 1.3 on every connection' },
+    { name: 'spake2', why: 'Assistant login that never sends the passcode' },
+    { name: 'rusqlite', why: 'Logbook: one SQLite file on the hub PC' },
+    { name: 'xcap + image', why: 'Beam: capture and JPEG, kept in memory only' },
+  ],
+
+  // Threat -> defence -> the automated test that proves it (test names from main, 11 Dec).
+  security: [
+    { threat: 'A classmate sees who asked', defence: 'The hub sends each student only their own Flare', test: 'only_assistants_see_the_queue_and_pc_numbers', file: 'hub' },
+    { threat: 'A student opens the assistant view', defence: 'New passcode every session; 5 wrong tries lock that PC out for 10 min', test: 'guessing_passcodes_locks_the_pc_out', file: 'hub' },
+    { threat: 'Someone on the Wi-Fi reads Flares', defence: 'TLS 1.3 on every link; the passcode is never sent (SPAKE2)', test: 'nothing_readable_on_the_network', file: 'hub' },
+    { threat: 'A fake hub on the network', defence: 'The hub proves the passcode first; pinned PCs check its fingerprint', test: 'a_fake_hub_in_the_middle_cannot_log_in_or_fool_the_assistant', file: 'hub' },
+    { threat: 'A laptop poses as PC 14', defence: 'One computer can be only one online PC', test: 'another_computer_cannot_pose_as_an_online_pc', file: 'hub' },
+    { threat: 'A screen is seen without consent', defence: 'No frame passes before Allow, and only to the assistant who took the Flare', test: 'no_frames_are_passed_on_before_the_student_says_yes', file: 'hub' },
+    { threat: 'Two assistants walk to one student', defence: 'A Flare can be claimed once; only its claimer resolves it', test: 'two_assistants_cannot_claim_the_same_flare', file: 'hub' },
+  ],
+  flareHolds: ['PC number', 'Task number (optional)', 'Question, up to 200 characters (optional)', 'When it was sent, claimed and closed', 'Which seat claimed it: Front or Back'],
+  flareNever: ['Names or accounts', 'Student IDs', 'Screens: Beam frames stay in memory'],
+  securityLimits: [
+    'A PC without the hub fingerprint in its config accepts any hub, so an active attacker on the network could read that student\'s own Flare.',
+    'The installer is not code-signed yet, so Windows SmartScreen warns on first run.',
+  ],
+
+  // Checks run by hand, from the README "Tested" note on main.
+  manualRuns: [
+    { what: 'Flare to claim, resolve and projector', how: 'Team laptop, simulated students', done: true },
+    { what: 'Logbook: CSV holds the right times and outcomes', how: 'Simulated Flares with task numbers', done: true },
+    { what: 'Beam: refuse, allow, read code at 100%, hint, Stop', how: 'One laptop, two windows', done: true },
+    { what: 'Finding the hub automatically', how: 'One laptop', done: true },
+    { what: 'Finding the hub across two laptops', how: 'Phone hotspot', done: false },
+    { what: 'Real students in a lab session', how: 'Mini-lab trial, 12 to 15 Dec', done: false },
+  ],
+
+  // Test counts per module at the semifinal run (27 Nov: 20 hub + 2 config) and now.
+  // discovery.rs (9 tests) landed on 28 Nov, after that run.
+  testsThen: { hub: 20, lib: 2 },
+
+  milestones: [
+    { date: '2026-11-28', label: 'Semifinal proposal' },
+    { date: '2026-12-07', label: 'Top 10' },
+  ],
+
+  roadmap: {
+    built: ['Flare, fair queue, Lab Chart, projector view', 'TLS 1.3, SPAKE2 login, hub fingerprint', 'Windows installer from GitHub Actions', 'Logbook v0 with CSV export', 'Beam (view only) with consent and Stop'],
+    finalDay: [
+      { id: 'FD1', what: 'Beam control', detail: 'Click and type on the student PC, only after a second Allow, with its own Stop' },
+      { id: 'FD2', what: 'Session summary', detail: 'Flares per task, waiting times, the questions shown at the front most' },
+      { id: 'FD3', what: 'Trial fixes', detail: 'The most serious problems found in the mini-lab trial' },
+    ],
+    after: ['Room layouts for every BINUS lab', 'Reconnect automatically after a restart', 'Code-signed installer', 'A pilot in a real BINUS lab session'],
+  },
+  // Dates to Final Day. Submission date from the competition's final requirements.
+  rail: { from: '2026-12-10', to: '2026-12-20', events: [
+    { date: '2026-12-11', label: 'v0.3.0 released', kind: 'done' },
+    { from: '2026-12-12', to: '2026-12-15', label: 'Mini-lab trial', kind: 'band' },
+    { date: '2026-12-18', label: 'Final submission', kind: 'due' },
+    { date: '2026-12-19', label: 'Final Day', kind: 'due' },
+  ] },
+  notProven: [
+    { what: 'That more stuck students ask', why: 'Survey answers are what students say they would do. The trial is the first behaviour test.' },
+    { what: 'That it works in a full lab', why: 'Tested on team laptops with simulated students, not 40 PCs on lab Wi-Fi.' },
+    { what: 'That it fits every BINUS lab', why: 'Observed in two classes (LA08, LB08) of one programme.' },
   ],
 
   // Mini-lab trial, 12-15 Dec. null until the team sends the results.
