@@ -57,3 +57,5 @@ A smarter campus is every stuck student getting help when they need it. The QR c
 - **What if the lab firewall blocks it?** Only PC 1 listens, and the hub address can be typed by hand. [A4]
 - **What data do you keep?** PC number, optional task and question, and timestamps. No names or IDs, and Beam frames are never stored. [A5]
 - **Did you use AI?** Yes, for code. The team chose the idea, made the design decisions, and reviewed and tested all the code. [A11]
+- **"About 3 in 4" of how many?** The 60 is all students in LA08 and LB08. The proposal doesn't record how many of them got stuck, so the share is approximate. (Team: bring the real count from Elxinvy's observation notes. If it exists, give it here.)
+- **Why were all four PRs merged and released on 11 Dec?** Work ran from 16 Nov on (see the commit chart). Each feature was built and tested on its own branch, then merged and released once its tests passed. (Team: confirm this matches how you actually worked before saying it.)

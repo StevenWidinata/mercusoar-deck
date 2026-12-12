@@ -113,7 +113,7 @@
     const cell = (v) =>
       v === 'y' ? icon('check', 'mk y') : v === 'n' ? icon('x', 'mk n') : v === 'q' ? icon('minus', 'mk q') : v === 'na' ? '<span style="color:#8a9bb0">n/a</span>' : v;
     host.innerHTML =
-      `<thead><tr><th></th>${C.cols.map((c, i) => `<th class="${i === last ? 'us' : ''}">${c}</th>`).join('')}</tr></thead><tbody>` +
+      `<thead><tr><th class="cmp-key"><span>${icon('check', 'mk y')}documented</span><span>${icon('x', 'mk n')}not possible</span><span>${icon('minus', 'mk q')}not in their docs</span></th>${C.cols.map((c, i) => `<th class="${i === last ? 'us' : ''}">${c}</th>`).join('')}</tr></thead><tbody>` +
       C.rows.map((r) => `<tr><td>${r.label}</td>${r.v.map((v, i) => `<td class="${i === last ? 'us' : ''}">${cell(v)}</td>`).join('')}</tr>`).join('') +
       '</tbody>';
   });
