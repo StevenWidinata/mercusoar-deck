@@ -9,3 +9,6 @@ assets/qr/_*.png
 # Reference material from other teams and raw handbook files stay local
 reference/
 *.docx
+
+# team photos stay local (personal data); the deck still renders them from disk
+assets/team/
