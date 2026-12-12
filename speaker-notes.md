@@ -24,7 +24,7 @@ The raised hand becomes a private Flare. Nadia sends one from her own PC, with a
 Help buttons exist in classroom tools. What none of the tools we compared combines are these four rules. Private: students see only their own Flare. Fair: oldest first, and only the assistant who took it can close it. Consent first: no screen is shown until the student presses Allow. Local only: no server, no internet. The rules live in the hub's code, so a lab can't switch them off. [A3]
 
 ## 7. Demo
-Now the live demo. Watch three things: classmates see nothing, every Flare has a timer and is served in order, and no screen opens until the student says yes. The pictures for steps 5 and 6 are labelled "Design mockup" because we don't have screenshots of the built Beam screens yet, but Beam itself ships in v0.3.0 and the demo shows the real thing. The other Flares in the demo come from simulated students.
+Now the live demo. Watch three things: classmates see nothing, every Flare has a timer and is served in order, and no screen opens until the student says yes. Every picture on this slide, Beam included, is a screenshot of v0.3.0; the code on the shared screen is a sample task we set up for the screenshot. The other Flares in the demo come from simulated students.
 (Run the demo. Fallback if anything fails: the clickable prototype from the QR code.)
 
 ## 8. Architecture

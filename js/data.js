@@ -132,14 +132,14 @@ window.DATA = {
   },
 
   // Live demo, in order. lane: s = student laptop, a = assistant laptop.
-  // mock: true marks design mockups from the semifinal; the built v0.3 is shown live.
+  // Every picture is a screenshot of the built app (v0.3.0). Steps 5-6: Beam on one laptop, 12 Dec; the shared screen is a sample task page. mock: true would mark a design mockup.
   demo: [
     { lane: 's', title: 'Sends a Flare', sub: 'Task tag and an optional question', img: 'assets/screens/student-form-crop.png', amber: true },
     { lane: 'a', title: 'It lights up', sub: 'On the Lab Chart and in the queue', img: 'assets/screens/console-crop.png', amber: true },
     { lane: 'a', title: '"I\'ll take it"', sub: 'The other assistant sees it is taken', img: 'assets/screens/assistant-queue-crop.png' },
     { lane: 's', title: 'Help is on the way', sub: 'She knows who is coming', img: 'assets/screens/student-helped-crop.png' },
-    { lane: 's', title: 'Allows a Beam', sub: 'Nothing shows until she says yes', img: 'assets/screens/mock-consent.png', mock: true },
-    { lane: 'a', title: 'Sees the screen', sub: 'And sends a private hint', img: 'assets/screens/mock-beam-crop.png', mock: true },
+    { lane: 's', title: 'Allows a Beam', sub: 'Nothing shows until she says yes', img: 'assets/screens/beam-consent-crop.png' },
+    { lane: 'a', title: 'Sees the screen', sub: 'And sends a private hint', img: 'assets/screens/beam-view-crop.png' },
     { lane: 'a', title: 'Resolved', sub: 'A repeated question goes on the projector', img: 'assets/screens/projector-crop.png' },
   ],
 
