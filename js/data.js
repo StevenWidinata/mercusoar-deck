@@ -18,10 +18,10 @@ window.DATA = {
 
   team: [
     // did: contributions to the semifinal, from the proposal's Table 4.
-    { name: 'Steven Widinata', role: 'Team lead, hub and security', photo: 'assets/team/steven.png', did: 'Hub hardening: passcode lockout, connection limits, role locks; hub tests' },
-    { name: 'Jonathan Jeheskiel', role: 'App and interface', photo: 'assets/team/jonathan.png', did: 'Student screen, Lab Chart, queue and projector view; finding the hub' },
-    { name: 'Elxinvy Caitlyn Gunawan', role: 'User research and design', photo: 'assets/team/elxinvy.png', did: 'Survey, assistant interviews, observation; personas and wireframes' },
-    { name: 'Moses Joshua Lesmana', role: 'Validation and testing', photo: 'assets/team/moses-crop.png', did: 'Test scenarios with simulated students; trial plan and measures' },
+    { name: 'Steven Widinata', role: 'Team lead, hub and security', photo: 'assets/team/steven-studio.jpg', did: 'Hub hardening: passcode lockout, connection limits, role locks; hub tests' },
+    { name: 'Jonathan Jeheskiel', role: 'App and interface', photo: 'assets/team/jonathan-studio.jpg', did: 'Student screen, Lab Chart, queue and projector view; finding the hub' },
+    { name: 'Elxinvy Caitlyn Gunawan', role: 'User research and design', photo: 'assets/team/elxinvy-studio.jpg', did: 'Survey, assistant interviews, observation; personas and wireframes' },
+    { name: 'Moses Joshua Lesmana', role: 'Validation and testing', photo: 'assets/team/moses-studio.jpg', did: 'Test scenarios with simulated students; trial plan and measures' },
   ],
 
   // Classroom observation. Source: Team jonathanfurry (2026d); proposal claims log.
@@ -46,12 +46,12 @@ window.DATA = {
       { id: 'r2', label: 'Round 2', n: 205, dates: '28 Nov to 10 Dec', scale: 'no neutral option' },
     ],
     items: [
-      { id: 'Q1', short: 'Stuck without knowing how to solve it', text: 'I have been stuck on a lab task without knowing how to solve it', r1: 44, r2: 74, all: 69 },
-      { id: 'Q2', short: 'Sometimes choose not to ask when stuck', text: 'I sometimes choose not to ask the lab assistant even when I am stuck', r1: 36, r2: 71, all: 64 },
-      { id: 'Q3', short: 'Embarrassed to ask in front of classmates', text: 'I feel embarrassed or uncomfortable asking the assistant in front of classmates', r1: 22, r2: 67, all: 59 },
+      { id: 'Q1', hl: '<b>Stuck</b> without knowing how to solve it', short: 'Stuck without knowing how to solve it', text: 'I have been stuck on a lab task without knowing how to solve it', r1: 44, r2: 74, all: 69 },
+      { id: 'Q2', hl: 'Sometimes <b>choose not to ask</b> when stuck', short: 'Sometimes choose not to ask when stuck', text: 'I sometimes choose not to ask the lab assistant even when I am stuck', r1: 36, r2: 71, all: 64 },
+      { id: 'Q3', hl: '<b>Embarrassed</b> to ask in front of classmates', short: 'Embarrassed to ask in front of classmates', text: 'I feel embarrassed or uncomfortable asking the assistant in front of classmates', r1: 22, r2: 67, all: 59 },
       { id: 'Q4', short: 'Rather ask if only the assistant can see', text: 'I would rather ask if only the assistant, not other students, can see my request', r1: 38, r2: 73, all: 67 },
       { id: 'Q5', short: 'Hard to get help when many need it', text: "It is hard to get the assistant's help when many students also need it", r1: 31, r2: 75, all: 67 },
-      { id: 'Q6', short: 'Have waited a long time for help', text: 'I have waited a long time for help during a lab session', r1: 24, r2: 74, all: 65 },
+      { id: 'Q6', hl: 'Have <b>waited a long time</b> for help', short: 'Have waited a long time for help', text: 'I have waited a long time for help during a lab session', r1: 24, r2: 74, all: 65 },
       { id: 'Q7', short: 'Asking from my PC would help', text: 'Asking for help from my computer, without raising my hand, would help me', r1: 58, r2: 80, all: 76 },
       { id: 'Q8', short: 'Need to know my place in the queue', text: 'I need to know my place in the queue to estimate how long I will wait', r1: 49, r2: 74, all: 69 },
       { id: 'Q9', short: 'Consented screen sharing would help', text: 'Sharing my screen, with my consent, would help the assistant understand my problem', r1: 60, r2: 77, all: 74 },
@@ -104,16 +104,16 @@ window.DATA = {
   // Persona pain points, each tied to its evidence.
   personas: {
     nadia: [
-      { text: 'Gets stuck on errors she cannot solve alone', q: 'Q1' },
-      { text: 'Sometimes stays silent instead of asking', q: 'Q2' },
-      { text: 'Does not know when it will be her turn', q: 'Q8' },
+      { text: "Gets <b>stuck on errors</b> she can't solve alone", q: 'Q1' },
+      { text: 'Sometimes <b>stays silent</b> instead of asking', q: 'Q2' },
+      { text: '<b>Does not know</b> when it will be her turn', q: 'Q8' },
     ],
     bima: [
       // Proposal: "both assistants we interviewed are called many times per session, often for a
       // question they have just answered at another PC". The other two are from the interviews, no count.
-      { text: 'Called many times, often for a question just answered at another PC', interviews: 2 },
-      { text: 'Cannot tell who raised a hand first', interviews: null },
-      { text: 'Must walk over before knowing the problem', interviews: null },
+      { text: 'Called many times, often for <b>a question just answered</b> at another PC', interviews: 2 },
+      { text: '<b>Cannot tell</b> who raised a hand first', interviews: null },
+      { text: '<b>Must walk over</b> before knowing the problem', interviews: null },
     ],
   },
 

@@ -1,7 +1,6 @@
 // Builds the shared frame on every slide and fills charts from window.DATA.
 (function () {
   const D = window.DATA;
-  const SECTIONS = ['Team', 'Problem', 'Users', 'Solution', 'Demo', 'Technical', 'Validation', 'Progress'];
   const el = (tag, cls, html) => {
     const n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -9,7 +8,7 @@
     return n;
   };
 
-  // ---------- Frame: section pill + logos on top, brand + section track + page number below ----------
+  // ---------- Frame: section pill + logos on top, a small page number below ----------
   let counted = 0;
   document.querySelectorAll('.slide').forEach((s) => {
     const kind = s.dataset.kind || 'counted'; // cover | counted | appendix
@@ -27,13 +26,9 @@
     s.prepend(top);
 
     if (kind !== 'cover') {
-      const bottom = el('div', 'frame-bottom');
-      const track = s.dataset.track;
-      bottom.innerHTML = `<span class="brand"><img src="assets/logos/mercusoar-mark.png" alt="">Mercusoar</span>
-        <span>Team ${D.meta.team}</span>
-        <span class="track">${SECTIONS.map((t) => `<span class="${t === track ? 'on' : ''}">${t}</span>`).join('')}</span>
-        <span class="pg">${kind === 'appendix' ? s.dataset.ap : s.dataset.pg || counted}</span>`;
-      s.append(bottom);
+      // Only a small page number remains at the bottom; the brand and section track are gone.
+      const pg = el('span', 'pg-num', kind === 'appendix' ? s.dataset.ap : s.dataset.pg || String(counted));
+      s.append(pg);
     }
   });
 
@@ -59,7 +54,7 @@
         const on = Math.round((it.all / 100) * D.lab.seats);
         const seats = Array.from({ length: D.lab.seats }, (_, i) => `<i class="${i < on ? 'on' : ''}"></i>`).join('');
         return `<div class="row${id === key ? ' key' : ''}">
-          <div class="lbl">${it.short}<small>${on} of ${D.lab.seats} seats</small></div>
+          <div class="lbl">${it.hl || it.short}<small>${on} of ${D.lab.seats} seats</small></div>
           <div class="seats40" role="img" aria-label="${it.all}% agree: ${on} of ${D.lab.seats} seats">${seats}</div>
           <div class="val">${it.all}%</div>
         </div>`;
@@ -77,7 +72,7 @@
   // ---------- Team ----------
   document.querySelectorAll('[data-team]').forEach((host) => {
     host.innerHTML = D.team
-      .map((m) => `<div class="member"><div class="ph"><img src="${m.photo}" alt="${m.name}"></div><h3>${m.name}</h3><div class="role">${m.role}</div><p>${m.did || ''}</p></div>`)
+      .map((m) => `<div class="member"><div class="ph"><img src="${m.photo}" alt="${m.name}"></div><h3>${m.name}</h3><div class="role">${m.role}</div></div>`)
       .join('');
   });
 
@@ -95,12 +90,12 @@
       .map((p) => {
         if (p.q) {
           const it = D.survey.items.find((x) => x.id === p.q);
-          return `<div class="pain"><div><b>${p.text}</b><small>Survey ${p.q}, n = ${D.survey.n}</small></div>
+          return `<div class="pain"><div><span class="pt">${p.text}</span><small>Survey ${p.q}, n = ${D.survey.n}</small></div>
             <div class="meter"><span class="bar"><i style="width:${it.all}%"></i></span><span class="pct">${it.all}%</span></div></div>`;
         }
-        if (!p.interviews) return `<div class="pain"><div><b>${p.text}</b><small>Assistant interviews</small></div><div class="meter"></div></div>`;
+        if (!p.interviews) return `<div class="pain"><div><span class="pt">${p.text}</span><small>Assistant interviews</small></div><div class="meter"></div></div>`;
         const dots = Array.from({ length: D.interviews.n }, () => '<i></i>').join('');
-        return `<div class="pain"><div><b>${p.text}</b><small>Both assistants we interviewed</small></div>
+        return `<div class="pain"><div><span class="pt">${p.text}</span><small>Both assistants we interviewed</small></div>
           <div class="meter"><span class="dots">${dots}</span><span class="pct">${p.interviews}/${D.interviews.n}</span></div></div>`;
       })
       .join('');
@@ -358,8 +353,9 @@
       ${raised ? '<path d="M74 50 Q84 34 86 8" stroke="#ffc857" stroke-width="9" stroke-linecap="round" fill="none"/><circle cx="86" cy="8" r="7" fill="#ffc857"/>' : ''}
     </svg>`;
   document.querySelectorAll('[data-four]').forEach((host) => {
-    host.innerHTML = [true, false, false, false]
-      .map((r) => `<div class="who">${person(r)}${r ? 'Raised a hand' : 'Stayed silent'}</div>`)
-      .join('');
+    host.innerHTML = `<div class="who-row">${[true, false, false, false].map((r) => `<div class="who${r ? ' up' : ''}">${person(r)}</div>`).join('')}</div>
+      <div class="split" role="img" aria-label="About 1 in 4 stuck students raised a hand; about 3 in 4 stayed silent">
+        <span class="raised"><b>1</b> raised a hand</span><span class="silent"><b>3</b> stayed silent</span>
+      </div>`;
   });
 })();

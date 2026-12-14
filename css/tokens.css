@@ -37,6 +37,9 @@
   --teal: #13a89e;
   --teal-soft: #4fd1c5;
   --coral: #ff7a6b;
+  /* Urgency: problem numbers only */
+  --red: #ff5a5f;
+  --red-ink: #c8262e;
   /* Paper and ink */
   --foam: #f7f9fb;
   --paper: #eef3f8;
