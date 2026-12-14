@@ -192,13 +192,13 @@
 <!-- ============================== 8: Technical, architecture ============================== -->
 <section class="slide s-arch" data-section="Technical Approach" data-step="6" data-track="Technical" data-pg="8">
   <h2 class="headline">No server, no internet. <em>PC 1 is the hub</em></h2>
-  <div class="arch">
+  <div class="arch paper">
     <svg viewBox="0 0 1120 660" role="img" aria-labelledby="arch-title arch-desc">
       <title id="arch-title">How Mercusoar runs inside one lab</title>
       <desc id="arch-desc">Student PCs send Flares over the lab network to a hub that runs inside the front assistant's app on PC 1. The hub writes every change to a Logbook, logs the back assistant in with SPAKE2, and the front console sends questions to the projector without PC numbers.</desc>
       <defs>
-        <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#9fb3c8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
-        <marker id="ah-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#ffc857" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+        <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#6b809b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+        <marker id="ah-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#e0a21b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
       </defs>
       <!-- zone: the lab network -->
       <rect x="16" y="24" width="1088" height="560" rx="10" class="a-zone"/>
@@ -279,8 +279,14 @@
   </div>
   <div class="builtwith">
     <h3>Built with</h3>
-    <table data-stack></table>
-    <p class="source">Every link runs over the lab Wi-Fi or LAN. Students need no firewall change; only PC 1 listens.</p>
+    <dl class="bw">
+      <dt>App on every PC</dt><dd>Tauri 2, React 19, TypeScript</dd>
+      <dt>Hub</dt><dd>Rust with tokio and tungstenite</dd>
+      <dt>Security</dt><dd>rustls, ring, spake2</dd>
+      <dt>Logbook</dt><dd>rusqlite, one file on PC 1</dd>
+      <dt>Beam</dt><dd>xcap and image, kept in memory</dd>
+    </dl>
+    <p class="bw-note">Only PC 1 listens. Students need <b>no firewall change</b> and <b>no internet</b>.</p>
   </div>
 </section>
 
@@ -296,19 +302,16 @@
     <h3 class="never-h">Never stored</h3>
     <ul class="never" data-never></ul>
   </div>
-  <div class="limits">
-    <h3>Known limits</h3>
-    <ul data-limits></ul>
-  </div>
+  <p class="source sec-note">Each row is checked by a named automated test in the hub (Appendix A6).</p>
 </section>
 
 <!-- ============================== 10: Validation, tests ============================== -->
 <section class="slide s-tests" data-section="Validation &amp; Impact" data-step="7" data-track="Validation" data-pg="10">
   <h2 class="headline">72 automated tests. <em>All pass</em></h2>
   <div class="tests-chart">
-    <div class="chart-h"><h3>Tests by module</h3><span class="key"><i style="background:var(--amber)"></i>11 Dec, v0.3.0</span><span class="key"><i class="ghost"></i>Semifinal proposal, 28 Nov</span></div>
-    <div class="tbars" data-tbars></div>
-    <p class="source">Count of tests in each Rust file on main. The semifinal proposal reported 31 (hub 20, finding the hub 9, config 2). Run with <code>npm test</code>; CI runs them before every release. Full list: Appendix A6.</p>
+    <div class="chart-h"><h3>Tests by module</h3><span class="key">Block size = number of tests</span></div>
+    <div class="tmap" data-tmap role="img" aria-label="72 tests by module: hub 40, finding the hub 9, Logbook 8, TLS and SPAKE2 login 7, encrypted client 3, Beam capture 3, lab config 2"></div>
+    <p class="source">Count of tests in each Rust file on main, v0.3.0. "Was" is the semifinal proposal, 31 in all. Full list: Appendix A6.</p>
   </div>
   <div class="manual">
     <h3>Run by hand</h3>
@@ -316,7 +319,7 @@
   </div>
   <div class="proof">
     <span class="big">3</span>
-    <p>tests attack the network. One records all traffic and finds no passcode or question in it. Two put a fake hub in the middle, and it is refused.</p>
+    <p><b>tests attack the network.</b> One records all traffic and finds no passcode or question in it. Two put a fake hub in the middle, and it is refused.</p>
   </div>
 </section>
 
@@ -329,38 +332,66 @@
     <li><b>Order swapped</b><span>Half start with each, so practice doesn't decide</span></li>
     <li><b>Three measures</b><span>Who asks, how long they wait, repeated explanations</span></li>
   </ol>
-  <div class="trial-grid" data-trial></div>
-  <p class="source trial-note" data-trial-note></p>
+  <div class="sim" data-sim role="img" aria-label="Scripted simulation of one lab session. Eight students get stuck at the same moments on both sides. With a raised hand, two raise it and six stay silent. With Mercusoar all eight send a Flare and two assistants take the oldest first."></div>
+  <p class="source trial-note">Scripted simulation: 10 minutes of one session, the same 8 stuck moments on both sides; 1 in 4 raising a hand is the ratio we observed. It shows what the trial compares, not its results.</p>
 </section>
 
 <!-- ============================== 12: Impact ============================== -->
 <section class="slide s-impact" data-section="Validation &amp; Impact" data-step="7" data-track="Validation" data-pg="12">
-  <h2 class="headline">Who gains, <em>and what a lab pays</em></h2>
+  <h2 class="headline">Who gains <em>from one private Flare</em></h2>
   <div class="gains">
-    <div class="gain g1">
-      <i class="ic" data-ic="hand"></i>
-      <h3>Students</h3>
-      <p>Ask without the spotlight, and see their place in line.</p>
+    <div class="gain">
+      <p class="who">Students</p>
+      <h3>Ask without the spotlight, and see their place in line</h3>
       <div class="ev"><b data-q="Q7"></b><span>say asking from their PC would help</span></div>
-      <div class="ev"><b data-q="Q10"></b><span>are interested in using it</span></div>
     </div>
-    <div class="gain g2">
-      <i class="ic" data-ic="headset"></i>
-      <h3>Lab assistants</h3>
-      <p>See every request, its question and its wait before walking over. Explain a repeated question once, at the front.</p>
-      <div class="ev"><b>2 of 2</b><span>interviewed are called for questions they just answered</span></div>
+    <div class="gain">
+      <p class="who">Lab assistants</p>
+      <h3>See every request before walking over, and explain a repeated question once</h3>
+      <div class="ev"><b>2 of 2</b><span>assistants we interviewed are called for questions they just answered</span></div>
     </div>
-    <div class="gain g3">
-      <i class="ic" data-ic="graduation-cap"></i>
-      <h3>Course coordinators</h3>
-      <p>The Logbook shows which tasks students got stuck on, per session, as a CSV. The summary view comes next (FD2).</p>
+    <div class="gain">
+      <p class="who">Course coordinators</p>
+      <h3>See which tasks students got stuck on, session by session</h3>
+      <div class="ev"><b>CSV</b><span>Logbook export works today; a summary view comes by Final Day</span></div>
     </div>
   </div>
-  <ol class="adopt">
-    <li><b>One lab</b><span>Install on its 40 PCs, one config file each</span></li>
-    <li><b>One pilot session</b><span>A real practicum, read from the Logbook export</span></li>
-    <li><b>Every BINUS lab</b><span>With its own room layout</span></li>
-  </ol>
+  <p class="source gains-note">Survey Q7, n = 250. Interviews with 2 BINUS lab assistants, 9 Nov 2026.</p>
+</section>
+
+<!-- ============================== 13: Progress ============================== -->
+<section class="slide s-progress" data-section="Development Progress &amp; Next Steps" data-step="8" data-track="Progress" data-pg="13">
+  <h2 class="headline">Since the semifinal: <em>four features shipped</em></h2>
+  <div class="commits">
+    <div class="chart-h"><h3>Commits on main, per day</h3><span class="key">60 commits, 16 Nov to 11 Dec</span></div>
+    <svg data-commits viewBox="0 0 1060 560" role="img" aria-label="Commits per day on main: 2 on 16 Nov, 2 on 17 Nov, 17 on 26 Nov, 4 on 27 Nov, 5 on 28 Nov, 30 on 11 Dec"></svg>
+  </div>
+  <div class="changelog">
+    <h3>Merged into main, 11 Dec</h3>
+    <ol data-changelog></ol>
+    <div class="gh"><img data-qr="github" alt=""><p>Every commit, pull request and release<span>github.com/Jonathanjeheskiel/Mercusoar</span></p></div>
+  </div>
+</section>
+
+<!-- ============================== 14: Next steps ============================== -->
+<section class="slide s-next" data-section="Development Progress &amp; Next Steps" data-step="8" data-track="Progress" data-pg="14">
+  <h2 class="headline">What's next, <em>and what we haven't proven</em></h2>
+  <div class="road">
+    <div class="col fd"><h3>By Final Day</h3><ul data-road="finalDay"></ul></div>
+    <div class="col after">
+      <h3>After the competition</h3>
+      <ol class="adopt">
+        <li><b>One lab</b><span>Install on its 40 PCs, one config file each</span></li>
+        <li><b>One pilot session</b><span>A real practicum, read from the Logbook export</span></li>
+        <li><b>Every BINUS lab</b><span>With its own room layout</span></li>
+      </ol>
+    </div>
+  </div>
+  <svg class="rail" data-rail viewBox="0 0 1150 96" role="img" aria-label="Dates to Final Day: v0.3.0 on 11 December, mini-lab trial 12 to 15 December, final submission 18 December, Final Day 19 December"></svg>
+  <div class="unproven">
+    <h3>Not proven yet</h3>
+    <div class="np" data-notproven></div>
+  </div>
   <div class="needs paper">
     <h3>What one lab needs to start</h3>
     <table class="needs-t">
@@ -372,42 +403,6 @@
       <tr><td>Setup</td><td>One config file per PC</td></tr>
       <tr><td>Licence</td><td><b>Free</b>. NetSupport School and LanSchool need a paid licence</td></tr>
     </table>
-  </div>
-</section>
-
-<!-- ============================== 13: Progress ============================== -->
-<section class="slide s-progress" data-section="Development Progress &amp; Next Steps" data-step="8" data-track="Progress" data-pg="13">
-  <h2 class="headline">Since the semifinal: <em>four features shipped</em></h2>
-  <div class="commits">
-    <div class="chart-h"><h3>Commits on main, per day</h3><span class="key">60 commits, 16 Nov to 11 Dec</span></div>
-    <svg data-commits viewBox="0 0 1060 380" role="img" aria-label="Commits per day on main: 2 on 16 Nov, 2 on 17 Nov, 17 on 26 Nov, 4 on 27 Nov, 5 on 28 Nov, 30 on 11 Dec"></svg>
-  </div>
-  <div class="growth">
-    <div class="tnum"><span class="from" data-bind="tests.semifinal.count">31</span><span class="arrow" aria-hidden="true"></span><span class="to">72</span></div>
-    <p>automated tests, semifinal proposal to v0.3.0</p>
-  </div>
-  <div class="prs">
-    <h3>Merged pull requests, 11 Dec</h3>
-    <ul data-prs></ul>
-  </div>
-  <div class="rel">
-    <div class="rel-row" data-releases></div>
-    <div class="gh"><img data-qr="github" alt=""><p>Every commit, PR and release<span>github.com/Jonathanjeheskiel/Mercusoar</span></p></div>
-  </div>
-</section>
-
-<!-- ============================== 14: Next steps ============================== -->
-<section class="slide s-next" data-section="Development Progress &amp; Next Steps" data-step="8" data-track="Progress" data-pg="14">
-  <h2 class="headline">What's next, <em>and what we haven't proven</em></h2>
-  <div class="road">
-    <div class="col built"><h3>Built, v0.3.0</h3><ul data-road="built"></ul></div>
-    <div class="col fd"><h3>By Final Day</h3><ul data-road="finalDay"></ul></div>
-    <div class="col after"><h3>After the competition</h3><ul data-road="after"></ul></div>
-  </div>
-  <svg class="rail" data-rail viewBox="0 0 1728 96" role="img" aria-label="Dates to Final Day: v0.3.0 on 11 December, mini-lab trial 12 to 15 December, final submission 18 December, Final Day 19 December"></svg>
-  <div class="unproven">
-    <h3>Not proven yet</h3>
-    <div class="np" data-notproven></div>
   </div>
 </section>
 
@@ -534,5 +529,6 @@
 <script src="js/data.js"></script>
 <script src="js/icons.js"></script>
 <script src="js/deck.js"></script>
+<script src="js/motion.js"></script>
 </body>
 </html>

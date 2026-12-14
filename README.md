@@ -13,7 +13,13 @@ npm install
 node scripts/qr.mjs                         # QR codes in assets/qr
 python scripts/qr_render.py && node scripts/qr_verify.mjs   # check every QR decodes to its URL
 python scripts/export.py                    # out/deck.pdf, out/png/, out/contact.jpg, plus rule checks
+pip install imageio-ffmpeg==0.6.0
+python scripts/record.py                    # out/video/slide-05, -07, -11.mp4 for Canva
 ```
+
+## Present
+
+Open `index.html?present` in a browser: one slide at a time, arrow keys or space to move, R to replay the animation on slides 5, 7 and 11. Without `?present` the page shows every slide as a still, which is what the PDF uses.
 
 `scripts/export.py` also checks the competition rules: no more than 15 counted slides (cover and appendix excluded), both the STACK 2026 and GDGoC ITB logos on every slide, and nothing spilling outside the slide.
 
@@ -27,5 +33,6 @@ css/tokens.css    palette and type, shared with the app and website
 css/deck.css      slide frame and layouts
 js/data.js        every number, with its source
 js/deck.js        frame, logos and charts built from data.js
+js/motion.js      slide 5, 7 and 11 animations, present mode
 scripts/          QR codes, renders, export
 ```

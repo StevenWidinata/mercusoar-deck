@@ -122,6 +122,7 @@
     D.demo.forEach((d, i) => {
       const n = document.createElement('div');
       n.className = `shot${d.amber ? ' amber' : ''}`;
+      n.dataset.i = i;
       n.style.left = `${i * step}px`;
       n.style.width = `${w}px`;
       n.innerHTML = `<div class="img"><img src="${d.img}" alt=""><span class="n">${i + 1}</span>${d.mock ? '<span class="mock">Design mockup</span>' : ''}</div><div class="txt"><b>${d.title}</b><span>${d.sub}</span></div>`;
@@ -137,29 +138,26 @@
       if (a.lane === b.lane) {
         const y = a.lane === 's' ? sBottom - imgH / 2 : aTop + imgH / 2;
         const x0 = i * step + w - off + 3, x1 = (i + 1) * step - off - 3;
-        parts.push(`<path d="M${x0} ${y}H${x1}" class="dw"/><path d="M${x1 - 6} ${y - 5}L${x1} ${y}L${x1 - 6} ${y + 5}" class="dh"/>`);
+        parts.push(`<g><path d="M${x0} ${y}H${x1}" class="dw"/><path d="M${x1 - 6} ${y - 5}L${x1} ${y}L${x1 - 6} ${y + 5}" class="dh"/></g>`);
       } else {
         const down = a.lane === 's';
         const y0 = down ? sBottom : aTop, y1 = down ? aTop : sBottom;
         const r = 14, xa = cx(i), xb = cx(i + 1);
-        parts.push(`<path class="dw" d="M${xa} ${y0}V${mid + (down ? -r : r)}Q${xa} ${mid} ${xa + r} ${mid}H${xb - r}Q${xb} ${mid} ${xb} ${mid + (down ? r : -r)}V${y1 + (down ? -2 : 2)}"/>` +
-          `<path class="dh" d="M${xb - 5} ${y1 + (down ? -8 : 8)}L${xb} ${y1 + (down ? -2 : 2)}L${xb + 5} ${y1 + (down ? -8 : 8)}"/>`);
+        parts.push(`<g><path class="dw" d="M${xa} ${y0}V${mid + (down ? -r : r)}Q${xa} ${mid} ${xa + r} ${mid}H${xb - r}Q${xb} ${mid} ${xb} ${mid + (down ? r : -r)}V${y1 + (down ? -2 : 2)}"/>` +
+          `<path class="dh" d="M${xb - 5} ${y1 + (down ? -8 : 8)}L${xb} ${y1 + (down ? -2 : 2)}L${xb + 5} ${y1 + (down ? -8 : 8)}"/></g>`);
       }
     }
     slide.querySelector('[data-wire]').innerHTML = `<style>.dw{fill:none;stroke:#ffc857;stroke-width:2.5;stroke-linecap:round}.dh{fill:none;stroke:#ffc857;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}</style>${parts.join('')}`;
   });
 
   // ---------- 8: stack table and the console's mini Lab Chart ----------
-  document.querySelectorAll('[data-stack]').forEach((t) => {
-    t.innerHTML = D.stack.map((r) => `<tr><td>${r.name}</td><td>${r.why}</td></tr>`).join('');
-  });
   document.querySelectorAll('[data-minichart]').forEach((g) => {
     const lit = { 2: 'a', 17: 'a', 19: 'a', 14: 't', 22: 'a', 32: 'a', 35: 'a' };
     let out = '';
     for (let i = 0; i < 40; i++) {
       const pc = i + 1, x = (i % 8) * 29, y = Math.floor(i / 8) * 14;
       const k = pc === 1 || pc === 40 ? 'as' : lit[pc] || '';
-      const fill = k === 'a' ? '#ffc857' : k === 't' ? '#13a89e' : k === 'as' ? '#4f6d90' : 'rgb(238 243 248 / .14)';
+      const fill = k === 'a' ? '#f2b737' : k === 't' ? '#13a89e' : k === 'as' ? '#6b809b' : '#dde4ec';
       out += `<rect x="${x}" y="${y}" width="25" height="10" rx="2.5" fill="${fill}"/>`;
     }
     g.innerHTML = out;
@@ -167,52 +165,38 @@
 
   // ---------- 9: security ----------
   document.querySelectorAll('[data-security]').forEach((t) => {
-    t.innerHTML = '<thead><tr><th>Threat</th><th>Defence in the hub</th><th>Automated test that passes</th></tr></thead><tbody>' +
-      D.security.map((r) => `<tr><td class="t">${r.threat}</td><td class="d">${r.defence}</td><td class="x"><span class="ok">${ICONS.check || ''}</span>${r.test.replace(/_/g, '_<wbr>')}</td></tr>`).join('') + '</tbody>';
+    t.innerHTML = '<thead><tr><th>Threat</th><th>What stops it</th><th></th></tr></thead><tbody>' +
+      D.security.map((r) => `<tr><td class="t">${r.threat}</td><td class="d">${r.short}</td><td class="x"><span class="ok">${ICONS.check || ''}</span>Tested</td></tr>`).join('') + '</tbody>';
   });
   const fillList = (sel, arr) => document.querySelectorAll(sel).forEach((u) => { u.innerHTML = arr.map((x) => `<li>${x}</li>`).join(''); });
   fillList('[data-holds]', D.flareHolds);
   fillList('[data-never]', D.flareNever);
-  fillList('[data-limits]', D.securityLimits);
 
   // ---------- 10: tests by module, now vs the semifinal run ----------
-  document.querySelectorAll('[data-tbars]').forEach((host) => {
-    const max = Math.max(...D.tests.byModule.map((m) => m.count));
-    host.innerHTML = D.tests.byModule.map((m) => {
-      const then = D.testsThen[m.id] || 0;
-      return `<div class="tbar"><div class="l">${m.label}<small>${m.id}.rs</small></div>
-        <div class="tb-track"><i class="now" style="width:${(m.count / max) * 100}%"></i>${then ? `<i class="then" style="width:${(then / max) * 100}%"></i>` : ''}</div>
-        <span class="n">${m.count}</span></div>`;
+  // Treemap, slice and dice: the biggest module takes a full-height column, the rest split the remainder in two rows.
+  document.querySelectorAll('[data-tmap]').forEach((host) => {
+    const W = 1040, H = 560, gap = 6;
+    const M = [...D.tests.byModule].sort((a, b) => b.count - a.count);
+    const total = M.reduce((t, m) => t + m.count, 0);
+    const [first, ...rest] = M;
+    const w0 = Math.round((first.count / total) * W);
+    const restTotal = total - first.count;
+    const rowA = rest.slice(0, 3), rowB = rest.slice(3);
+    const sum = (r) => r.reduce((t, m) => t + m.count, 0);
+    const hA = Math.round((sum(rowA) / restTotal) * H);
+    const boxes = [{ m: first, x: 0, y: 0, w: w0, h: H }];
+    const lay = (row, y, h) => { let x = w0; const s = sum(row); row.forEach((m) => { const w = Math.round((m.count / s) * (W - w0)); boxes.push({ m, x, y, w, h }); x += w; }); };
+    lay(rowA, 0, hA); lay(rowB, hA, H - hA);
+    host.innerHTML = boxes.map(({ m, x, y, w, h }, i) => {
+      const then = D.testsThen[m.id];
+      const small = h < 200;
+      const short = { client: 'Encrypted client', beam: 'Beam capture', lib: 'Lab config' }[m.id] || m.label;
+      return `<div class="tm${i === 0 ? ' top' : ''}${small ? ' sm' : ''}" style="left:${x}px;top:${y}px;width:${w - gap}px;height:${h - gap}px">
+        <b>${m.count}</b><span>${small ? short : m.label}</span>${then != null ? `<small>was ${then}</small>` : '<small>new</small>'}</div>`;
     }).join('');
   });
   document.querySelectorAll('[data-manual]').forEach((u) => {
     u.innerHTML = D.manualRuns.map((r) => `<li class="${r.done ? 'y' : 'n'}"><i class="ic">${ICONS[r.done ? 'badge-check' : 'hourglass'] || ''}</i><div><b>${r.what}</b><span>${r.done ? '' : 'Next: '}${r.how}</span></div></li>`).join('');
-  });
-
-  // ---------- 11: trial (empty state until the team sends results) ----------
-  document.querySelectorAll('[data-trial]').forEach((host) => {
-    const T = D.trial;
-    const metrics = [
-      { k: 'askedShare', h: 'Stuck students who asked', q: 'Share of stuck moments that became a request', fmt: (v) => `${v}%`, max: 100, better: 'Higher is better' },
-      { k: 'medianWaitMin', h: 'Time to help', q: 'Median minutes from asking to an assistant arriving', fmt: (v) => `${v} min`, max: null, better: 'Lower is better' },
-      { k: 'repeats', h: 'Repeated explanations', q: 'Same question answered again at another PC', fmt: (v) => `${v}`, max: null, better: 'Lower is better' },
-    ];
-    host.innerHTML = metrics.map((m) => {
-      const a = T.raisedHand[m.k], b = T.mercusoar[m.k];
-      const has = a != null && b != null;
-      const max = m.max || Math.max(a || 0, b || 0, 1);
-      const bar = (v) => has ? `<div class="bar"><i style="width:${Math.max(4, (v / max) * 100)}%"></i><b>${m.fmt(v)}</b></div>` : `<div class="bar pending"><b>Result after 15 Dec</b></div>`;
-      return `<div class="metric paper"><h3>${m.h}</h3><p class="q">${m.q}</p>
-        <div class="pair"><div class="row"><span>Raise a hand</span>${bar(a)}</div><div class="row us"><span>Mercusoar</span>${bar(b)}</div></div>
-        <p class="better">${m.better}</p></div>`;
-    }).join('');
-    const note = document.querySelector('[data-trial-note]');
-    const done = T.volunteers != null;
-    if (note) note.textContent = done
-      ? `Mini-lab trial, ${T.volunteers} volunteers, 12 to 15 Dec. Small sample: these show direction, not statistical proof.`
-      : 'The trial runs 12 to 15 December. These panels stay empty until its results are in; nothing here is estimated.';
-    const v = document.querySelector('[data-volunteers]');
-    if (v && done) v.textContent = `${T.volunteers} volunteers`;
   });
 
   // ---------- 12: survey numbers on the impact slide ----------
@@ -223,7 +207,7 @@
 
   // ---------- 13: commits per day, on a real date axis ----------
   document.querySelectorAll('[data-commits]').forEach((svg) => {
-    const W = 1060, H = 380, top = 40, base = 300, left = 0;
+    const W = 1060, H = 560, top = 40, base = 480, left = 0;
     const day = (d) => Date.parse(d + 'T00:00:00Z') / 864e5;
     const d0 = day('2026-11-14'), d1 = day('2026-12-13');
     const x = (d) => left + ((day(d) - d0) / (d1 - d0)) * (W - left);
@@ -253,12 +237,9 @@
     out += `<text x="0" y="${H}" class="c-axis">Bars after the semifinal proposal in amber. Source: GitHub API, commits on main (UTC).</text>`;
     svg.innerHTML = out;
   });
-  document.querySelectorAll('[data-prs]').forEach((u) => {
-    const max = Math.max(...D.pullRequests.map((p) => p.add));
-    u.innerHTML = D.pullRequests.filter((p) => p.n <= 5).map((p) => `<li><span class="no">#${p.n}</span><span class="tt">${p.title}</span><span class="sz"><i style="width:${Math.max(3, (p.add / max) * 90)}px"></i>+${p.add.toLocaleString('en')}</span></li>`).join('');
-  });
-  document.querySelectorAll('[data-releases]').forEach((h) => {
-    h.innerHTML = D.releases.map((r) => `<div class="relc"><b>${r.tag}</b><span>${r.what}</span><small>${r.date}, Windows installer</small></div>`).join('');
+  document.querySelectorAll('[data-changelog]').forEach((u) => {
+    u.innerHTML = D.pullRequests.filter((p) => p.rel).map((p) =>
+      `<li><span class="v">${p.rel}</span><div><b>${p.title}</b><span>Pull request #${p.n}, +${p.add.toLocaleString('en')} lines</span></div></li>`).join('');
   });
 
   // ---------- 14: roadmap and what is not proven ----------
@@ -269,7 +250,7 @@
       : R.map((x) => `<li>${x}</li>`).join('');
   });
   document.querySelectorAll('[data-rail]').forEach((svg) => {
-    const R = D.rail, W = 1728, y = 40;
+    const R = D.rail, W = svg.viewBox.baseVal.width, y = 40;
     const day = (d) => Date.parse(d + 'T00:00:00Z') / 864e5;
     const x = (d) => ((day(d) - day(R.from)) / (day(R.to) - day(R.from))) * W;
     let out = `<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="rgb(238 243 248 / .22)" stroke-width="2"/>`;

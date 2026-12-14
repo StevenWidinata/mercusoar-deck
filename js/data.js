@@ -88,11 +88,12 @@ window.DATA = {
   ],
   semifinalDate: '2026-11-28',
 
+  // rel: the release each pull request first shipped in.
   pullRequests: [
-    { n: 2, title: 'Build and publish Windows installers', add: 128, del: 2 },
-    { n: 3, title: 'Encrypt hub connections and refuse fake hubs', add: 1871, del: 151 },
-    { n: 4, title: 'Logbook v0', add: 935, del: 94 },
-    { n: 5, title: 'Beam (view only) with consent', add: 2137, del: 66 },
+    { n: 2, rel: 'v0.1.0', title: 'Build and publish Windows installers', add: 128, del: 2 },
+    { n: 3, rel: 'v0.2.0', title: 'Encrypt hub connections and refuse fake hubs', add: 1871, del: 151 },
+    { n: 4, rel: 'v0.2.0', title: 'Logbook v0', add: 935, del: 94 },
+    { n: 5, rel: 'v0.3.0', title: 'Beam (view only) with consent', add: 2137, del: 66 },
     { n: 6, title: 'Bump version to 0.3.0', add: 6, del: 6 },
   ],
   releases: [
@@ -156,13 +157,13 @@ window.DATA = {
 
   // Threat -> defence -> the automated test that proves it (test names from main, 11 Dec).
   security: [
-    { threat: 'A classmate sees who asked', defence: 'The hub sends each student only their own Flare', test: 'only_assistants_see_the_queue_and_pc_numbers', file: 'hub' },
-    { threat: 'A student opens the assistant view', defence: 'New passcode every session; 5 wrong tries lock that PC out for 10 min', test: 'guessing_passcodes_locks_the_pc_out', file: 'hub' },
-    { threat: 'Someone on the Wi-Fi reads Flares', defence: 'TLS 1.3 on every link; the passcode is never sent (SPAKE2)', test: 'nothing_readable_on_the_network', file: 'hub' },
-    { threat: 'A fake hub on the network', defence: 'The hub proves the passcode first; pinned PCs check its fingerprint', test: 'a_fake_hub_in_the_middle_cannot_log_in_or_fool_the_assistant', file: 'hub' },
-    { threat: 'A laptop poses as PC 14', defence: 'One computer can be only one online PC', test: 'another_computer_cannot_pose_as_an_online_pc', file: 'hub' },
-    { threat: 'A screen is seen without consent', defence: 'No frame passes before Allow, and only to the assistant who took the Flare', test: 'no_frames_are_passed_on_before_the_student_says_yes', file: 'hub' },
-    { threat: 'Two assistants walk to one student', defence: 'A Flare can be claimed once; only its claimer resolves it', test: 'two_assistants_cannot_claim_the_same_flare', file: 'hub' },
+    { threat: 'A classmate sees who asked', defence: 'The hub sends each student only their own Flare', short: "Each student gets only their own Flare", test: 'only_assistants_see_the_queue_and_pc_numbers', file: 'hub' },
+    { threat: 'A student opens the assistant view', defence: 'New passcode every session; 5 wrong tries lock that PC out for 10 min', short: "New passcode every session; 5 wrong tries lock the PC", test: 'guessing_passcodes_locks_the_pc_out', file: 'hub' },
+    { threat: 'Someone on the Wi-Fi reads Flares', defence: 'TLS 1.3 on every link; the passcode is never sent (SPAKE2)', short: "TLS 1.3 on every link", test: 'nothing_readable_on_the_network', file: 'hub' },
+    { threat: 'A fake hub on the network', defence: 'The hub proves the passcode first; pinned PCs check its fingerprint', short: "PCs check the hub's fingerprint", test: 'a_fake_hub_in_the_middle_cannot_log_in_or_fool_the_assistant', file: 'hub' },
+    { threat: 'A laptop poses as PC 14', defence: 'One computer can be only one online PC', short: "One computer, one online PC", test: 'another_computer_cannot_pose_as_an_online_pc', file: 'hub' },
+    { threat: 'A screen is seen without consent', defence: 'No frame passes before Allow, and only to the assistant who took the Flare', short: "No frame until the student presses Allow", test: 'no_frames_are_passed_on_before_the_student_says_yes', file: 'hub' },
+    { threat: 'Two assistants walk to one student', defence: 'A Flare can be claimed once; only its claimer resolves it', short: "A Flare can be claimed only once", test: 'two_assistants_cannot_claim_the_same_flare', file: 'hub' },
   ],
   flareHolds: ['PC number', 'Task number (optional)', 'Question, up to 200 characters (optional)', 'When it was sent, claimed and closed', 'Which seat claimed it: Front or Back'],
   flareNever: ['Names or accounts', 'Student IDs', 'Screens: Beam frames stay in memory'],
@@ -208,7 +209,7 @@ window.DATA = {
   notProven: [
     { what: 'That more stuck students ask', why: 'Survey answers are what students say they would do. The trial is the first behaviour test.' },
     { what: 'That it works in a full lab', why: 'Tested on team laptops with simulated students, not 40 PCs on lab Wi-Fi.' },
-    { what: 'That it fits every BINUS lab', why: 'Observed in two classes (LA08, LB08) of one programme.' },
+    { what: 'That it fits every BINUS lab', why: 'Observed in one programme at BINUS University so far.' },
   ],
 
   // ================= Appendix =================
