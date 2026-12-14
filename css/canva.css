@@ -1,0 +1,17 @@
+/* Static fonts for the Canva PDF (export.py --canva). Variable fonts become Type 3 glyph paths in Chrome's PDF, which Canva can't edit as text. */
+@font-face { font-family: 'BricolageS'; src: url('../assets/fonts/static/bricolage-600-w75.ttf'); font-weight: 600; font-stretch: 75% 86%; }
+@font-face { font-family: 'BricolageS'; src: url('../assets/fonts/static/bricolage-600-w94.ttf'); font-weight: 600; font-stretch: 87% 100%; }
+@font-face { font-family: 'BricolageS'; src: url('../assets/fonts/static/bricolage-700-w75.ttf'); font-weight: 700; font-stretch: 75% 86%; }
+@font-face { font-family: 'BricolageS'; src: url('../assets/fonts/static/bricolage-700-w94.ttf'); font-weight: 700; font-stretch: 87% 100%; }
+@font-face { font-family: 'BricolageS'; src: url('../assets/fonts/static/bricolage-800-w75.ttf'); font-weight: 800; font-stretch: 75% 86%; }
+@font-face { font-family: 'BricolageS'; src: url('../assets/fonts/static/bricolage-800-w94.ttf'); font-weight: 800; font-stretch: 87% 100%; }
+@font-face { font-family: 'BricolageS'; src: url('../assets/fonts/static/bricolage-600-w94.ttf'); font-weight: 200 599; }
+@font-face { font-family: 'InstrumentS'; src: url('../assets/fonts/static/instrument-400.ttf'); font-weight: 400; font-style: normal; }
+@font-face { font-family: 'InstrumentS'; src: url('../assets/fonts/static/instrument-italic-400.ttf'); font-weight: 400; font-style: italic; }
+@font-face { font-family: 'InstrumentS'; src: url('../assets/fonts/static/instrument-500.ttf'); font-weight: 500; font-style: normal; }
+@font-face { font-family: 'InstrumentS'; src: url('../assets/fonts/static/instrument-italic-500.ttf'); font-weight: 500; font-style: italic; }
+@font-face { font-family: 'InstrumentS'; src: url('../assets/fonts/static/instrument-600.ttf'); font-weight: 600; font-style: normal; }
+@font-face { font-family: 'InstrumentS'; src: url('../assets/fonts/static/instrument-italic-600.ttf'); font-weight: 600; font-style: italic; }
+@font-face { font-family: 'InstrumentS'; src: url('../assets/fonts/static/instrument-700.ttf'); font-weight: 700; font-style: normal; }
+@font-face { font-family: 'InstrumentS'; src: url('../assets/fonts/static/instrument-italic-700.ttf'); font-weight: 700; font-style: italic; }
+:root { --display: 'BricolageS', 'Segoe UI', sans-serif !important; --body: 'InstrumentS', 'Segoe UI', sans-serif !important; }

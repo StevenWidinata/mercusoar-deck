@@ -15,7 +15,14 @@ python scripts/qr_render.py && node scripts/qr_verify.mjs   # check every QR dec
 python scripts/export.py                    # out/deck.pdf, out/png/, out/contact.jpg, plus rule checks
 pip install imageio-ffmpeg==0.6.0
 python scripts/record.py                    # out/video/slide-05, -07, -11.mp4 for Canva
+pip install fonttools==4.67.0 brotli==1.1.0 pymupdf
+python scripts/static_fonts.py              # once: static fonts so Canva gets editable text
+python scripts/export.py --canva            # out/deck-canva.pdf
 ```
+
+## Canva
+
+Canva's PDF import allows about 1,400 elements per file. `--canva` swaps the variable fonts for static ones (Chrome writes variable fonts as one vector shape per letter) and turns detailed SVG drawings and QR codes into images. Split the result in two (main deck and appendix), upload each in Canva with Upload > Upload files, then merge them.
 
 ## Present
 

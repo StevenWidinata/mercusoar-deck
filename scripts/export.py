@@ -2,6 +2,8 @@
 
 python scripts/export.py            # everything
 python scripts/export.py --png      # PNGs and checks only (faster while designing)
+python scripts/export.py --canva    # out/deck-canva.pdf with static fonts, so Canva imports editable text
+                                    # (run scripts/static_fonts.py once first)
 Checks: counted slides <= 15, both logos on every slide, no element spilling outside 1920x1080,
 fonts loaded, no missing images.
 """
@@ -15,6 +17,7 @@ OUT = ROOT / "out"
 PNG = OUT / "png"
 PNG.mkdir(parents=True, exist_ok=True)
 only_png = "--png" in sys.argv
+canva = "--canva" in sys.argv
 
 CHECK_JS = """
 () => {
@@ -46,7 +49,32 @@ with sync_playwright() as p:
     b = p.chromium.launch()
     pg = b.new_page(viewport={"width": 1920, "height": 1080})
     pg.goto((ROOT / "index.html").as_uri(), wait_until="networkidle")
-    pg.evaluate("document.fonts.ready")
+    if canva:
+        pg.add_style_tag(content=(ROOT / "css" / "canva.css").read_text(encoding="utf-8").replace("../", ""))
+        pg.wait_for_load_state("networkidle")
+        pg.evaluate("document.fonts.ready")
+        pg.wait_for_timeout(400)
+        # Detailed SVG drawings become hundreds of shapes in Canva; swap each for a PNG of itself.
+        heavy = pg.evaluate("""() => [...document.querySelectorAll('.slide svg')].filter(v =>
+            !v.parentElement.closest('svg') && v.querySelectorAll('path,rect,circle,line,polyline,polygon,ellipse,text').length > 25
+          ).map((v, i) => { v.dataset.raster = i; return i; })""")
+        import base64
+        for i in heavy:
+            el = pg.query_selector(f'svg[data-raster="{i}"]')
+            png = base64.b64encode(el.screenshot(omit_background=True, scale="device")).decode()
+            pg.evaluate("""([i, png]) => { const v = document.querySelector(`svg[data-raster="${i}"]`);
+              const r = v.getBoundingClientRect(); const im = new Image(); im.src = 'data:image/png;base64,' + png;
+              const cs = getComputedStyle(v); im.style.cssText = `width:${r.width}px;height:${r.height}px;display:${cs.display === 'inline' ? 'inline-block' : cs.display};position:${cs.position};left:${cs.left};top:${cs.top};right:${cs.right};bottom:${cs.bottom};margin:${cs.margin};vertical-align:top`;
+              im.alt = ''; v.replaceWith(im); }""", [i, png])
+        # SVG files in <img> (QR codes, figures) also arrive as one shape per module; screenshot them too.
+        imgs = pg.evaluate("""() => [...document.querySelectorAll('.slide img')].filter(m => /\\.svg$/i.test(m.getAttribute('src') || ''))
+          .map((m, i) => { m.dataset.raster = 'i' + i; return 'i' + i; })""")
+        for i in imgs:
+            el = pg.query_selector(f'img[data-raster="{i}"]')
+            png = base64.b64encode(el.screenshot(scale="device")).decode()
+            pg.evaluate("([i, png]) => { document.querySelector(`img[data-raster=\"${i}\"]`).src = 'data:image/png;base64,' + png; }", [i, png])
+        pg.wait_for_timeout(300)
+        print("rasterised svgs:", len(heavy), "svg images:", len(imgs))
     pg.wait_for_timeout(400)
     res = pg.evaluate(CHECK_JS)
     print(f"slides: {res['total']} total, {res['counted']} counted")
@@ -60,7 +88,11 @@ with sync_playwright() as p:
     slides = pg.query_selector_all(".slide")
     for i, s in enumerate(slides, 1):
         s.screenshot(path=str(PNG / f"slide-{i:02d}.png"))
-    if not only_png:
+    if canva:
+        pg.emulate_media(media="print")
+        pg.pdf(path=str(OUT / "deck-canva.pdf"), width="1920px", height="1080px", print_background=True, prefer_css_page_size=True)
+        print("pdf:", OUT / "deck-canva.pdf")
+    elif not only_png:
         pg.emulate_media(media="print")
         pg.pdf(path=str(OUT / "deck.pdf"), width="1920px", height="1080px", print_background=True, prefer_css_page_size=True)
         print("pdf:", OUT / "deck.pdf")
