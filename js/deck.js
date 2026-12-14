@@ -286,18 +286,25 @@
   });
   document.querySelectorAll('[data-research]').forEach((t) => {
     t.innerHTML = '<thead><tr><th>Study</th><th>What it found</th><th>What we took from it</th></tr></thead><tbody>' +
-      D.research.map((r) => `<tr><td style="width:300px">${r.who}</td><td>${r.found}</td><td style="width:520px;color:var(--ink);font-weight:600">${r.took}</td></tr>`).join('') + '</tbody>';
+      D.research.map((r) => `<tr><td style="width:330px">${r.who}</td><td>${r.found}</td><td style="width:560px;color:var(--ink);font-weight:600">${r.took}</td></tr>`).join('') + '</tbody>';
   });
   document.querySelectorAll('[data-risks]').forEach((t) => {
     t.innerHTML = '<thead><tr><th>Risk</th><th>Then: how we planned to reduce it</th><th>Now, v0.3.0</th><th></th></tr></thead><tbody>' +
       D.risks.map((r) => `<tr><td>${r.risk}</td><td>${r.then}</td><td>${r.now}</td><td><span class="chip ${r.state}">${r.state === 'done' ? 'Handled' : 'Watch'}</span></td></tr>`).join('') + '</tbody>';
   });
-  document.querySelectorAll('[data-lbfields]').forEach((h) => {
-    h.innerHTML = D.logbookFields.map(([k, v]) => `<div><b>${k}</b><span>${v}</span></div>`).join('');
-  });
-  document.querySelectorAll('[data-lbsample]').forEach((t) => {
-    const cols = ['session start', 'flare id', 'pc', 'task', 'question', 'sent', 'claimed', 'claimed by', 'released', 'closed', 'outcome', 's to claim', 's to resolve', 'at front', 'viewed'];
-    t.innerHTML = `<tr>${cols.map((c) => `<th>${c}</th>`).join('')}</tr>` + D.logbookSample.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('');
+  // A5: the CSV turned on its side, one line per column, so each field reads next to its example values.
+  document.querySelectorAll('[data-logbook]').forEach((h) => {
+    const t = (v) => v.replace(/^2026-12-12 /, '');
+    const rows = D.logbookFields.map(([k, v], i) => {
+      const cells = D.logbookSample.map((r) => {
+        const c = i === 4 ? r[i] : t(r[i]);
+        const cls = c === 'resolved' ? 'ok' : c === 'cancelled' ? 'no' : '';
+        return `<td class="${cls}">${c || '<span class="nil">empty</span>'}</td>`;
+      }).join('');
+      return `<tr><th scope="row">${k}</th><td class="what">${v}</td>${cells}</tr>`;
+    }).join('');
+    h.innerHTML = `<div class="lb-head"><b>logbook-2026-12-12-1310.csv</b><span>All times on 12 Dec 2026</span></div>
+      <table class="lb"><thead><tr><th>Column</th><th>What it records</th><th>Flare 1</th><th>Flare 2</th><th>Flare 3</th></tr></thead><tbody>${rows}</tbody></table>`;
   });
   document.querySelectorAll('[data-inventory]').forEach((h) => {
     h.innerHTML = Object.entries(D.testInventory).map(([f, names]) =>
@@ -313,16 +320,31 @@
   document.querySelectorAll('[data-swatches]').forEach((h) => {
     h.innerHTML = D.appPalette.map((p) => {
       const ink = lum(p.hex) > 0.4 ? '#071A33' : '#F7F9FB';
-      return `<div class="sw"><div class="c" style="background:${p.hex};color:${ink}">${p.name}</div><div class="m"><b>${p.hex}</b><span>${p.use}</span></div></div>`;
+      return `<div class="sw${p.alert ? ' alert' : ''}"><div class="c" style="background:${p.hex};color:${ink}">${p.name}</div><div class="m"><b>${p.hex}</b><span>${p.use}</span></div></div>`;
     }).join('');
   });
   document.querySelectorAll('[data-contrast]').forEach((t) => {
     t.innerHTML = '<tr><th>Text</th><th>On</th><th style="text-align:right">Ratio</th><th></th></tr>' + D.contrastPairs.map(([fg, bg]) => {
       const r = ratio(pal[fg], pal[bg]);
-      return `<tr><td>${fg}</td><td>${bg}</td><td class="ratio">${r.toFixed(1)}:1</td><td class="pass">${r >= 7 ? 'AAA' : r >= 4.5 ? 'AA' : 'Fail'}</td></tr>`;
+      return `<tr${fg === 'Signal red' || bg === 'Signal red' ? ' class="alert"' : ''}><td>${fg}</td><td>${bg}</td><td class="ratio">${r.toFixed(1)}:1</td><td class="pass">${r >= 7 ? 'AAA' : r >= 4.5 ? 'AA' : 'Fail'}</td></tr>`;
     }).join('');
   });
-  document.querySelectorAll('[data-refs]').forEach((o) => { o.innerHTML = D.references.map((r) => `<li>${r}</li>`).join(''); });
+  // A12: grouped by what each source is for; author and year lead, the link sits quieter at the end.
+  document.querySelectorAll('[data-refs]').forEach((o) => {
+    const fmt = (r) => {
+      const m = r.match(/^(.*?\((?:\d{4}[a-z]?(?:, [A-Z][a-z]+ \d+)?|n\.d\.)\))\.\s*(.*)$/);
+      const [lead, rest] = m ? [m[1], m[2]] : ['', r];
+      const body = rest.replace(/(https?:\/\/\S+)$/, '<span class="url">$1</span>');
+      return `<li><b>${lead}.</b> ${body}</li>`;
+    };
+    const tools = ['CDW', 'Lenovo', 'NetSupport', 'Veyon', 'Williams'];
+    const groups = [
+      ['Research on asking for help', D.references.filter((r) => !tools.some((t) => r.startsWith(t)) && !r.startsWith('Team'))],
+      ['Classroom tools and privacy', D.references.filter((r) => tools.some((t) => r.startsWith(t)))],
+      ['Our own data and code', D.references.filter((r) => r.startsWith('Team'))],
+    ];
+    o.innerHTML = groups.map(([h, list], i) => `<section class="rg rg${i}"><h3>${h}<span>${list.length}</span></h3><ol>${list.map(fmt).join('')}</ol></section>`).join('');
+  });
 
   // ---------- Four stuck students: one raised a hand, three stayed silent ----------
   const person = (raised) => `

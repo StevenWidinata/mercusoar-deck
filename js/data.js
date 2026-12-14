@@ -28,7 +28,7 @@ window.DATA = {
   observation: {
     ratio: '3 in 4',
     share: 0.75,
-    classes: 'LA08 and LB08',
+    classes: 'Two practicum classes at BINUS University',
     students: 60,
     period: '27 Sep to 9 Nov 2026',
     note: 'Approximate and preliminary',
@@ -281,8 +281,9 @@ window.DATA = {
     { name: 'Sea teal', hex: '#13A89E', use: 'Being helped, success' },
     { name: 'Mist', hex: '#A9BAD0', use: 'Hints, labels, timers' },
     { name: 'Foam', hex: '#F7F9FB', use: 'Body text' },
+    { name: 'Signal red', hex: '#FF9A8A', use: 'Stop, a live Beam, a lost connection: only what needs action now', alert: true },
   ],
-  contrastPairs: [['Foam', 'Deep sea'], ['Foam', 'Night card'], ['Mist', 'Deep sea'], ['Mist', 'Night card'], ['Lighthouse amber', 'Night card'], ['Deep sea', 'Lighthouse amber'], ['Deep sea', 'Sea teal']],
+  contrastPairs: [['Foam', 'Deep sea'], ['Foam', 'Night card'], ['Mist', 'Deep sea'], ['Mist', 'Night card'], ['Lighthouse amber', 'Night card'], ['Deep sea', 'Lighthouse amber'], ['Deep sea', 'Sea teal'], ['Signal red', 'Night card'], ['Deep sea', 'Signal red']],
 
   references: [
     'CDW. (n.d.). LanSchool subscription license, 1 year [Product listing]. Retrieved November 27, 2026, from https://www.cdw.com/product/lanschool-subscription-license-1-year-technical-support-1-device/6096966',
@@ -298,7 +299,7 @@ window.DATA = {
     'Team jonathanfurry. (2026a). [Interviews with two BINUS University lab assistants, November 9, 2026] [Unpublished recordings and transcripts]. BINUS University.',
     'Team jonathanfurry. (2026b). Kuesioner pengalaman mahasiswa selama sesi praktikum di laboratorium komputer [Questionnaire on student experience during computer lab practicum sessions] [Unpublished raw data]. BINUS University.',
     'Team jonathanfurry. (2026c). Mercusoar [Computer software]. GitHub. https://github.com/Jonathanjeheskiel/Mercusoar',
-    'Team jonathanfurry. (2026d). [Observation of practicum classes LA08 and LB08, September 27 to November 9, 2026] [Unpublished raw data]. BINUS University.',
+    'Team jonathanfurry. (2026d). [Observation of two computer lab practicum classes, September 27 to November 9, 2026] [Unpublished raw data]. BINUS University.',
     'Veyon. (n.d.). Veyon: Open classroom management. Retrieved November 27, 2026, from https://veyon.io/',
     'Williams, L. H. (2021, October 6). Student activity monitoring software and the risks to privacy. Center for Democracy & Technology. https://cdt.org/insights/student-activity-monitoring-software-and-the-risks-to-privacy/',
   ],

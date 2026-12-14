@@ -432,7 +432,7 @@
 </section>
 <section class="slide ap" data-kind="appendix" data-ap="A2" data-section="Appendix A2">
   <h2 class="headline">The research behind <em>each design choice</em></h2>
-  <div class="ap-panel paper"><table class="ap-t" data-research></table></div>
+  <div class="ap-panel paper"><table class="ap-t research" data-research></table></div>
   <p class="source ap-note">We kept only sources whose DOI or publisher page we could check; where only an abstract was available, we cite only what it states. Full references: A12.</p>
 </section>
 <section class="slide ap" data-kind="appendix" data-ap="A3" data-section="Appendix A3">
@@ -447,12 +447,8 @@
 </section>
 <section class="slide ap" data-kind="appendix" data-ap="A5" data-section="Appendix A5">
   <h2 class="headline">Logbook: what one row <em>records</em></h2>
-  <div class="a5-fields" data-lbfields></div>
-  <div class="a5-csv">
-    <div class="csv-h"><b>logbook-2026-12-12-1310.csv</b><span>Simulated rows, in the export's exact format. Not trial data.</span></div>
-    <div class="csv-scroll"><table data-lbsample></table></div>
-  </div>
-  <p class="source ap-note">Columns from <code>CSV_HEADER</code> in logbook.rs. Times are local; a question that starts like a spreadsheet formula is saved as text. Only the hub PC can export.</p>
+  <div class="ap-panel paper a5" data-logbook></div>
+  <p class="source ap-note">Columns from <code>CSV_HEADER</code> in logbook.rs, in file order. Three simulated Flares in the export's exact format, not trial data. Times are local; a question that starts like a spreadsheet formula is saved as text. Only the hub PC can export.</p>
 </section>
 <section class="slide ap" data-kind="appendix" data-ap="A6" data-section="Appendix A6">
   <h2 class="headline">All 72 automated tests, <em>by name</em></h2>
@@ -487,14 +483,14 @@
   <div class="a9-notes">
     <div><b>Segoe UI</b><span>Built into Windows, so lab PCs need no extra fonts. 16 px base, Consolas for timers.</span></div>
     <div><b>44 px targets</b><span>Fields and role choices are at least 44 px tall; focus shows a 3 px amber outline.</span></div>
-    <div><b>Colour means state</b><span>Amber is only a waiting Flare, teal only someone being helped.</span></div>
+    <div><b>Colour means state</b><span>Amber is only a waiting Flare, teal only someone being helped, <em class="red">red only what needs action now</em>.</span></div>
   </div>
 </section>
 <section class="slide ap" data-kind="appendix" data-ap="A10" data-section="Appendix A10">
   <h2 class="headline">How we collected <em>the evidence</em></h2>
   <div class="methods">
     <div class="m"><h3>Survey</h3><dl><dt>Who</dt><dd>250 BINUS Computer Science students</dd><dt>When</dt><dd>Round 1: 27 Nov, n = 45. Round 2: 28 Nov to 10 Dec, n = 205</dd><dt>How</dt><dd>Google Forms, ten statements; % agree = 4 or 5</dd><dt>Limit</dt><dd>Self-report; the scale changed between rounds</dd></dl></div>
-    <div class="m"><h3>Observation</h3><dl><dt>Who</dt><dd>LA08 and LB08, third-semester classes of 30 students each</dd><dt>When</dt><dd>27 Sep to 9 Nov 2026</dd><dt>How</dt><dd>Stuck students who raised a hand vs stayed silent</dd><dt>Limit</dt><dd>Two classes; approximate and preliminary</dd></dl></div>
+    <div class="m"><h3>Observation</h3><dl><dt>Who</dt><dd>Two third-semester practicum classes at BINUS University, 60 students</dd><dt>When</dt><dd>27 Sep to 9 Nov 2026</dd><dt>How</dt><dd>Stuck students who raised a hand vs stayed silent</dd><dt>Limit</dt><dd>Two classes; approximate and preliminary</dd></dl></div>
     <div class="m"><h3>Interviews</h3><dl><dt>Who</dt><dd>Two BINUS lab assistants</dd><dt>When</dt><dd>9 Nov 2026</dd><dt>How</dt><dd>Recorded and transcribed</dd><dt>Limit</dt><dd>Two people; no counts beyond what both said</dd></dl></div>
     <div class="m"><h3>Mini-lab trial</h3><dl><dt>Who</dt><dd>6 to 10 volunteer classmates</dd><dt>When</dt><dd>12 to 15 Dec 2026</dd><dt>How</dt><dd>One task set twice, raised hand vs Mercusoar, order swapped</dd><dt>Limit</dt><dd>Small, friendly sample; shows direction only</dd></dl></div>
   </div>
@@ -523,7 +519,7 @@
 </section>
 <section class="slide ap" data-kind="appendix" data-ap="A12" data-section="Appendix A12">
   <h2 class="headline">References</h2>
-  <ol class="refs" data-refs></ol>
+  <div class="refs" data-refs></div>
 </section>
 
 <script src="js/data.js"></script>
