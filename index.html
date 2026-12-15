@@ -52,12 +52,7 @@
 <!-- ============================== 2: Problem ============================== -->
 <section class="slide s-problem" data-section="Problem &amp; Evidence" data-step="2" data-track="Problem" data-pg="2">
   <h2 class="headline">One raised hand. <em>Two people stuck</em></h2>
-  <div class="pb-keys">
-    <span class="key"><i style="background:var(--amber)"></i>Raised a hand</span>
-    <span class="key"><i style="background:#c89128"></i>Stuck, stayed silent</span>
-    <span class="key"><i style="background:#2f7fd6"></i>Lab assistant</span>
-  </div>
-  <div class="pb-fig"><img src="assets/figures/lab-before.svg" alt="A model of a BINUS computer lab with 40 PCs: one stuck student raises a hand, three other stuck students stay silent, and the front lab assistant walks over from PC 1."></div>
+  <div class="pb-fig" data-plan></div>
   <div class="pb-side">
     <div class="lane">
       <div class="lane-h"><h3>The student</h3><span>Survey and observation</span></div>
@@ -76,24 +71,16 @@
   <h2 class="headline">Getting stuck is common<br><em>Asking out loud is not</em></h2>
 
   <div class="ev-hero">
-    <div class="big"><small>about</small> 3<small>in</small>4</div>
-    <p class="what">stuck students we observed stayed silent instead of raising a hand</p>
-    <div class="ev-four" data-four></div>
+    <div class="ev-num"><span class="n">3</span><p>of every 4 stuck students <b>stayed silent</b></p></div>
+    <p class="ev-sub">Only about 1 in 4 raised a hand</p>
     <p class="source"><b>Classroom observation</b> at BINUS University, 60 students, 27 Sep to 9 Nov 2026. Approximate and preliminary.</p>
   </div>
 
-  <div class="ev-survey paper">
-    <header>
-      <div>
-        <h3 class="panel-title">If our survey were one lab of 40 PCs</h3>
-        <p class="panel-sub">Survey of <span data-bind="survey.n"></span> BINUS Computer Science students, % who agree</p>
-      </div>
-      <div class="scale"><b>1 seat</b> = 2.5% of students</div>
-    </header>
-    <div class="rows" data-survey-rows="Q1,Q6,Q2,Q3"></div>
-    <footer>
-      <p class="source"><b>Agree = 4 or 5.</b> Round 1, 27 Nov, n = 45, 1 to 5 scale. Round 2, 28 Nov to 10 Dec, n = 205, no neutral option, so agreement may read higher.</p>
-    </footer>
+  <div class="ev-survey">
+    <h3 class="panel-title">Our survey says the same</h3>
+    <p class="panel-sub"><span data-bind="survey.n"></span> BINUS Computer Science students, % who agree</p>
+    <div class="bars" data-survey-bars="Q1,Q6,Q2,Q3" data-key="Q2" data-chart></div>
+    <p class="source"><b>Agree = 4 or 5.</b> Round 1, 27 Nov, n = 45, 1 to 5 scale. Round 2, 28 Nov to 10 Dec, n = 205, no neutral option, so agreement may read higher.</p>
   </div>
 </section>
 

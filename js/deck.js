@@ -355,6 +355,55 @@
       <path d="M34 60 Q36 44 56 44 Q76 44 78 60 Z" fill="${raised ? '#f7f9fb' : '#5d7591'}"/>
       ${raised ? '<path d="M74 50 Q84 34 86 8" stroke="#ffc857" stroke-width="9" stroke-linecap="round" fill="none"/><circle cx="86" cy="8" r="7" fill="#ffc857"/>' : ''}
     </svg>`;
+  document.querySelectorAll('[data-survey-bars]').forEach((host) => {
+    const key = host.dataset.key;
+    host.innerHTML = host.dataset.surveyBars.split(',').map((id) => {
+      const it = D.survey.items.find((x) => x.id === id);
+      return `<div class="bar-row${id === key ? ' is-key' : ''}">
+        <div class="bl">${it.hl || it.short}</div>
+        <div class="bv">${it.all}%</div>
+        <div class="bt" role="img" aria-label="${it.all}% agree"><i style="width:${it.all}%"></i></div>
+      </div>`;
+    }).join('');
+  });
+
+  // Slide 2: flat floor plan of the lab. Neutral desks; amber = the one raised hand,
+  // red = stuck and silent, white = the two assistants.
+  document.querySelectorAll('[data-plan]').forEach((host) => {
+    const X0 = 40, W = 860, Y0 = 214, PITCH = 88, SLOT = W / 8, MW = 72, MH = 24;
+    const raised = '0,4', silent = ['1,5', '2,1', '3,6'];
+    const mon = (r, c) => {
+      const x = X0 + c * SLOT + (SLOT - MW) / 2, y = Y0 + r * PITCH + 12;
+      const k = `${r},${c}`;
+      const fill = k === raised ? 'var(--amber)' : silent.includes(k) ? 'var(--red)' : 'rgb(238 243 248 / .2)';
+      return { x, y, k, svg: `<rect x="${x}" y="${y}" width="${MW}" height="${MH}" rx="4" fill="${fill}"/>` };
+    };
+    let body = '';
+    const mons = [];
+    for (let r = 0; r < 5; r++) {
+      body += `<rect x="${X0}" y="${Y0 + r * PITCH}" width="${W}" height="48" rx="8" fill="rgb(238 243 248 / .06)"/>`;
+      for (let c = 0; c < 8; c++) { const m = mon(r, c); mons.push(m); body += m.svg; }
+    }
+    const at = (k) => mons.find((m) => m.k === k);
+    const a = at(raised);
+    const labels = silent.map((k) => { const m = at(k); return `<text x="${m.x + MW / 2}" y="${m.y + MH + 42}" text-anchor="middle" class="pl-red">silent</text>`; }).join('');
+    host.innerHTML = `<svg viewBox="0 0 940 700" width="940" height="700" role="img" aria-label="Floor plan of a BINUS computer lab: 40 PCs in five rows of eight. One stuck student raises a hand and the front assistant walks over. Three other stuck students stay silent and nobody sees them. A second assistant sits at the back.">
+      <text x="470" y="34" text-anchor="middle" class="pl-mute">Front of the lab, projector</text>
+      <rect x="300" y="50" width="340" height="10" rx="5" fill="rgb(238 243 248 / .28)"/>
+      <rect x="${X0}" y="96" width="190" height="48" rx="8" fill="rgb(238 243 248 / .06)"/>
+      <rect x="${X0 + 59}" y="108" width="${MW}" height="${MH}" rx="4" fill="rgb(238 243 248 / .2)"/>
+      <circle cx="${X0 + 222}" cy="120" r="15" fill="var(--foam)"/>
+      <text x="${X0 + 250}" y="128" class="pl-txt">Assistant</text>
+      <path d="M${X0 + 236} 132 Q ${a.x - 40} 150 ${a.x + MW / 2 - 6} ${a.y - 8}" fill="none" stroke="var(--foam)" stroke-width="3" stroke-linecap="round"/>
+      <path d="M${a.x + MW / 2 - 18} ${a.y - 14} L ${a.x + MW / 2 - 4} ${a.y - 6} L ${a.x + MW / 2 - 16} ${a.y + 4}" fill="none" stroke="var(--foam)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      ${body}
+      <text x="${a.x + MW / 2}" y="${a.y + MH + 42}" text-anchor="middle" class="pl-amb">raised a hand</text>
+      ${labels}
+      <circle cx="${X0 + W - 40}" cy="${Y0 + 4 * PITCH + 92}" r="15" fill="var(--foam)"/>
+      <text x="${X0 + W - 66}" y="${Y0 + 4 * PITCH + 100}" text-anchor="end" class="pl-txt">Second assistant</text>
+    </svg>`;
+  });
+
   document.querySelectorAll('[data-four]').forEach((host) => {
     host.innerHTML = `<div class="who-row">${[true, false, false, false].map((r) => `<div class="who${r ? ' up' : ''}">${person(r)}</div>`).join('')}</div>
       <div class="split" role="img" aria-label="About 1 in 4 stuck students raised a hand; about 3 in 4 stayed silent">
