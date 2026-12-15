@@ -40,7 +40,7 @@
   hands.forEach((h) => { h.done = h.start + HELP; });
 
   function buildSim(host) {
-    const seats = (cls) => `<div class="sim-lab ${cls}"><span class="front">Front</span><div class="sim-seats">${Array.from({ length: 40 }, (_, i) => `<i data-pc="${i + 1}">${i + 1}</i>`).join('')}</div></div>`;
+    const seats = (cls) => `<div class="sim-lab ${cls}" data-mock><span class="front">Front</span><div class="sim-seats">${Array.from({ length: 40 }, (_, i) => `<i data-pc="${i + 1}">${i + 1}</i>`).join('')}</div></div>`;
     host.innerHTML = `
       <div class="sim-side old">
         <header><h3>Raise a hand</h3><span class="clock">00:00</span></header>

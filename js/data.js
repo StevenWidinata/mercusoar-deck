@@ -193,8 +193,8 @@ window.DATA = {
   roadmap: {
     built: ['Flare, fair queue, Lab Chart, projector view', 'TLS 1.3, SPAKE2 login, hub fingerprint', 'Windows installer from GitHub Actions', 'Logbook v0 with CSV export', 'Beam (view only) with consent and Stop'],
     finalDay: [
-      { id: 'FD1', what: 'Beam control', detail: 'Click and type on the student PC, only after a second Allow, with its own Stop' },
-      { id: 'FD2', what: 'Session summary', detail: 'Flares per task, waiting times, the questions shown at the front most' },
+      { id: 'FD1', what: 'Beam control', detail: 'Control the student PC, only after a second Allow' },
+      { id: 'FD2', what: 'Session summary', detail: 'Flares per task, wait times, top questions' },
       { id: 'FD3', what: 'Trial fixes', detail: 'The most serious problems found in the mini-lab trial' },
     ],
     after: ['Room layouts for every BINUS lab', 'Reconnect automatically after a restart', 'Code-signed installer', 'A pilot in a real BINUS lab session'],
@@ -207,7 +207,7 @@ window.DATA = {
     { date: '2026-12-19', label: 'Final Day', kind: 'due' },
   ] },
   notProven: [
-    { what: 'That more stuck students ask', why: 'Survey answers are what students say they would do. The trial is the first behaviour test.' },
+    { what: 'That more stuck students ask', why: 'Survey answers are intentions. The trial is the first behaviour test.' },
     { what: 'That it works in a full lab', why: 'Tested on team laptops with simulated students, not 40 PCs on lab Wi-Fi.' },
     { what: 'That it fits every BINUS lab', why: 'Observed in one programme at BINUS University so far.' },
   ],

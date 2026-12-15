@@ -20,6 +20,10 @@ python scripts/static_fonts.py              # once: static fonts so Canva gets e
 python scripts/export.py --canva            # out/deck-canva.pdf
 ```
 
+The design system (palette roles, type scale, signature element, line rules) is in `DECK.md`.
+Design check: `python <deck-design skill>/scripts/check_deck.py index.html --density judged`
+(contrast, text sizes, words per slide, decorative lines, blur-test sheet). Current result: 0 errors.
+
 ## Canva
 
 Canva's PDF import allows about 1,400 elements per file. `--canva` swaps the variable fonts for static ones (Chrome writes variable fonts as one vector shape per letter) and turns detailed SVG drawings and QR codes into images. Split the result in two (main deck and appendix), upload each in Canva with Upload > Upload files, then merge them.

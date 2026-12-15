@@ -90,7 +90,7 @@
       .map((p) => {
         if (p.q) {
           const it = D.survey.items.find((x) => x.id === p.q);
-          return `<div class="pain"><div><span class="pt">${p.text}</span><small>Survey ${p.q}, n = ${D.survey.n}</small></div>
+          return `<div class="pain"><div><span class="pt">${p.text}</span><small>Survey ${p.q}</small></div>
             <div class="meter"><span class="bar"><i style="width:${it.all}%"></i></span><span class="pct">${it.all}%</span></div></div>`;
         }
         if (!p.interviews) return `<div class="pain"><div><span class="pt">${p.text}</span><small>Assistant interviews</small></div><div class="meter"></div></div>`;
@@ -106,7 +106,7 @@
     const C = host.dataset.compare === 'full' ? { cols: D.compare.cols, rows: D.compareFull } : D.compare;
     const last = C.cols.length - 1;
     const cell = (v) =>
-      v === 'y' ? icon('check', 'mk y') : v === 'n' ? icon('x', 'mk n') : v === 'q' ? icon('minus', 'mk q') : v === 'na' ? '<span style="color:#8a9bb0">n/a</span>' : v;
+      v === 'y' ? icon('check', 'mk y') : v === 'n' ? icon('x', 'mk n') : v === 'q' ? icon('minus', 'mk q') : v === 'na' ? '<span style="color:var(--ink-3)">n/a</span>' : v;
     host.innerHTML =
       `<thead><tr><th class="cmp-key"><span>${icon('check', 'mk y')}documented</span><span>${icon('x', 'mk n')}not possible</span><span>${icon('minus', 'mk q')}not in their docs</span></th>${C.cols.map((c, i) => `<th class="${i === last ? 'us' : ''}">${c}</th>`).join('')}</tr></thead><tbody>` +
       C.rows.map((r) => `<tr><td>${r.label}</td>${r.v.map((v, i) => `<td class="${i === last ? 'us' : ''}">${cell(v)}</td>`).join('')}</tr>`).join('') +
@@ -319,7 +319,7 @@
   const pal = Object.fromEntries((D.appPalette || []).map((p) => [p.name, p.hex]));
   document.querySelectorAll('[data-swatches]').forEach((h) => {
     h.innerHTML = D.appPalette.map((p) => {
-      const ink = lum(p.hex) > 0.4 ? '#071A33' : '#F7F9FB';
+      const L = lum(p.hex), ink = (L + 0.05) / 0.061 >= 0.99 / (L + 0.05) ? '#071A33' : '#F7F9FB'; // whichever ink has more contrast
       return `<div class="sw${p.alert ? ' alert' : ''}"><div class="c" style="background:${p.hex};color:${ink}">${p.name}</div><div class="m"><b>${p.hex}</b><span>${p.use}</span></div></div>`;
     }).join('');
   });
