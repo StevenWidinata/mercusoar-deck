@@ -205,43 +205,6 @@
     n.textContent = `${it.all}%`;
   });
 
-  // ---------- 13: commits per day, on a real date axis ----------
-  document.querySelectorAll('[data-commits]').forEach((svg) => {
-    const W = 1060, H = 560, top = 40, base = 480, left = 0;
-    const day = (d) => Date.parse(d + 'T00:00:00Z') / 864e5;
-    const d0 = day('2026-11-14'), d1 = day('2026-12-13');
-    const x = (d) => left + ((day(d) - d0) / (d1 - d0)) * (W - left);
-    const max = Math.max(...D.commits.map((c) => c.n));
-    const bw = 26;
-    let out = `<line x1="0" x2="${W}" y1="${base}" y2="${base}" stroke="rgb(238 243 248 / .25)" stroke-width="1.5"/>`;
-    // weekly ticks
-    for (let t = d0; t <= d1; t += 7) {
-      const dt = new Date(t * 864e5);
-      const lab = `${dt.getUTCDate()} ${dt.toLocaleString('en', { month: 'short', timeZone: 'UTC' })}`;
-      const xx = ((t - d0) / (d1 - d0)) * W;
-      out += `<line x1="${xx}" x2="${xx}" y1="${base}" y2="${base + 8}" stroke="rgb(238 243 248 / .3)"/><text x="${xx}" y="${base + 30}" class="c-axis" text-anchor="middle">${lab}</text>`;
-    }
-    // milestones behind bars
-    D.milestones.forEach((m, i) => {
-      const xx = x(m.date) + (m.label.startsWith('Semi') ? bw + 10 : 0);
-      out += `<line x1="${xx}" x2="${xx}" y1="${top - 10}" y2="${base}" stroke="${m.label.startsWith('Semi') ? '#ffc857' : 'rgb(238 243 248 / .35)'}" stroke-width="1.5" stroke-dasharray="4 5"/>` +
-        `<text x="${xx + 8}" y="${top + 4}" class="c-ms"${m.label.startsWith('Semi') ? ' style="fill:#ffc857"' : ''}>${m.label}</text>`;
-    });
-    D.commits.forEach((c) => {
-      const h = (c.n / max) * (base - top - 50);
-      const xx = x(c.date) + 2;
-      const after = c.date > D.semifinalDate;
-      out += `<rect x="${xx}" y="${base - h}" width="${bw}" height="${h}" rx="3" fill="${after ? '#ffc857' : '#4f6d90'}"/>` +
-        `<text x="${xx + bw / 2}" y="${base - h - 10}" class="c-val" style="font-size:${c.n >= 10 ? 26 : 20}px">${c.n}</text>`;
-    });
-    out += `<text x="0" y="${H}" class="c-axis">Bars after the semifinal proposal in amber. Source: GitHub API, commits on main (UTC).</text>`;
-    svg.innerHTML = out;
-  });
-  document.querySelectorAll('[data-changelog]').forEach((u) => {
-    u.innerHTML = D.pullRequests.filter((p) => p.rel).map((p) =>
-      `<li><span class="v">${p.rel}</span><div><b>${p.title}</b><span>Pull request #${p.n}, +${p.add.toLocaleString('en')} lines</span></div></li>`).join('');
-  });
-
   // ---------- 14: roadmap and what is not proven ----------
   document.querySelectorAll('[data-road]').forEach((u) => {
     const k = u.dataset.road, R = D.roadmap[k];
@@ -367,40 +330,27 @@
     }).join('');
   });
 
-  // Slide 2: flat floor plan of the lab. Neutral desks; amber = the one raised hand,
-  // red = stuck and silent, white = the two assistants.
+  // Slide 2: plain floor plan of one lab, 40 PCs. Amber = the one raised hand,
+  // red = stuck and silent. A key underneath names both colours.
   document.querySelectorAll('[data-plan]').forEach((host) => {
-    const X0 = 40, W = 860, Y0 = 214, PITCH = 88, SLOT = W / 8, MW = 72, MH = 24;
+    const X0 = 40, W = 860, Y0 = 40, PITCH = 96, SLOT = W / 8, MW = 72, MH = 28;
     const raised = '0,4', silent = ['1,5', '2,1', '3,6'];
-    const mon = (r, c) => {
-      const x = X0 + c * SLOT + (SLOT - MW) / 2, y = Y0 + r * PITCH + 12;
-      const k = `${r},${c}`;
-      const fill = k === raised ? 'var(--amber)' : silent.includes(k) ? 'var(--red)' : 'rgb(238 243 248 / .2)';
-      return { x, y, k, svg: `<rect x="${x}" y="${y}" width="${MW}" height="${MH}" rx="4" fill="${fill}"/>` };
-    };
     let body = '';
-    const mons = [];
     for (let r = 0; r < 5; r++) {
-      body += `<rect x="${X0}" y="${Y0 + r * PITCH}" width="${W}" height="48" rx="8" fill="rgb(238 243 248 / .06)"/>`;
-      for (let c = 0; c < 8; c++) { const m = mon(r, c); mons.push(m); body += m.svg; }
+      for (let c = 0; c < 8; c++) {
+        const k = `${r},${c}`, x = X0 + c * SLOT + (SLOT - MW) / 2, y = Y0 + r * PITCH;
+        const fill = k === raised ? 'var(--amber)' : silent.includes(k) ? 'var(--red)' : 'rgb(238 243 248 / .2)';
+        body += `<rect x="${x}" y="${y}" width="${MW}" height="${MH}" rx="4" fill="${fill}"/>`;
+      }
     }
-    const at = (k) => mons.find((m) => m.k === k);
-    const a = at(raised);
-    const labels = silent.map((k) => { const m = at(k); return `<text x="${m.x + MW / 2}" y="${m.y + MH + 42}" text-anchor="middle" class="pl-red">silent</text>`; }).join('');
-    host.innerHTML = `<svg viewBox="0 0 940 700" width="940" height="700" role="img" aria-label="Floor plan of a BINUS computer lab: 40 PCs in five rows of eight. One stuck student raises a hand and the front assistant walks over. Three other stuck students stay silent and nobody sees them. A second assistant sits at the back.">
-      <text x="470" y="34" text-anchor="middle" class="pl-mute">Front of the lab, projector</text>
-      <rect x="300" y="50" width="340" height="10" rx="5" fill="rgb(238 243 248 / .28)"/>
-      <rect x="${X0}" y="96" width="190" height="48" rx="8" fill="rgb(238 243 248 / .06)"/>
-      <rect x="${X0 + 59}" y="108" width="${MW}" height="${MH}" rx="4" fill="rgb(238 243 248 / .2)"/>
-      <circle cx="${X0 + 222}" cy="120" r="15" fill="var(--foam)"/>
-      <text x="${X0 + 250}" y="128" class="pl-txt">Assistant</text>
-      <path d="M${X0 + 236} 132 Q ${a.x - 40} 150 ${a.x + MW / 2 - 6} ${a.y - 8}" fill="none" stroke="var(--foam)" stroke-width="3" stroke-linecap="round"/>
-      <path d="M${a.x + MW / 2 - 18} ${a.y - 14} L ${a.x + MW / 2 - 4} ${a.y - 6} L ${a.x + MW / 2 - 16} ${a.y + 4}" fill="none" stroke="var(--foam)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    const ky = Y0 + 4 * PITCH + 110;
+    host.innerHTML = `<svg viewBox="0 0 940 640" width="940" height="640" role="img" aria-label="Floor plan of a BINUS computer lab: 40 PCs in five rows of eight. One stuck student raised a hand; three other stuck students stayed silent.">
       ${body}
-      <text x="${a.x + MW / 2}" y="${a.y + MH + 42}" text-anchor="middle" class="pl-amb">raised a hand</text>
-      ${labels}
-      <circle cx="${X0 + W - 40}" cy="${Y0 + 4 * PITCH + 92}" r="15" fill="var(--foam)"/>
-      <text x="${X0 + W - 66}" y="${Y0 + 4 * PITCH + 100}" text-anchor="end" class="pl-txt">Second assistant</text>
+      <rect x="${X0 + 14}" y="${ky - 20}" width="36" height="22" rx="4" fill="var(--amber)"/>
+      <text x="${X0 + 64}" y="${ky}" class="pl-amb">Raised a hand</text>
+      <rect x="${X0 + 300}" y="${ky - 20}" width="36" height="22" rx="4" fill="var(--red)"/>
+      <text x="${X0 + 350}" y="${ky}" class="pl-red">Stuck, stayed silent</text>
+      <text x="${X0 + 14}" y="${ky + 60}" class="pl-mute">One BINUS lab, 40 PCs. Drawn from our classroom observation</text>
     </svg>`;
   });
 

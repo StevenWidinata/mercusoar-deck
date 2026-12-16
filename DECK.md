@@ -30,7 +30,7 @@ student's PC to the assistant's console (slides 5, 7 and 11).
 ## Archetypes in rotation
 Cover photo · team + case · isometric lab · big number + chart · personas · product screenshot +
 steps · comparison table · demo flow · architecture diagram · threat table · treemap · side-by-side
-simulation · three big numbers · changelog chart · roadmap + limits · closing photo + QR.
+simulation · three big numbers · shipped features with screenshots · roadmap + limits · closing photo + QR.
 
 ## Lines
 Only table row rules, diagram connectors, the timeline axis on slide 14 and data bars. No accent

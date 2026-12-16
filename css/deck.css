@@ -227,12 +227,12 @@ body {
 
 /* ===== 2: Problem ===== */
 .pb-keys { position: absolute; left: var(--mx); top: 262px; display: flex; gap: 30px; }
-.pb-fig { position: absolute; left: 56px; top: 268px; width: 940px; }
+.pb-fig { position: absolute; left: 56px; top: 300px; width: 940px; }
 .pb-fig svg { display: block; }
 .pb-fig .pl-txt { font: 600 22px var(--body); fill: var(--foam); }
-.pb-fig .pl-mute { font: 500 20px var(--body); fill: var(--text-3); }
-.pb-fig .pl-amb { font: 700 22px var(--body); fill: var(--amber); }
-.pb-fig .pl-red { font: 700 21px var(--body); fill: var(--red); }
+.pb-fig .pl-mute { font: 500 22px var(--body); fill: var(--text-3); }
+.pb-fig .pl-amb { font: 700 24px var(--body); fill: var(--amber); }
+.pb-fig .pl-red { font: 700 24px var(--body); fill: var(--red); }
 .pb-side { position: absolute; left: 1080px; top: 300px; width: 744px; }
 .pb-side .lane + .lane { margin-top: 52px; }
 .pb-side .lane-h { margin-bottom: 14px; }
@@ -535,23 +535,18 @@ body.solo .slide { margin: 0; }
 .gains-note { position: absolute; left: var(--mx); top: 974px; }
 
 /* ===== 13: Progress ===== */
-.commits { position: absolute; left: var(--mx); top: 280px; width: 1060px; }
-.commits svg { display: block; width: 1060px; height: 560px; overflow: visible; }
-.c-axis { font: 500 16px/1 var(--body); fill: var(--text-3); }
-.c-val { font: 800 26px/1 var(--display); fill: var(--foam); text-anchor: middle; }
-.c-ms { font: 600 15px/1 var(--body); fill: var(--text-2); }
-.changelog { position: absolute; left: 1250px; top: 280px; width: 574px; height: 680px; display: flex; flex-direction: column; }
-.changelog h3 { font: 700 28px/1.1 var(--display); font-stretch: 94%; color: var(--foam); }
-.changelog ol { margin: 18px 0 0; padding: 0; list-style: none; }
-.changelog li { display: grid; grid-template-columns: 96px 1fr; gap: 18px; padding: 14px 0; }
-.changelog li:first-child { border-top: 0; }
-.changelog .v { font: 600 18px/1.5 ui-monospace, Consolas, monospace; color: var(--amber); }
-.changelog b { display: block; font: 700 24px/1.22 var(--body); color: var(--foam); }
-.changelog li span:not(.v) { display: block; margin-top: 4px; font: 400 18px/1.3 var(--body); color: var(--text-3); }
-.gh { margin-top: auto; display: flex; align-items: center; gap: 20px; }
-.gh img { width: 120px; height: 120px; display: block; }
-.gh p { font: 600 19px/1.3 var(--body); color: var(--text); }
-.gh p span { display: block; font-weight: 400; font-size: 16px; color: var(--text-3); margin-top: 2px; }
+.ft { margin: 0; }
+.ft img { display: block; border-radius: 10px; }
+.ft figcaption b { display: block; font: 700 32px/1.15 var(--display); font-stretch: 94%; color: var(--foam); }
+.ft figcaption span { display: block; margin-top: 8px; font: 400 24px/1.35 var(--body); color: var(--text-2); }
+.ft-lead { position: absolute; left: var(--mx); top: 272px; width: 720px; }
+.ft-lead img { width: 720px; height: 514px; }
+.ft-lead figcaption { margin-top: 24px; }
+.ft-lead figcaption b { color: var(--amber); }
+.ft-list { position: absolute; left: 920px; top: 272px; width: 904px; display: grid; gap: 34px; }
+.ft-list .ft { display: grid; grid-template-columns: 300px 1fr; gap: 32px; align-items: center; }
+.ft-list img { width: 300px; height: 200px; object-fit: cover; object-position: left top; }
+.ft-note { position: absolute; left: var(--mx); top: 990px; width: 1500px; }
 
 /* ===== 14: Next ===== */
 .road { position: absolute; left: var(--mx); top: 270px; width: 1150px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; }

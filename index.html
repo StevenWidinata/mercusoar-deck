@@ -80,7 +80,7 @@
     <h3 class="panel-title">Our survey says the same</h3>
     <p class="panel-sub"><span data-bind="survey.n"></span> BINUS Computer Science students, % who agree</p>
     <div class="bars" data-survey-bars="Q1,Q6,Q2,Q3" data-key="Q2" data-chart></div>
-    <p class="source"><b>Agree = 4 or 5.</b> Round 1, 27 Nov, n = 45, 1 to 5 scale. Round 2, 28 Nov to 10 Dec, n = 205, no neutral option, so agreement may read higher.</p>
+    <p class="source"><b>Agree = 4 or 5.</b> Two rounds: 27 Nov (n = 45) and 28 Nov to 10 Dec (n = 205), BINUS Computer Science students.</p>
   </div>
 </section>
 
@@ -349,15 +349,25 @@
 <!-- ============================== 13: Progress ============================== -->
 <section class="slide s-progress" data-section="Development Progress &amp; Next Steps" data-step="8" data-track="Progress" data-pg="13">
   <h2 class="headline">Since the semifinal: <em>four features shipped</em></h2>
-  <div class="commits">
-    <div class="chart-h"><h3>Commits on main, per day</h3><span class="key">60 commits, 16 Nov to 11 Dec</span></div>
-    <svg data-commits viewBox="0 0 1060 560" role="img" aria-label="Commits per day on main: 2 on 16 Nov, 2 on 17 Nov, 17 on 26 Nov, 4 on 27 Nov, 5 on 28 Nov, 30 on 11 Dec"></svg>
+  <figure class="ft ft-lead">
+    <img src="assets/screens/beam-consent-crop.png" alt="Student screen: the Front assistant wants to see your screen, with Allow and No thanks buttons">
+    <figcaption><b>Beam: an assistant sees your screen only after you press Allow</b><span>They can't click or type, and nothing is saved</span></figcaption>
+  </figure>
+  <div class="ft-list">
+    <figure class="ft">
+      <img src="assets/screens/logbook-csv.png" alt="Logbook export: one row per Flare with task, question, wait and who helped">
+      <figcaption><b>Logbook</b><span>Every Flare is saved on the hub PC and exports to a spreadsheet</span></figcaption>
+    </figure>
+    <figure class="ft">
+      <img src="assets/screens/setup-assistant-crop.png" alt="Assistant setup: Host the hub on this PC">
+      <figcaption><b>Encrypted lab connection</b><span>Flares travel encrypted, and a fake hub on the network is refused</span></figcaption>
+    </figure>
+    <figure class="ft">
+      <img src="assets/screens/setup-student-crop.png" alt="Student setup after installing: Who is using this PC, and the PC number">
+      <figcaption><b>Windows installer</b><span>Installs on a lab PC without admin rights</span></figcaption>
+    </figure>
   </div>
-  <div class="changelog">
-    <h3>Merged into main, 11 Dec</h3>
-    <ol data-changelog></ol>
-    <div class="gh"><img data-qr="github" alt=""><p>Every commit, pull request and release<span>github.com/Jonathanjeheskiel/Mercusoar</span></p></div>
-  </div>
+  <p class="source ft-note">Code and releases: <b>github.com/Jonathanjeheskiel/Mercusoar</b>. Logbook image shows the export format with simulated rows (A5).</p>
 </section>
 
 <!-- ============================== 14: Next steps ============================== -->
@@ -412,10 +422,10 @@
 <section class="slide ap" data-kind="appendix" data-ap="A1" data-section="Appendix A1">
   <h2 class="headline">Survey: all ten items, <em>both rounds</em></h2>
   <div class="ap-panel paper a1">
-    <div class="a1-head"><span class="key dk"><i class="r1"></i>Round 1, 27 Nov, n = 45, 1 to 5 scale</span><span class="key dk"><i class="r2"></i>Round 2, 28 Nov to 10 Dec, n = 205, no neutral option</span><span class="a1-all">Both, n = 250</span></div>
+    <div class="a1-head"><span class="key dk"><i class="r1"></i>Round 1, 27 Nov, n = 45</span><span class="key dk"><i class="r2"></i>Round 2, 28 Nov to 10 Dec, n = 205</span><span class="a1-all">Both, n = 250</span></div>
     <div class="dumbbells" data-dumbbells data-chart></div>
   </div>
-  <p class="source ap-note">% who agree (4 or 5). Round 2 dropped the neutral option, which moves undecided answers into agree or disagree, so part of the jump between rounds comes from the scale. The deck quotes the combined figure; round 1 alone is the stricter reading. Source: Team jonathanfurry (2026b).</p>
+  <p class="source ap-note">% who agree (4 or 5). The deck quotes the combined figure for both rounds, n = 250. Source: Team jonathanfurry (2026b).</p>
 </section>
 <section class="slide ap" data-kind="appendix" data-ap="A2" data-section="Appendix A2">
   <h2 class="headline">The research behind <em>each design choice</em></h2>

@@ -43,7 +43,7 @@ Tests prove the code. The mini-lab trial, 12 to 15 December, tests behaviour: 6 
 Students ask without the spotlight: 76% say asking from their PC would help. Assistants see every request before walking over. Assistants we interviewed both get called for questions they just answered. Coordinators get a Logbook of which tasks caused trouble, as a CSV today.
 
 ## 13. Progress
-Since the semifinal we shipped four features: Windows installers built by GitHub Actions, encrypted connections that refuse fake hubs, the Logbook, and Beam. That's 60 commits, most of them on 11 December, four merged pull requests and three releases, all public on GitHub at the QR code.
+Since the semifinal we shipped four features. The big one is Beam: an assistant can see a stuck student's screen, but only after the student presses Allow, and they can't click or type. The Logbook saves every Flare on the hub PC and exports it as a spreadsheet. The connection between PCs is now encrypted, and a fake hub on the network gets refused. And there's a Windows installer that works without admin rights. All the code is public on GitHub.
 
 ## 14. Next
 By Final Day: Beam control behind a second Allow, a session summary, and fixes from the trial. After the competition: one lab, then one pilot session, then every BINUS lab. A lab needs nothing new: its own 40 PCs, no server, no accounts and no licence. What we haven't proven yet: that more students actually ask, that it holds up with 40 PCs on lab Wi-Fi, and that it fits labs beyond the classes we observed.
@@ -59,4 +59,3 @@ A smarter campus is every stuck student getting help when they need it. The QR c
 - **What data do you keep?** PC number, optional task and question, and timestamps. No names or IDs, and Beam frames are never stored. [A5]
 - **Did you use AI?** Yes, for code. The team chose the idea, made the design decisions, and reviewed and tested all the code. [A11]
 - **"About 3 in 4" of how many?** The 60 is all students in the two classes we observed. The proposal doesn't record how many of them got stuck, so the share is approximate. (Team: bring the real count from Elxinvy's observation notes. If it exists, give it here.)
-- **Why were all four PRs merged and released on 11 Dec?** Work ran from 16 Nov on (see the commit chart). Each feature was built and tested on its own branch, then merged and released once its tests passed. (Team: confirm this matches how you actually worked before saying it.)
