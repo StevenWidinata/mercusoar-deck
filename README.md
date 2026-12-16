@@ -18,6 +18,7 @@ python scripts/record.py                    # out/video/slide-05, -07, -11.mp4 f
 pip install fonttools==4.67.0 brotli==1.1.0 pymupdf
 python scripts/static_fonts.py              # once: static fonts so Canva gets editable text
 python scripts/export.py --canva            # out/deck-canva.pdf
+python scripts/pptx_export.py               # out/deck-editable.pptx, editable in Canva
 ```
 
 The design system (palette roles, type scale, signature element, line rules) is in `DECK.md`.
@@ -26,7 +27,19 @@ Design check: `python <deck-design skill>/scripts/check_deck.py index.html --den
 
 ## Canva
 
-Canva's PDF import allows about 1,400 elements per file. `--canva` swaps the variable fonts for static ones (Chrome writes variable fonts as one vector shape per letter) and turns detailed SVG drawings and QR codes into images. Split the result in two (main deck and appendix), upload each in Canva with Upload > Upload files, then merge them.
+For a version the team can edit, use the PowerPoint:
+
+```bash
+python scripts/pptx_export.py               # out/deck-editable.pptx
+```
+
+In Canva: Create a design > Import file, pick `deck-editable.pptx`. Every text is a real text box,
+plain panels and bars are shapes, and photos, screenshots, QR codes and drawings are separate
+pictures. What can't be rebuilt as a shape (gradients, small chart details) sits in a picture behind
+or above the panels. Speaker notes come along. The animations on slides 5, 7 and 11 arrive as their
+final frame; the recordings in `out/video` can be dropped onto those slides.
+
+The older route, `export.py --canva`, makes a PDF whose text Canva splits line by line.
 
 ## Present
 
