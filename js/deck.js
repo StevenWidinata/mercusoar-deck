@@ -176,7 +176,9 @@
   // Treemap, slice and dice: the biggest module takes a full-height column, the rest split the remainder in two rows.
   document.querySelectorAll('[data-tmap]').forEach((host) => {
     const W = 1040, H = 560, gap = 6;
-    const M = [...D.tests.byModule].sort((a, b) => b.count - a.count);
+    let M = [...D.tests.byModule].sort((a, b) => b.count - a.count);
+    // More than 8 modules: the two smallest share one block so every label still fits.
+    if (M.length > 8) { const [p, q] = M.slice(-2); M = [...M.slice(0, -2), { id: 'other', label: 'Lab config and demo', count: p.count + q.count, then: (D.testsThen[p.id] || 0) + (D.testsThen[q.id] || 0) }]; }
     const total = M.reduce((t, m) => t + m.count, 0);
     const [first, ...rest] = M;
     const w0 = Math.round((first.count / total) * W);
@@ -188,11 +190,11 @@
     const lay = (row, y, h) => { let x = w0; const s = sum(row); row.forEach((m) => { const w = Math.round((m.count / s) * (W - w0)); boxes.push({ m, x, y, w, h }); x += w; }); };
     lay(rowA, 0, hA); lay(rowB, hA, H - hA);
     host.innerHTML = boxes.map(({ m, x, y, w, h }, i) => {
-      const then = D.testsThen[m.id];
+      const then = m.then != null ? (m.then || null) : D.testsThen[m.id];
       const small = h < 200;
-      const short = { client: 'Encrypted client', beam: 'Beam capture', lib: 'Lab config' }[m.id] || m.label;
+      const short = w < 130 ? ({ client: 'Client', other: 'Config, demo' }[m.id] || m.label) : ({ client: 'Encrypted client', beam: 'Beam capture', lib: 'Lab config' }[m.id] || m.label);
       return `<div class="tm${i === 0 ? ' top' : ''}${small ? ' sm' : ''}" style="left:${x}px;top:${y}px;width:${w - gap}px;height:${h - gap}px">
-        <b>${m.count}</b><span>${small ? short : m.label}</span>${then != null ? `<small>was ${then}</small>` : '<small>new</small>'}</div>`;
+        <b>${m.count}</b><span>${small || w < 130 ? short : m.label}</span>${then != null ? `<small>was ${then}</small>` : '<small>new</small>'}</div>`;
     }).join('');
   });
   document.querySelectorAll('[data-manual]').forEach((u) => {

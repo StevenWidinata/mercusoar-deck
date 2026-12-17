@@ -34,7 +34,7 @@ There's no server and no internet. The hub runs inside the front assistant's app
 For each threat there's a defence in the hub and a test that proves it, named on the slide. A classmate can't see who asked. Five wrong passcodes lock a PC out. Everything runs over TLS 1.3. A fake hub is refused. Each row is backed by a named test (A6).
 
 ## 10. Tests
-There are 72 automated tests, and all pass. At the semifinal there were 31. Three of them attack the network on purpose. One records all traffic and finds no passcode or question in it, and two put a fake hub in the middle and it's refused. We also ran the main flows by hand on team laptops with simulated students. [A6]
+There are 85 automated tests, and all pass. At the semifinal there were 31. Three of them attack the network on purpose. One records all traffic and finds no passcode or question in it, and two put a fake hub in the middle and it's refused. We also ran the main flows by hand on team laptops with simulated students. [A6]
 
 ## 11. Trial
 Tests prove the code. The mini-lab trial, 12 to 15 December, tests behaviour: 6 to 10 volunteers do the same task set twice, once raising hands and once with Mercusoar, in swapped order. We measure who asks, how long they wait, and how often the same explanation is repeated. The animation is a scripted session, not trial data: the same eight students get stuck on both sides. With a raised hand, one in four raise it, the ratio we observed, and the rest stay silent. With Mercusoar every one of them is in a fair queue with a timer. (If the trial results are in, give them after the animation. If not, say they're still pending.)

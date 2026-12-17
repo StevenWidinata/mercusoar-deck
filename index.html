@@ -294,11 +294,11 @@
 
 <!-- ============================== 10: Validation, tests ============================== -->
 <section class="slide s-tests" data-section="Validation &amp; Impact" data-step="7" data-track="Validation" data-pg="10">
-  <h2 class="headline">72 automated tests. <em>All pass</em></h2>
+  <h2 class="headline">85 automated tests. <em>All pass</em></h2>
   <div class="tests-chart">
     <div class="chart-h"><h3>Tests by module</h3><span class="key">Block size = number of tests</span></div>
-    <div class="tmap" data-tmap role="img" aria-label="72 tests by module: hub 40, finding the hub 9, Logbook 8, TLS and SPAKE2 login 7, encrypted client 3, Beam capture 3, lab config 2"></div>
-    <p class="source">Count of tests in each Rust file on main, v0.3.0. "Was" is the semifinal proposal, 31 in all. Full list: Appendix A6.</p>
+    <div class="tmap" data-tmap role="img" aria-label="85 tests by module: hub 47, finding the hub 9, Logbook 8, TLS and SPAKE2 login 7, Beam capture 4, Beam control 4, encrypted client 3, lab config 2, simulated students 1"></div>
+    <p class="source">Count of tests in each Rust file on main, v0.4.0. "Was" is the semifinal proposal, 31 in all. Full list: Appendix A6.</p>
   </div>
   <div class="manual">
     <h3>Run by hand</h3>
@@ -448,9 +448,9 @@
   <p class="source ap-note">Columns from <code>CSV_HEADER</code> in logbook.rs, in file order. Three simulated Flares in the export's exact format, not trial data. Times are local; a question that starts like a spreadsheet formula is saved as text. Only the hub PC can export.</p>
 </section>
 <section class="slide ap" data-kind="appendix" data-ap="A6" data-section="Appendix A6">
-  <h2 class="headline">All 72 automated tests, <em>by name</em></h2>
+  <h2 class="headline">All 85 automated tests, <em>by name</em></h2>
   <div class="inv" data-inventory></div>
-  <p class="source ap-note">Every #[test] in app/src-tauri/src on main, v0.3.0. Names describe the behaviour each test checks.</p>
+  <p class="source ap-note">Every #[test] in app/src-tauri/src on main, v0.4.0. Names describe the behaviour each test checks.</p>
 </section>
 <section class="slide ap" data-kind="appendix" data-ap="A7" data-section="Appendix A7">
   <h2 class="headline">Wireframes first, <em>then code</em></h2>
