@@ -18,7 +18,7 @@ We watched lab classes at BINUS University. About three in four stuck students s
 Two people are in the room. Nadia is a student who doesn't want to look slow. Bima is an assistant who wants to be fair and keep the class on time. Both are composites of our survey, interviews and observation; the names are invented and the portraits are AI-generated. A third person decides: lab management. They need it to run on the PCs they already have, with no server, no fee and no student IDs.
 
 ## 5. Solution
-The raised hand becomes a private Flare. Nadia sends one from her own PC, with an optional question. She sees her place in line and can cancel. Bima sees it light up on the Lab Chart and says "I'll take it", so the other assistant never walks to the same student. He helps at the PC, explains at the front, or, new since the semifinal, views her screen with Beam after she allows it.
+The raised hand becomes a private Flare. Nadia sends one from her own PC, after a short question. She sees her place in line and can cancel. Bima sees it light up on the Lab Chart and says "I'll take it", so the other assistant never walks to the same student. He helps at the PC, explains at the front, or, new since the semifinal, views her screen with Beam after she allows it.
 
 ## 6. Four rules
 Help buttons exist in classroom tools. What none of the tools we compared combines are these four rules. Private: students see only their own Flare. Fair: oldest first, and only the assistant who took it can close it. Consent first: no screen is shown until the student presses Allow. Local only: no server, no internet. The rules live in the hub's code, so a lab can't switch them off. [A3]
@@ -46,7 +46,7 @@ Students ask without the spotlight: 76% say asking from their PC would help. Ass
 Since the semifinal we shipped four features. The big one is Beam: an assistant can see a stuck student's screen, but only after the student presses Allow, and they can't click or type. The Logbook saves every Flare on the hub PC and exports it as a spreadsheet. The connection between PCs is now encrypted, and a fake hub on the network gets refused. And there's a Windows installer that works without admin rights. All the code is public on GitHub.
 
 ## 14. Next
-By Final Day: Beam control behind a second Allow, a session summary, and fixes from the trial. After the competition: one lab, then one pilot session, then every BINUS lab. A lab needs nothing new: its own 40 PCs, no server, no accounts and no licence. What we haven't proven yet: that more students actually ask, that it holds up with 40 PCs on lab Wi-Fi, and that it fits labs beyond the classes we observed.
+Beam control behind a second Allow shipped in v0.4.0. By Final Day: a session summary, and fixes from the trial. After the competition: one lab, then one pilot session, then every BINUS lab. A lab needs nothing new: its own 40 PCs, no server, no accounts and no licence. What we haven't proven yet: that more students actually ask, that it holds up with 40 PCs on lab Wi-Fi, and that it fits labs beyond the classes we observed.
 
 ## 15. Closing
 A smarter campus is every stuck student getting help when they need it. The QR codes open the prototype, the installer, the code and our website. Thank you, we're ready for your questions.
@@ -56,6 +56,6 @@ A smarter campus is every stuck student getting help when they need it. The QR c
 - **Is the survey biased by the scale change?** Round 2 dropped the neutral option, so part of the jump comes from the scale. Round 1 alone is the stricter reading. [A1]
 - **What if the lab firewall blocks it?** Only PC 1 listens, and the hub address can be typed by hand. [A4]
 - **What isn't solved yet?** A PC without the hub fingerprint in its config can still be fooled by an active attacker, and the installer isn't code-signed, so SmartScreen warns on first run. [A4]
-- **What data do you keep?** PC number, optional task and question, and timestamps. No names or IDs, and Beam frames are never stored. [A5]
+- **What data do you keep?** PC number, the question, an optional task number, and timestamps. No names or IDs, and Beam frames are never stored. [A5]
 - **Did you use AI?** Yes, for code. The team chose the idea, made the design decisions, and reviewed and tested all the code. [A11]
 - **"About 3 in 4" of how many?** The 60 is all students in the two classes we observed. The proposal doesn't record how many of them got stuck, so the share is approximate. (Team: bring the real count from Elxinvy's observation notes. If it exists, give it here.)

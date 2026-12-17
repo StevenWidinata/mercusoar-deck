@@ -125,7 +125,7 @@
 <section class="slide s-solution" data-section="Proposed Solution" data-step="4" data-track="Solution" data-pg="5">
   <h2 class="headline">The raised hand becomes a <em>private Flare</em></h2>
   <ol class="flow4">
-    <li class="amber"><b>Send a Flare</b><p>One click from their own PC, with an optional question</p></li>
+    <li class="amber"><b>Send a Flare</b><p>One click from their own PC, after a short question</p></li>
     <li><b>Wait with a number</b><p>Their place in line, and they can cancel any time</p></li>
     <li><b>"I'll take it"</b><p>Oldest first; two assistants never walk to the same student</p></li>
     <li><b>Help, three ways</b><p>At the PC, at the front, or by Beam with the student's consent</p></li>
@@ -148,7 +148,7 @@
   <div class="rules">
     <div class="rule"><i class="ic" data-ic="eye-off"></i><h3>Private by default</h3><p>Students get only their own Flare. Only assistants see PC numbers.</p></div>
     <div class="rule"><i class="ic" data-ic="scale"></i><h3>Fair by default</h3><p>Oldest Flare first. Only the assistant who took it can resolve it.</p></div>
-    <div class="rule"><i class="ic" data-ic="shield-check"></i><h3>Consent first</h3><p>No screen is shown until the student presses Allow, and Stop is always on screen.</p></div>
+    <div class="rule"><i class="ic" data-ic="shield-check"></i><h3>Consent first</h3><p>Screen only after Allow, control only after a second Allow. Stop is always on screen.</p></div>
     <div class="rule"><i class="ic" data-ic="wifi-off"></i><h3>Local only</h3><p>Everything stays on the lab network. No server, no internet.</p></div>
   </div>
   <div class="compare paper">
@@ -173,7 +173,7 @@
       <li>No screen opens until the student says yes, and Stop ends it</li>
     </ul>
   </div>
-  <div class="try"><p>Try the student side<span>v0.3.0 screens; other Flares and the task are samples</span></p><img data-qr="prototype" alt=""></div>
+  <div class="try"><p>Try the student side<span>v0.4.0 screens; other Flares and the task are samples</span></p><img data-qr="prototype" alt=""></div>
 </section>
 
 <!-- ============================== 8: Technical, architecture ============================== -->
@@ -236,7 +236,7 @@
       <text x="548" y="150" class="a-sub">Rust, port 47800</text>
       <text x="488" y="196" class="a-sub2 on">Fair queue and roles</text>
       <text x="488" y="222" class="a-sub2 on">TLS 1.3 on every link</text>
-      <text x="488" y="248" class="a-sub2 on">Beam relay, 6 frames/s max</text>
+      <text x="488" y="248" class="a-sub2 on">Beam relay, 15 frames/s max</text>
       <text x="488" y="274" class="a-sub2 on">Answers students looking for it</text>
 
       <!-- console -->
@@ -351,7 +351,7 @@
   <h2 class="headline">Since the semifinal: <em>four features shipped</em></h2>
   <figure class="ft ft-lead">
     <img src="assets/screens/beam-consent-crop.png" alt="Student screen: the Front assistant wants to see your screen, with Allow and No thanks buttons">
-    <figcaption><b>Beam: an assistant sees your screen only after you press Allow</b><span>They can't click or type, and nothing is saved</span></figcaption>
+    <figcaption><b>Beam: an assistant sees your screen only after you press Allow</b><span>Control needs a second Allow, and nothing is saved</span></figcaption>
   </figure>
   <div class="ft-list">
     <figure class="ft">
@@ -412,7 +412,7 @@
   </div>
   <div class="qr-row">
     <div class="qr-card"><img data-qr="prototype"><b>Clickable prototype</b><span>mercusoar-prototype.vercel.app</span></div>
-    <div class="qr-card"><img data-qr="download"><b>Windows installer</b><span>Latest release, v0.3.0</span></div>
+    <div class="qr-card"><img data-qr="download"><b>Windows installer</b><span>Latest release, v0.4.0</span></div>
     <div class="qr-card"><img data-qr="github"><b>Code on GitHub</b><span>Jonathanjeheskiel/Mercusoar</span></div>
     <div class="qr-card"><img data-qr="website"><b>Website</b><span>mercusoar-web.vercel.app</span></div>
   </div>
@@ -466,7 +466,7 @@
   <div class="a8-img paper"><img src="assets/appendix/user-flow.png" alt="User flow: student is stuck, sends a Flare, sees their place in line, an assistant claims it, helps at the PC or with consented screen view, and a repeated question is explained at the front"></div>
   <div class="a8-side">
     <p>Drawn for the semifinal. The dashed steps were planned then.</p>
-    <ul><li><b>Consented screen view</b><span>Built in v0.3.0 as Beam, view only</span></li><li><b>Private hint</b><span>Built in v0.3.0</span></li><li><b>Session summary</b><span>Next, FD2</span></li></ul>
+    <ul><li><b>Consented screen view</b><span>Beam: view in v0.3.0, control in v0.4.0</span></li><li><b>Private hint</b><span>Built in v0.3.0</span></li><li><b>Session summary</b><span>Next, FD2</span></li></ul>
   </div>
 </section>
 <section class="slide ap" data-kind="appendix" data-ap="A9" data-section="Appendix A9">

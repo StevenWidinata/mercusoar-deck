@@ -135,7 +135,7 @@ window.DATA = {
   // Live demo, in order. lane: s = student laptop, a = assistant laptop.
   // Every picture is a screenshot of the built app (v0.3.0). Steps 5-6: Beam on one laptop, 12 Dec; the shared screen is a sample task page. mock: true would mark a design mockup.
   demo: [
-    { lane: 's', title: 'Sends a Flare', sub: 'Task tag and an optional question', img: 'assets/screens/student-form-crop.png', amber: true },
+    { lane: 's', title: 'Sends a Flare', sub: 'Task tag and a short question', img: 'assets/screens/student-form-crop.png', amber: true },
     { lane: 'a', title: 'It lights up', sub: 'On the Lab Chart and in the queue', img: 'assets/screens/console-crop.png', amber: true },
     { lane: 'a', title: '"I\'ll take it"', sub: 'The other assistant sees it is taken', img: 'assets/screens/assistant-queue-crop.png' },
     { lane: 's', title: 'Help is on the way', sub: 'She knows who is coming', img: 'assets/screens/student-helped-crop.png' },
@@ -165,7 +165,7 @@ window.DATA = {
     { threat: 'A screen is seen without consent', defence: 'No frame passes before Allow, and only to the assistant who took the Flare', short: "No frame until the student presses Allow", test: 'no_frames_are_passed_on_before_the_student_says_yes', file: 'hub' },
     { threat: 'Two assistants walk to one student', defence: 'A Flare can be claimed once; only its claimer resolves it', short: "A Flare can be claimed only once", test: 'two_assistants_cannot_claim_the_same_flare', file: 'hub' },
   ],
-  flareHolds: ['PC number', 'Task number (optional)', 'Question, up to 200 characters (optional)', 'When it was sent, claimed and closed', 'Which seat claimed it: Front or Back'],
+  flareHolds: ['PC number', 'Task number (optional)', 'Question, up to 200 characters (required)', 'When it was sent, claimed and closed', 'Which seat claimed it: Front or Back'],
   flareNever: ['Names or accounts', 'Student IDs', 'Screens: Beam frames stay in memory'],
   securityLimits: [
     'A PC without the hub fingerprint in its config accepts any hub, so an active attacker on the network could read that student\'s own Flare.',
@@ -193,7 +193,7 @@ window.DATA = {
   roadmap: {
     built: ['Flare, fair queue, Lab Chart, projector view', 'TLS 1.3, SPAKE2 login, hub fingerprint', 'Windows installer from GitHub Actions', 'Logbook v0 with CSV export', 'Beam (view only) with consent and Stop'],
     finalDay: [
-      { id: 'FD1', what: 'Beam control', detail: 'Control the student PC, only after a second Allow' },
+      { id: 'FD1', what: 'Beam control', detail: 'Shipped in v0.4.0: control only after a second Allow' },
       { id: 'FD2', what: 'Session summary', detail: 'Flares per task, wait times, top questions' },
       { id: 'FD3', what: 'Trial fixes', detail: 'The most serious problems found in the mini-lab trial' },
     ],
@@ -254,7 +254,7 @@ window.DATA = {
   // Logbook CSV columns, in order (logbook.rs CSV_HEADER), with what each holds.
   logbookFields: [
     ['session start', 'When this hub session began'], ['flare id', 'Restarts at 1 every session'], ['pc', 'PC number, 2 to 39'],
-    ['task', 'Task number, 1 to 30, optional'], ['question', 'Up to 200 characters, optional'], ['sent', 'Local time'],
+    ['task', 'Task number, 1 to 30, optional'], ['question', 'Up to 200 characters, required'], ['sent', 'Local time'],
     ['claimed', 'When an assistant said "I\'ll take it"'], ['claimed by', 'Front or Back'], ['times released', 'Handed back to the queue'],
     ['closed', 'Resolved or cancelled'], ['outcome', 'open, resolved or cancelled'], ['seconds to claim', 'sent to claimed'],
     ['seconds to resolve', 'sent to closed, if resolved'], ['times shown at the front', 'Projector view'], ['times screen viewed', 'Beam'],
