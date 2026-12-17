@@ -34,7 +34,7 @@ There's no server and no internet. The hub runs inside the front assistant's app
 For each threat there's a defence in the hub and a test that proves it, named on the slide. A classmate can't see who asked. Five wrong passcodes lock a PC out. Everything runs over TLS 1.3. A fake hub is refused. Each row is backed by a named test (A6).
 
 ## 10. Tests
-There are 85 automated tests, and all pass. At the semifinal there were 31. Three of them attack the network on purpose. One records all traffic and finds no passcode or question in it, and two put a fake hub in the middle and it's refused. We also ran the main flows by hand on team laptops with simulated students. [A6]
+There are 95 automated tests, and all pass. At the semifinal there were 31. One of the new ones runs Beam over a simulated slow network and checks that the picture never falls behind. Three of them attack the network on purpose. One records all traffic and finds no passcode or question in it, and two put a fake hub in the middle and it's refused. We also ran the main flows by hand on team laptops with simulated students. [A6]
 
 ## 11. Trial
 Tests prove the code. The mini-lab trial, 12 to 15 December, tests behaviour: 6 to 10 volunteers do the same task set twice, once raising hands and once with Mercusoar, in swapped order. We measure who asks, how long they wait, and how often the same explanation is repeated. The animation is a scripted session, not trial data: the same eight students get stuck on both sides. With a raised hand, one in four raise it, the ratio we observed, and the rest stay silent. With Mercusoar every one of them is in a fair queue with a timer. (If the trial results are in, give them after the animation. If not, say they're still pending.)
@@ -43,10 +43,10 @@ Tests prove the code. The mini-lab trial, 12 to 15 December, tests behaviour: 6 
 Students ask without the spotlight: 76% say asking from their PC would help. Assistants see every request before walking over. Assistants we interviewed both get called for questions they just answered. Coordinators get a Logbook of which tasks caused trouble, as a CSV today.
 
 ## 13. Progress
-Since the semifinal we shipped four features. The big one is Beam: an assistant can see a stuck student's screen, but only after the student presses Allow, and they can't click or type. The Logbook saves every Flare on the hub PC and exports it as a spreadsheet. The connection between PCs is now encrypted, and a fake hub on the network gets refused. And there's a Windows installer that works without admin rights. All the code is public on GitHub.
+Since the semifinal we shipped four features. The big one is Beam: an assistant can see a stuck student's screen, but only after the student presses Allow, and can click or type only after a second Allow. The Logbook saves every Flare on the hub PC and exports it as a spreadsheet. The connection between PCs is now encrypted, and a fake hub on the network gets refused. And there's a Windows installer that works without admin rights. All the code is public on GitHub.
 
 ## 14. Next
-Beam control behind a second Allow shipped in v0.4.0. By Final Day: a session summary, and fixes from the trial. After the competition: one lab, then one pilot session, then every BINUS lab. A lab needs nothing new: its own 40 PCs, no server, no accounts and no licence. What we haven't proven yet: that more students actually ask, that it holds up with 40 PCs on lab Wi-Fi, and that it fits labs beyond the classes we observed.
+Beam control behind a second Allow shipped in v0.4.0. Version 0.5.0 keeps the picture live on a slow network, and locks the assistant's keyboard to the student's PC until they tap Alt. By Final Day: a session summary, and fixes from the trial. After the competition: one lab, then one pilot session, then every BINUS lab. A lab needs nothing new: its own 40 PCs, no server, no accounts and no licence. What we haven't proven yet: that more students actually ask, that it holds up with 40 PCs on lab Wi-Fi, and that it fits labs beyond the classes we observed.
 
 ## 15. Closing
 A smarter campus is every stuck student getting help when they need it. The QR codes open the prototype, the installer, the code and our website. Thank you, we're ready for your questions.

@@ -236,7 +236,7 @@
       <text x="548" y="150" class="a-sub">Rust, port 47800</text>
       <text x="488" y="196" class="a-sub2 on">Fair queue and roles</text>
       <text x="488" y="222" class="a-sub2 on">TLS 1.3 on every link</text>
-      <text x="488" y="248" class="a-sub2 on">Beam relay, 15 frames/s max</text>
+      <text x="488" y="248" class="a-sub2 on">Beam relay, 25 frames/s max</text>
       <text x="488" y="274" class="a-sub2 on">Answers students looking for it</text>
 
       <!-- console -->
@@ -271,7 +271,7 @@
       <dt>Hub</dt><dd>Rust with tokio and tungstenite</dd>
       <dt>Security</dt><dd>rustls, ring, spake2</dd>
       <dt>Logbook</dt><dd>rusqlite, one file on PC 1</dd>
-      <dt>Beam</dt><dd>xcap and image, kept in memory</dd>
+      <dt>Beam</dt><dd>xcap and jpeg-encoder, kept in memory</dd>
     </dl>
     <p class="bw-note">Only PC 1 listens. Students need <b>no firewall change</b> and <b>no internet</b>.</p>
   </div>
@@ -294,11 +294,11 @@
 
 <!-- ============================== 10: Validation, tests ============================== -->
 <section class="slide s-tests" data-section="Validation &amp; Impact" data-step="7" data-track="Validation" data-pg="10">
-  <h2 class="headline">85 automated tests. <em>All pass</em></h2>
+  <h2 class="headline">95 automated tests. <em>All pass</em></h2>
   <div class="tests-chart">
     <div class="chart-h"><h3>Tests by module</h3><span class="key">Block size = number of tests</span></div>
-    <div class="tmap" data-tmap role="img" aria-label="85 tests by module: hub 47, finding the hub 9, Logbook 8, TLS and SPAKE2 login 7, Beam capture 4, Beam control 4, encrypted client 3, lab config 2, simulated students 1"></div>
-    <p class="source">Count of tests in each Rust file on main, v0.4.0. "Was" is the semifinal proposal, 31 in all. Full list: Appendix A6.</p>
+    <div class="tmap" data-tmap role="img" aria-label="95 tests by module: hub 49, finding the hub 9, Logbook 8, TLS and SPAKE2 login 7, Beam capture 7, Beam control 9, encrypted client 3, lab config 2, simulated students 1"></div>
+    <p class="source">Count of tests in each Rust file on main, v0.5.0. "Was" is the semifinal proposal, 31 in all. Full list: Appendix A6.</p>
   </div>
   <div class="manual">
     <h3>Run by hand</h3>
@@ -412,7 +412,7 @@
   </div>
   <div class="qr-row">
     <div class="qr-card"><img data-qr="prototype"><b>Clickable prototype</b><span>mercusoar-prototype.vercel.app</span></div>
-    <div class="qr-card"><img data-qr="download"><b>Windows installer</b><span>Latest release, v0.4.0</span></div>
+    <div class="qr-card"><img data-qr="download"><b>Windows installer</b><span>Latest release, v0.5.0</span></div>
     <div class="qr-card"><img data-qr="github"><b>Code on GitHub</b><span>Jonathanjeheskiel/Mercusoar</span></div>
     <div class="qr-card"><img data-qr="website"><b>Website</b><span>mercusoar-web.vercel.app</span></div>
   </div>
@@ -440,7 +440,7 @@
 <section class="slide ap" data-kind="appendix" data-ap="A4" data-section="Appendix A4">
   <h2 class="headline">Risks, then and <em>now</em></h2>
   <div class="ap-panel paper"><table class="ap-t risks" data-risks></table></div>
-  <p class="source ap-note">"Then" is the proposal's Table 5 (semifinal). "Now" is main at v0.4.0, 17 Dec.</p>
+  <p class="source ap-note">"Then" is the proposal's Table 5 (semifinal). "Now" is main at v0.5.0, 17 Dec.</p>
 </section>
 <section class="slide ap" data-kind="appendix" data-ap="A5" data-section="Appendix A5">
   <h2 class="headline">Logbook: what one row <em>records</em></h2>
@@ -448,9 +448,9 @@
   <p class="source ap-note">Columns from <code>CSV_HEADER</code> in logbook.rs, in file order. Three simulated Flares in the export's exact format, not trial data. Times are local; a question that starts like a spreadsheet formula is saved as text. Only the hub PC can export.</p>
 </section>
 <section class="slide ap" data-kind="appendix" data-ap="A6" data-section="Appendix A6">
-  <h2 class="headline">All 85 automated tests, <em>by name</em></h2>
+  <h2 class="headline">All 95 automated tests, <em>by name</em></h2>
   <div class="inv" data-inventory></div>
-  <p class="source ap-note">Every #[test] in app/src-tauri/src on main, v0.4.0. Names describe the behaviour each test checks.</p>
+  <p class="source ap-note">Every #[test] in app/src-tauri/src on main, v0.5.0. Names describe the behaviour each test checks.</p>
 </section>
 <section class="slide ap" data-kind="appendix" data-ap="A7" data-section="Appendix A7">
   <h2 class="headline">Wireframes first, <em>then code</em></h2>

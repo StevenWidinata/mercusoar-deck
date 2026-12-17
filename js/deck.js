@@ -177,8 +177,8 @@
   document.querySelectorAll('[data-tmap]').forEach((host) => {
     const W = 1040, H = 560, gap = 6;
     let M = [...D.tests.byModule].sort((a, b) => b.count - a.count);
-    // More than 8 modules: the two smallest share one block so every label still fits.
-    if (M.length > 8) { const [p, q] = M.slice(-2); M = [...M.slice(0, -2), { id: 'other', label: 'Lab config and demo', count: p.count + q.count, then: (D.testsThen[p.id] || 0) + (D.testsThen[q.id] || 0) }]; }
+    // More than 8 modules: the three smallest share one block so every label still fits.
+    if (M.length > 8) { const few = M.slice(-3); M = [...M.slice(0, -3), { id: 'other', label: 'Client, config, demo', count: few.reduce((t, m) => t + m.count, 0), then: few.reduce((t, m) => t + (D.testsThen[m.id] || 0), 0) }]; }
     const total = M.reduce((t, m) => t + m.count, 0);
     const [first, ...rest] = M;
     const w0 = Math.round((first.count / total) * W);
@@ -192,7 +192,7 @@
     host.innerHTML = boxes.map(({ m, x, y, w, h }, i) => {
       const then = m.then != null ? (m.then || null) : D.testsThen[m.id];
       const small = h < 200;
-      const short = w < 130 ? ({ client: 'Client', other: 'Config, demo' }[m.id] || m.label) : ({ client: 'Encrypted client', beam: 'Beam capture', lib: 'Lab config' }[m.id] || m.label);
+      const short = w < 130 ? ({ client: 'Client', other: 'Client, config, demo' }[m.id] || m.label) : ({ client: 'Encrypted client', beam: 'Beam capture', lib: 'Lab config' }[m.id] || m.label);
       return `<div class="tm${i === 0 ? ' top' : ''}${small ? ' sm' : ''}" style="left:${x}px;top:${y}px;width:${w - gap}px;height:${h - gap}px">
         <b>${m.count}</b><span>${small || w < 130 ? short : m.label}</span>${then != null ? `<small>was ${then}</small>` : '<small>new</small>'}</div>`;
     }).join('');
@@ -254,7 +254,7 @@
       D.research.map((r) => `<tr><td style="width:330px">${r.who}</td><td>${r.found}</td><td style="width:560px;color:var(--ink);font-weight:600">${r.took}</td></tr>`).join('') + '</tbody>';
   });
   document.querySelectorAll('[data-risks]').forEach((t) => {
-    t.innerHTML = '<thead><tr><th>Risk</th><th>Then: how we planned to reduce it</th><th>Now, v0.4.0</th><th></th></tr></thead><tbody>' +
+    t.innerHTML = '<thead><tr><th>Risk</th><th>Then: how we planned to reduce it</th><th>Now, v0.5.0</th><th></th></tr></thead><tbody>' +
       D.risks.map((r) => `<tr><td>${r.risk}</td><td>${r.then}</td><td>${r.now}</td><td><span class="chip ${r.state}">${r.state === 'done' ? 'Handled' : 'Watch'}</span></td></tr>`).join('') + '</tbody>';
   });
   // A5: the CSV turned on its side, one line per column, so each field reads next to its example values.

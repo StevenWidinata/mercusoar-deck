@@ -61,19 +61,20 @@ window.DATA = {
 
   lab: { seats: 40, assistants: 2, frontPc: 1, backPc: 40 },
 
-  // Automated tests on GitHub main (v0.4.0, 17 Dec 2026): count of #[test] / #[tokio::test] per file.
+  // Automated tests on GitHub main (v0.5.0, 17 Dec 2026): count of #[test] / #[tokio::test] per file.
   tests: {
     // The submitted semifinal proposal says "All 31 automated tests pass"; main at 28 Nov has hub 20 + discovery 9 + config 2.
     semifinal: { count: 31, date: '28 Nov', source: 'semifinal proposal, section 4; main at commit d8a42c6' },
-    final: { count: 85, date: '17 Dec', source: 'cargo test on main, v0.4.0' },
+    final: { count: 95, date: '17 Dec', source: 'cargo test on main, v0.5.0' },
     byModule: [
-      { id: 'hub', label: 'Hub: queue, roles, passcode, limits', count: 47 },
+      { id: 'hub', label: 'Hub: queue, roles, passcode, limits', count: 49 },
       { id: 'discovery', label: 'Finding the hub', count: 9 },
       { id: 'logbook', label: 'Logbook', count: 8 },
       { id: 'secure', label: 'TLS and SPAKE2 login', count: 7 },
       { id: 'client', label: 'Encrypted client', count: 3 },
-      { id: 'beam', label: 'Beam capture', count: 4 },
-      { id: 'control', label: 'Beam control', count: 4 },
+      { id: 'beam', label: 'Beam capture', count: 7 },
+      // control.rs (4) and keylock.rs (5)
+      { id: 'control', label: 'Beam control', count: 9 },
       { id: 'lib', label: 'Lab config', count: 2 },
       { id: 'demo', label: 'Simulated students', count: 1 },
     ],
@@ -154,7 +155,7 @@ window.DATA = {
     { name: 'rustls + ring', why: 'TLS 1.3 on every connection' },
     { name: 'spake2', why: 'Assistant login that never sends the passcode' },
     { name: 'rusqlite', why: 'Logbook: one SQLite file on the hub PC' },
-    { name: 'xcap + image', why: 'Beam: capture and JPEG, kept in memory only' },
+    { name: 'xcap + jpeg-encoder', why: 'Beam: capture and JPEG, kept in memory only' },
   ],
 
   // Threat -> defence -> the automated test that proves it (test names from main, 11 Dec).
@@ -195,7 +196,7 @@ window.DATA = {
   roadmap: {
     built: ['Flare, fair queue, Lab Chart, projector view', 'TLS 1.3, SPAKE2 login, hub fingerprint', 'Windows installer from GitHub Actions', 'Logbook v0 with CSV export', 'Beam (view only) with consent and Stop'],
     finalDay: [
-      { id: 'FD1', what: 'Beam control', detail: 'Shipped in v0.4.0: control only after a second Allow' },
+      { id: 'FD1', what: 'Beam control', detail: 'Shipped, only after a second Allow (v0.5.0)' },
       { id: 'FD2', what: 'Session summary', detail: 'Flares per task, wait times, top questions' },
       { id: 'FD3', what: 'Trial fixes', detail: 'The most serious problems found in the mini-lab trial' },
     ],
@@ -215,8 +216,8 @@ window.DATA = {
   ],
 
   // ================= Appendix =================
-  // Every automated test on main (v0.4.0), read from the #[test] attributes in each file.
-  testInventory: {"hub": ["passcode_looks_like_abc_def", "guessing_passcodes_locks_the_pc_out", "a_login_that_is_never_confirmed_counts_as_a_wrong_guess", "a_confirmation_without_a_login_is_ignored", "lockout_lasts_from_the_last_wrong_guess", "wrong_passcode_is_rejected_and_closes", "right_passcode_works_even_lowercase", "only_the_app_window_and_non_browsers_may_connect", "a_window_that_stops_reading_is_disconnected", "connection_limits_per_computer_and_total", "end_to_end_over_the_network", "a_beam_frame_reaches_the_assistant_over_the_network", "nothing_readable_on_the_network", "a_fake_hub_in_the_middle_cannot_log_in_or_fool_the_assistant", "a_pinned_pc_only_talks_to_its_own_hub", "only_the_claiming_assistant_can_release_or_resolve", "claims_are_released_when_the_assistant_leaves", "every_change_to_a_flare_is_written_to_the_logbook", "claims_released_by_a_leaving_assistant_are_logged", "a_flare_without_a_task_from_an_older_app_is_accepted", "the_hub_works_without_a_logbook", "passcode_without_dash_works", "unknown_seat_name_is_rejected", "admin_and_out_of_range_pc_numbers_are_rejected", "another_computer_cannot_pose_as_an_online_pc", "one_computer_cannot_be_two_pcs_at_once", "hub_pc_itself_can_simulate_many_students", "student_cannot_become_assistant_later", "students_cannot_claim_or_resolve", "only_assistants_see_the_queue_and_pc_numbers", "two_assistants_cannot_claim_the_same_flare", "only_the_assistant_who_took_the_flare_can_beam_it", "no_frames_are_passed_on_before_the_student_says_yes", "frames_from_anyone_else_are_dropped", "frames_beyond_the_rate_limit_are_dropped", "a_student_who_says_no_is_not_shown", "every_way_a_beam_ends_tells_both_sides", "hints_go_only_to_the_student_being_viewed", "one_beam_per_pc_and_per_assistant", "an_offline_pc_cannot_be_beamed", "a_flare_without_a_question_is_ignored", "control_needs_its_own_yes_after_viewing", "a_student_who_says_no_to_control_is_still_only_viewed", "only_the_assistant_in_control_reaches_the_student", "either_side_can_give_back_control_and_the_screen_stays_shared", "control_on_the_assistants_own_computer_is_flagged", "control_ends_with_the_beam"], "discovery": ["hub_ids_are_six_hex_characters_and_differ", "answer_is_not_bigger_than_question", "same_hub_twice_counts_once_and_prefers_loopback", "different_hubs_are_all_reported_and_junk_is_ignored", "targets_include_the_wifi_network", "finds_a_running_hub", "finds_nothing_when_no_hub_runs", "reports_two_hubs_when_two_answer", "ignores_anything_but_the_question"], "logbook": ["a_resolved_flare_has_every_time_filled_in", "release_and_cancel_are_recorded", "editing_a_question_keeps_the_time_it_was_sent", "each_hub_session_keeps_its_own_flares", "the_csv_has_the_header_and_one_line_per_flare", "a_logbook_from_v0_2_0_is_exported_and_updated", "exporting_without_a_logbook_says_where_it_lives", "csv_fields_are_escaped"], "secure": ["fingerprints_read_back_however_they_are_written", "the_certificate_carries_the_key_fingerprint", "the_hub_key_is_kept_and_a_damaged_one_is_not_replaced", "right_passcode_logs_in_however_it_is_typed", "wrong_passcode_fails_on_both_sides", "a_login_passed_on_through_another_session_fails", "nothing_sent_contains_the_passcode_and_junk_is_refused"], "beam": ["a_wide_screen_is_scaled_to_1920_and_fits_in_a_frame", "a_normal_screen_keeps_its_size", "a_very_busy_screen_still_fits_by_getting_smaller", "an_unchanged_screen_is_skipped_but_sent_again_after_a_second"], "control": ["events_read_the_way_the_page_writes_them", "only_sensible_events_are_valid", "keys_map_to_windows_virtual_keys", "input_is_applied_only_on_the_allowed_connection"], "client": ["hub_address_accepts_ipv4_and_localhost_only", "a_reloaded_window_closes_only_its_own_connections", "reports_closed_when_no_hub_runs"], "lib": ["accepts_student_and_both_assistant_seats", "rejects_bad_configs"], "demo": ["every_demo_flare_has_a_question_and_a_lab_task"]},
+  // Every automated test on main (v0.5.0), read from the #[test] attributes in each file.
+  testInventory: {"hub": ["passcode_looks_like_abc_def", "guessing_passcodes_locks_the_pc_out", "a_login_that_is_never_confirmed_counts_as_a_wrong_guess", "a_confirmation_without_a_login_is_ignored", "lockout_lasts_from_the_last_wrong_guess", "wrong_passcode_is_rejected_and_closes", "right_passcode_works_even_lowercase", "only_the_app_window_and_non_browsers_may_connect", "a_window_that_stops_reading_is_disconnected", "connection_limits_per_computer_and_total", "end_to_end_over_the_network", "a_beam_frame_reaches_the_assistant_over_the_network", "a_beam_stays_live_on_a_slow_network", "nothing_readable_on_the_network", "a_fake_hub_in_the_middle_cannot_log_in_or_fool_the_assistant", "a_pinned_pc_only_talks_to_its_own_hub", "only_the_claiming_assistant_can_release_or_resolve", "claims_are_released_when_the_assistant_leaves", "every_change_to_a_flare_is_written_to_the_logbook", "claims_released_by_a_leaving_assistant_are_logged", "a_flare_without_a_task_from_an_older_app_is_accepted", "a_flare_without_a_question_is_ignored", "the_hub_works_without_a_logbook", "passcode_without_dash_works", "unknown_seat_name_is_rejected", "admin_and_out_of_range_pc_numbers_are_rejected", "another_computer_cannot_pose_as_an_online_pc", "one_computer_cannot_be_two_pcs_at_once", "hub_pc_itself_can_simulate_many_students", "student_cannot_become_assistant_later", "students_cannot_claim_or_resolve", "only_assistants_see_the_queue_and_pc_numbers", "two_assistants_cannot_claim_the_same_flare", "only_the_assistant_who_took_the_flare_can_beam_it", "no_frames_are_passed_on_before_the_student_says_yes", "frames_from_anyone_else_are_dropped", "frames_beyond_the_rate_limit_are_dropped", "only_the_viewer_can_confirm_frames", "a_student_who_says_no_is_not_shown", "every_way_a_beam_ends_tells_both_sides", "hints_go_only_to_the_student_being_viewed", "one_beam_per_pc_and_per_assistant", "control_needs_its_own_yes_after_viewing", "a_student_who_says_no_to_control_is_still_only_viewed", "only_the_assistant_in_control_reaches_the_student", "either_side_can_give_back_control_and_the_screen_stays_shared", "control_on_the_assistants_own_computer_is_flagged", "control_ends_with_the_beam", "an_offline_pc_cannot_be_beamed"], "discovery": ["hub_ids_are_six_hex_characters_and_differ", "answer_is_not_bigger_than_question", "same_hub_twice_counts_once_and_prefers_loopback", "different_hubs_are_all_reported_and_junk_is_ignored", "targets_include_the_wifi_network", "finds_a_running_hub", "finds_nothing_when_no_hub_runs", "reports_two_hubs_when_two_answer", "ignores_anything_but_the_question"], "logbook": ["a_resolved_flare_has_every_time_filled_in", "release_and_cancel_are_recorded", "editing_a_question_keeps_the_time_it_was_sent", "each_hub_session_keeps_its_own_flares", "the_csv_has_the_header_and_one_line_per_flare", "a_logbook_from_v0_2_0_is_exported_and_updated", "exporting_without_a_logbook_says_where_it_lives", "csv_fields_are_escaped"], "secure": ["fingerprints_read_back_however_they_are_written", "the_certificate_carries_the_key_fingerprint", "the_hub_key_is_kept_and_a_damaged_one_is_not_replaced", "right_passcode_logs_in_however_it_is_typed", "wrong_passcode_fails_on_both_sides", "a_login_passed_on_through_another_session_fails", "nothing_sent_contains_the_passcode_and_junk_is_refused"], "beam": ["the_assistant_ends_up_with_the_same_sharp_picture", "a_small_change_sends_a_small_part", "nothing_new_is_sent_until_the_assistant_has_drawn_it", "an_assistant_that_missed_a_frame_gets_a_full_one", "quality_follows_the_network", "a_wide_screen_is_scaled_to_1920_without_gaps", "a_very_busy_screen_still_gets_across"], "control": ["events_read_the_way_the_page_writes_them", "only_sensible_events_are_valid", "keys_map_to_windows_virtual_keys", "input_is_applied_only_on_the_allowed_connection"], "keylock": ["locked_keys_go_to_the_student_only", "tapping_alt_leaves_and_enters", "alt_with_another_key_is_a_shortcut", "nothing_stays_pressed_on_either_pc", "every_key_goes_there_and_back"], "client": ["hub_address_accepts_ipv4_and_localhost_only", "a_reloaded_window_closes_only_its_own_connections", "reports_closed_when_no_hub_runs"], "lib": ["accepts_student_and_both_assistant_seats", "rejects_bad_configs"], "demo": ["every_demo_flare_has_a_question_and_a_lab_task"]},
 
   // Proposal Table 2: each study and the design decision it changed.
   research: [
@@ -249,7 +250,7 @@ window.DATA = {
     { risk: 'A classmate runs a fake hub', then: 'Never join when two hubs answer; the lab config fixes the hub', now: 'Built: TLS, SPAKE2 for assistants, hub fingerprint in the config (v0.2.0)', state: 'done' },
     { risk: 'Screen view feels like surveillance', then: 'Approval first, indicator and Stop; control needs a second approval', now: 'Built: Beam view with Allow and a Stop bar (v0.3.0); control after a second Allow (v0.4.0)', state: 'done' },
     { risk: 'Students spam or prank Flares', then: 'One open Flare per PC, PC numbers fixed by the config, rate limits', now: 'Built: one computer is one PC, message and connection limits, all tested', state: 'done' },
-    { risk: 'Beam takes longer than planned', then: 'View-only first; the core flow never depends on hints or control', now: 'View-only and hints shipped 11 Dec; control shipped 17 Dec', state: 'done' },
+    { risk: 'Beam takes longer than planned', then: 'View-only first; the core flow never depends on hints or control', now: 'View-only and hints shipped 11 Dec; control shipped 17 Dec (v0.4.0), slow networks handled the same day (v0.5.0)', state: 'done' },
     { risk: 'Logbook export shared too widely', then: 'Not in the proposal', now: 'Only the hub PC can export; the README says to drop the question column before sharing outside the teaching team', state: 'open' },
   ],
 

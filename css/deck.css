@@ -647,9 +647,9 @@ body.solo .slide { margin: 0; }
 /* A6 */
 .inv { position: absolute; left: var(--mx); right: var(--mx); top: 246px; column-count: 3; column-gap: 40px; }
 .inv section { break-inside: avoid-column; margin-bottom: 12px; }
-.inv h3 { font: 700 18px/1.2 var(--display); color: var(--foam); margin-bottom: 8px; }
+.inv h3 { font: 700 18px/1.2 var(--display); color: var(--foam); margin-bottom: 4px; }
 .inv h3 span { color: var(--text-3); font-weight: 500; }
-.inv li { list-style: none; font: 500 12.5px/1.55 ui-monospace, Consolas, monospace; color: var(--text-2); }
+.inv li { list-style: none; font: 500 12.5px/1.36 ui-monospace, Consolas, monospace; color: var(--text-2); }
 .inv ul { margin: 0; padding: 0; }
 .inv section.hub { break-inside: auto; }
 /* A7, A8 */
