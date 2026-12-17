@@ -245,9 +245,9 @@ window.DATA = {
   risks: [
     { risk: 'Lab firewall blocks the hub', then: 'Test in our own mini lab first; students can type the hub address', now: 'Only PC 1 listens, so student PCs need no firewall change; the address can still be typed', state: 'open' },
     { risk: 'A classmate runs a fake hub', then: 'Never join when two hubs answer; the lab config fixes the hub', now: 'Built: TLS, SPAKE2 for assistants, hub fingerprint in the config (v0.2.0)', state: 'done' },
-    { risk: 'Screen view feels like surveillance', then: 'Approval first, indicator and Stop; control needs a second approval', now: 'Built: Beam view-only with Allow and a Stop bar (v0.3.0). Control is FD1', state: 'done' },
+    { risk: 'Screen view feels like surveillance', then: 'Approval first, indicator and Stop; control needs a second approval', now: 'Built: Beam view with Allow and a Stop bar (v0.3.0); control after a second Allow (v0.4.0)', state: 'done' },
     { risk: 'Students spam or prank Flares', then: 'One open Flare per PC, PC numbers fixed by the config, rate limits', now: 'Built: one computer is one PC, message and connection limits, all tested', state: 'done' },
-    { risk: 'Beam takes longer than planned', then: 'View-only first; the core flow never depends on hints or control', now: 'View-only and hints shipped 11 Dec; control moved to FD1', state: 'done' },
+    { risk: 'Beam takes longer than planned', then: 'View-only first; the core flow never depends on hints or control', now: 'View-only and hints shipped 11 Dec; control shipped 17 Dec', state: 'done' },
     { risk: 'Logbook export shared too widely', then: 'Not in the proposal', now: 'Only the hub PC can export; the README says to drop the question column before sharing outside the teaching team', state: 'open' },
   ],
 

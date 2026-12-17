@@ -252,7 +252,7 @@
       D.research.map((r) => `<tr><td style="width:330px">${r.who}</td><td>${r.found}</td><td style="width:560px;color:var(--ink);font-weight:600">${r.took}</td></tr>`).join('') + '</tbody>';
   });
   document.querySelectorAll('[data-risks]').forEach((t) => {
-    t.innerHTML = '<thead><tr><th>Risk</th><th>Then: how we planned to reduce it</th><th>Now, v0.3.0</th><th></th></tr></thead><tbody>' +
+    t.innerHTML = '<thead><tr><th>Risk</th><th>Then: how we planned to reduce it</th><th>Now, v0.4.0</th><th></th></tr></thead><tbody>' +
       D.risks.map((r) => `<tr><td>${r.risk}</td><td>${r.then}</td><td>${r.now}</td><td><span class="chip ${r.state}">${r.state === 'done' ? 'Handled' : 'Watch'}</span></td></tr>`).join('') + '</tbody>';
   });
   // A5: the CSV turned on its side, one line per column, so each field reads next to its example values.
